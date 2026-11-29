@@ -241,21 +241,21 @@ const INITIAL_DB = {
 };
 
 function getDb() {
-  const saved = localStorage.getItem('fibyti_ghpages_db_v5');
+  const saved = localStorage.getItem('fibyti_ghpages_db_v6');
   if (!saved) {
-    localStorage.setItem('fibyti_ghpages_db_v5', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v6', JSON.stringify(INITIAL_DB));
     return INITIAL_DB;
   }
   try {
     return JSON.parse(saved);
   } catch (e) {
-    localStorage.setItem('fibyti_ghpages_db_v5', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v6', JSON.stringify(INITIAL_DB));
     return INITIAL_DB;
   }
 }
 
 function saveDb(db) {
-  localStorage.setItem('fibyti_ghpages_db_v5', JSON.stringify(db));
+  localStorage.setItem('fibyti_ghpages_db_v6', JSON.stringify(db));
 }
 
 // Intercept window.fetch for /api
@@ -296,16 +296,16 @@ function getLoggedInSellerProfile(db, config) {
 function resolveLocalizedProduct(p, isAr) {
   return {
     ...p,
-    name: isAr ? (p.name_ar || p.name_en || p.name) : (p.name_en || p.name || p.name_ar),
-    description: isAr ? (p.description_ar || p.description_en || p.description) : (p.description_en || p.description || p.description_ar),
-    materials: isAr ? (p.materials_ar || p.materials_en || p.materials) : (p.materials_en || p.materials || p.materials_ar)
+    name: isAr ? (p.name_ar || p.name_en || p.name) : (p.name_en || p.name),
+    description: isAr ? (p.description_ar || p.description_en || p.description) : (p.description_en || p.description),
+    materials: isAr ? (p.materials_ar || p.materials_en || p.materials) : (p.materials_en || p.materials)
   };
 }
 
 function resolveLocalizedStore(sp, isAr) {
   return {
     ...sp,
-    store_name: isAr ? (sp.store_name_ar || sp.store_name_en || sp.store_name) : (sp.store_name_en || sp.store_name || sp.store_name_ar)
+    store_name: isAr ? (sp.store_name_ar || sp.store_name_en || sp.store_name) : (sp.store_name_en || sp.store_name)
   };
 }
 
@@ -324,7 +324,7 @@ function handleMockRequest(url, config = {}) {
 
   // Reset Demo Endpoint
   if (url.includes('/api/reset-demo')) {
-    localStorage.setItem('fibyti_ghpages_db_v5', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v6', JSON.stringify(INITIAL_DB));
     return { status: 200, body: { message: 'Demo data reset successfully.' } };
   }
 
@@ -466,16 +466,16 @@ function handleMockRequest(url, config = {}) {
         id: 'prd-' + Date.now(),
         seller_profile_id: profile.id,
         category_id: body.categoryId || 'cat-pottery',
+        name: body.name || 'Handmade Craft',
         name_en: body.name || 'Handmade Craft',
         name_ar: body.name || 'منتج حرفي جديد',
-        name: body.name || 'Handmade Craft',
+        description: body.description || '',
         description_en: body.description || '',
         description_ar: body.description || '',
-        description: body.description || '',
         price_egp: parseFloat(body.priceEgp) || 500,
+        materials: body.materials || 'Clay',
         materials_en: body.materials || 'Clay',
         materials_ar: body.materials || 'طين طبيعي',
-        materials: body.materials || 'Clay',
         size_dimensions: body.sizeDimensions || 'Standard',
         weight_kg: parseFloat(body.weightKg) || 0.5,
         packaging_details: body.packagingDetails || 'Craft box',

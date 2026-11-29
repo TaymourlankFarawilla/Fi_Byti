@@ -13,7 +13,12 @@ export function LanguageProvider({ children }) {
   }, [lang]);
 
   const toggleLanguage = () => {
-    setLang(prev => (prev === 'en' ? 'ar' : 'en'));
+    const nextLang = lang === 'en' ? 'ar' : 'en';
+    // Synchronously update localStorage and DOM attributes BEFORE scheduling state update
+    localStorage.setItem('fibyti_lang', nextLang);
+    document.dir = nextLang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.lang = nextLang;
+    setLang(nextLang);
   };
 
   const t = (key) => {

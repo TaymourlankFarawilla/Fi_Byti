@@ -3,6 +3,7 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { Search, Filter, ShoppingBag, AlertCircle, ArrowUpDown } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useLanguage } from '../context/LanguageContext';
+import { getProductName, getProductMaterials, getStoreName, getCategoryName } from '../utils/productUtils';
 
 export default function CatalogPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -58,9 +59,9 @@ export default function CatalogPage() {
       // Search Keyword (Name, Description, Materials)
       if (search.trim()) {
         const query = search.trim().toLowerCase();
-        const nameMatch = (product.name || '').toLowerCase().includes(query) || (product.name_ar || '').toLowerCase().includes(query);
-        const descMatch = (product.description || '').toLowerCase().includes(query) || (product.description_ar || '').toLowerCase().includes(query);
-        const matMatch = (product.materials || '').toLowerCase().includes(query) || (product.materials_ar || '').toLowerCase().includes(query);
+        const nameMatch = (product.name_en || product.name || '').toLowerCase().includes(query) || (product.name_ar || '').toLowerCase().includes(query);
+        const descMatch = (product.description_en || product.description || '').toLowerCase().includes(query) || (product.description_ar || '').toLowerCase().includes(query);
+        const matMatch = (product.materials_en || product.materials || '').toLowerCase().includes(query) || (product.materials_ar || '').toLowerCase().includes(query);
         if (!nameMatch && !descMatch && !matMatch) return false;
       }
 
@@ -85,7 +86,7 @@ export default function CatalogPage() {
       // Material
       if (material.trim()) {
         const matQuery = material.trim().toLowerCase();
-        const matMatch = (product.materials || '').toLowerCase().includes(matQuery) || (product.materials_ar || '').toLowerCase().includes(matQuery);
+        const matMatch = (product.materials_en || product.materials || '').toLowerCase().includes(matQuery) || (product.materials_ar || '').toLowerCase().includes(matQuery);
         if (!matMatch) return false;
       }
 
@@ -93,10 +94,10 @@ export default function CatalogPage() {
     }).sort((a, b) => {
       if (sortBy === 'price_asc') return a.price_egp - b.price_egp;
       if (sortBy === 'price_desc') return b.price_egp - a.price_egp;
-      if (sortBy === 'name') return (a.name || '').localeCompare(b.name || '');
-      return 0; // Default Featured / Newest order
+      if (sortBy === 'name') return getProductName(a, lang).localeCompare(getProductName(b, lang));
+      return 0;
     });
-  }, [allProducts, categories, search, category, minPrice, maxPrice, material, sortBy]);
+  }, [allProducts, categories, search, category, minPrice, maxPrice, material, sortBy, lang]);
 
   const clearFilters = () => {
     setSearch('');
@@ -158,7 +159,7 @@ export default function CatalogPage() {
               >
                 <option value="">{t('allCategories')}</option>
                 {categories.map((c) => (
-                  <option key={c.id} value={c.slug}>{isRtl && c.name_ar ? c.name_ar : c.name}</option>
+                  <option key={c.id} value={c.slug}>{getCategoryName(c, lang)}</option>
                 ))}
               </select>
             </div>
@@ -247,6 +248,9 @@ export default function CatalogPage() {
               {filteredProducts.map((product) => {
                 const isOutOfStock = product.stock_quantity <= 0;
                 const isLowStock = product.stock_quantity > 0 && product.stock_quantity <= 3;
+                const productName = getProductName(product, lang);
+                const productMat = getProductMaterials(product, lang);
+                const storeName = getStoreName(product, lang);
 
                 return (
                   <div
@@ -256,7 +260,7 @@ export default function CatalogPage() {
                     <div className="relative h-56 overflow-hidden bg-artisan-sand dark:bg-slate-800">
                       <img
                         src={product.primary_image}
-                        alt={product.name}
+                        alt={productName}
                         className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
                       />
 
@@ -285,13 +289,13 @@ export default function CatalogPage() {
                     <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                       <div>
                         <div className="text-[11px] font-semibold text-artisan-terracotta uppercase tracking-wider">
-                          {product.store_name}
+                          {storeName}
                         </div>
                         <Link to={`/products/${product.id}`} className="font-serif font-bold text-base text-artisan-slate dark:text-white hover:text-artisan-terracotta line-clamp-2 transition mt-0.5">
-                          {isRtl && product.name_ar ? product.name_ar : product.name}
+                          {productName}
                         </Link>
                         <p className="text-xs text-artisan-slate/60 dark:text-slate-400 mt-1 line-clamp-2">
-                          {isRtl && product.materials_ar ? product.materials_ar : product.materials}
+                          {productMat}
                         </p>
                       </div>
 

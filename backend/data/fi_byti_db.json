@@ -3,62 +3,62 @@
     {
       "id": "usr-admin-1",
       "email": "admin@fibyti.eg",
-      "password_hash": "$2a$10$iWuhpfEHTcbN2hGfz1Z8B.LMK46KwAnl9g15MH2n7hZbwqfVGK586",
+      "password_hash": "$2a$10$SVDwN.9LzjnDgOGqiugNmeQwXQ52d7lzP0ZWy3nwFOL0/JHCR1p1K",
       "full_name": "Platform Administrator",
       "phone_number": "+201001112233",
       "role": "ADMIN",
-      "created_at": "2026-11-29T14:48:10.874Z",
-      "updated_at": "2026-11-29T14:48:10.874Z"
+      "created_at": "2026-11-29T15:36:57.880Z",
+      "updated_at": "2026-11-29T15:36:57.880Z"
     },
     {
       "id": "usr-seller-amina",
       "email": "artisan.amina@fibyti.eg",
-      "password_hash": "$2a$10$wZUoRZqo5PkiScBII37ove7f4lDKFTnLIO7lHyBGoZze.2PwN7AwG",
+      "password_hash": "$2a$10$2Y1SiQrRBh1.UzdEblmeOOoMD0/PLU44Ja6eNPYxK9BPpGCha1.l6",
       "full_name": "Amina El-Fayoumi",
       "phone_number": "+201012345678",
       "role": "SELLER",
-      "created_at": "2026-11-29T14:48:10.876Z",
-      "updated_at": "2026-11-29T14:48:10.876Z"
+      "created_at": "2026-11-29T15:36:57.883Z",
+      "updated_at": "2026-11-29T15:36:57.883Z"
     },
     {
       "id": "usr-seller-nile",
       "email": "artisan.nile@fibyti.eg",
-      "password_hash": "$2a$10$wZUoRZqo5PkiScBII37ove7f4lDKFTnLIO7lHyBGoZze.2PwN7AwG",
+      "password_hash": "$2a$10$2Y1SiQrRBh1.UzdEblmeOOoMD0/PLU44Ja6eNPYxK9BPpGCha1.l6",
       "full_name": "Youssef Akhmim",
       "phone_number": "+201023456789",
       "role": "SELLER",
-      "created_at": "2026-11-29T14:48:10.881Z",
-      "updated_at": "2026-11-29T14:48:10.881Z"
+      "created_at": "2026-11-29T15:36:57.887Z",
+      "updated_at": "2026-11-29T15:36:57.888Z"
     },
     {
       "id": "usr-seller-tarek",
       "email": "artisan.tarek@fibyti.eg",
-      "password_hash": "$2a$10$wZUoRZqo5PkiScBII37ove7f4lDKFTnLIO7lHyBGoZze.2PwN7AwG",
+      "password_hash": "$2a$10$2Y1SiQrRBh1.UzdEblmeOOoMD0/PLU44Ja6eNPYxK9BPpGCha1.l6",
       "full_name": "Tarek Leatherworks",
       "phone_number": "+201034567890",
       "role": "SELLER",
-      "created_at": "2026-11-29T14:48:10.888Z",
-      "updated_at": "2026-11-29T14:48:10.888Z"
+      "created_at": "2026-11-29T15:36:57.894Z",
+      "updated_at": "2026-11-29T15:36:57.894Z"
     },
     {
       "id": "usr-seller-siwa",
       "email": "artisan.siwa@fibyti.eg",
-      "password_hash": "$2a$10$wZUoRZqo5PkiScBII37ove7f4lDKFTnLIO7lHyBGoZze.2PwN7AwG",
+      "password_hash": "$2a$10$2Y1SiQrRBh1.UzdEblmeOOoMD0/PLU44Ja6eNPYxK9BPpGCha1.l6",
       "full_name": "Fatima Siwi",
       "phone_number": "+201045678901",
       "role": "SELLER",
-      "created_at": "2026-11-29T14:48:10.892Z",
-      "updated_at": "2026-11-29T14:48:10.892Z"
+      "created_at": "2026-11-29T15:36:57.900Z",
+      "updated_at": "2026-11-29T15:36:57.900Z"
     },
     {
       "id": "usr-buyer-sarah",
       "email": "buyer.sarah@fibyti.eg",
-      "password_hash": "$2a$10$Nq18.XsMBwuDg32qQWq8guOhYKjI7PCgrfNXib.TOStNubcUgY/YG",
+      "password_hash": "$2a$10$22DYJkZyay7Z8PkpRfpmwOJA.QAHLK5gMKi1DiPZRlLFfXovbSdXy",
       "full_name": "Sarah Mansour",
       "phone_number": "+201099887766",
       "role": "BUYER",
-      "created_at": "2026-11-29T14:48:10.899Z",
-      "updated_at": "2026-11-29T14:48:10.899Z"
+      "created_at": "2026-11-29T15:36:57.906Z",
+      "updated_at": "2026-11-29T15:36:57.906Z"
     }
   ],
   "seller_profiles": [
@@ -72,8 +72,8 @@
       "address_details": "Tunis Village, Main Workshop Road",
       "pickup_available": 1,
       "status": "APPROVED",
-      "created_at": "2026-11-29T14:48:10.878Z",
-      "updated_at": "2026-11-29T14:48:10.878Z"
+      "created_at": "2026-11-29T15:36:57.885Z",
+      "updated_at": "2026-11-29T15:36:57.885Z"
     },
     {
       "id": "sel-nile-looms",
@@ -85,8 +85,8 @@
       "address_details": "Akhmim Weavers District, Studio 12",
       "pickup_available": 1,
       "status": "APPROVED",
-      "created_at": "2026-11-29T14:48:10.884Z",
-      "updated_at": "2026-11-29T14:48:10.884Z"
+      "created_at": "2026-11-29T15:36:57.890Z",
+      "updated_at": "2026-11-29T15:36:57.890Z"
     },
     {
       "id": "sel-khedive-leather",
@@ -98,8 +98,8 @@
       "address_details": "Khan El-Khalili, Al-Muizz Street #44",
       "pickup_available": 0,
       "status": "APPROVED",
-      "created_at": "2026-11-29T14:48:10.890Z",
-      "updated_at": "2026-11-29T14:48:10.890Z"
+      "created_at": "2026-11-29T15:36:57.897Z",
+      "updated_at": "2026-11-29T15:36:57.898Z"
     },
     {
       "id": "sel-siwa-crafts",
@@ -111,8 +111,8 @@
       "address_details": "Shali Fortress District",
       "pickup_available": 1,
       "status": "APPROVED",
-      "created_at": "2026-11-29T14:48:10.893Z",
-      "updated_at": "2026-11-29T14:48:10.989Z"
+      "created_at": "2026-11-29T15:36:57.902Z",
+      "updated_at": "2026-11-29T15:36:57.985Z"
     }
   ],
   "seller_verification_docs": [
@@ -123,8 +123,8 @@
       "stored_filename": "id-doc-sample-siwa.pdf",
       "file_type": "application/pdf",
       "file_size": 1572864,
-      "created_at": "2026-11-29T14:48:10.895Z",
-      "updated_at": "2026-11-29T14:48:10.895Z"
+      "created_at": "2026-11-29T15:36:57.904Z",
+      "updated_at": "2026-11-29T15:36:57.904Z"
     }
   ],
   "categories": [
@@ -134,8 +134,8 @@
       "slug": "pottery-ceramics",
       "description": "Handcrafted Egyptian earthenware, glazed clay vases, and Fayoum pottery.",
       "image_url": "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80",
-      "created_at": "2026-11-29T14:48:10.856Z",
-      "updated_at": "2026-11-29T14:48:10.859Z"
+      "created_at": "2026-11-29T15:36:57.860Z",
+      "updated_at": "2026-11-29T15:36:57.863Z"
     },
     {
       "id": "cat-textiles",
@@ -143,8 +143,8 @@
       "slug": "handwoven-textiles",
       "description": "Authentic Akhmim cotton throws, bedspreads, and hand-loomed rugs.",
       "image_url": "https://images.unsplash.com/photo-1606744824163-985d376605aa?auto=format&fit=crop&w=600&q=80",
-      "created_at": "2026-11-29T14:48:10.862Z",
-      "updated_at": "2026-11-29T14:48:10.862Z"
+      "created_at": "2026-11-29T15:36:57.867Z",
+      "updated_at": "2026-11-29T15:36:57.867Z"
     },
     {
       "id": "cat-leather",
@@ -152,8 +152,8 @@
       "slug": "artisan-leathercraft",
       "description": "Genuine Egyptian leather bags, hand-carved poufs, and footwear.",
       "image_url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80",
-      "created_at": "2026-11-29T14:48:10.864Z",
-      "updated_at": "2026-11-29T14:48:10.864Z"
+      "created_at": "2026-11-29T15:36:57.869Z",
+      "updated_at": "2026-11-29T15:36:57.869Z"
     },
     {
       "id": "cat-jewelry",
@@ -161,8 +161,8 @@
       "slug": "fine-egyptian-jewelry",
       "description": "Sterling silver filigree, brass cartouches, and turquoise beadwork.",
       "image_url": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80",
-      "created_at": "2026-11-29T14:48:10.867Z",
-      "updated_at": "2026-11-29T14:48:10.867Z"
+      "created_at": "2026-11-29T15:36:57.871Z",
+      "updated_at": "2026-11-29T15:36:57.872Z"
     },
     {
       "id": "cat-wood",
@@ -170,8 +170,8 @@
       "slug": "woodwork-carvings",
       "description": "Mother-of-pearl inlaid boxes, olive wood bowls, and Islamic geometric screens.",
       "image_url": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80",
-      "created_at": "2026-11-29T14:48:10.871Z",
-      "updated_at": "2026-11-29T14:48:10.871Z"
+      "created_at": "2026-11-29T15:36:57.876Z",
+      "updated_at": "2026-11-29T15:36:57.877Z"
     }
   ],
   "products": [
@@ -191,8 +191,8 @@
       "stock_quantity": 12,
       "status": "PUBLISHED",
       "is_featured": 1,
-      "created_at": "2026-11-29T14:48:10.904Z",
-      "updated_at": "2026-11-29T14:48:10.904Z"
+      "created_at": "2026-11-29T15:36:57.910Z",
+      "updated_at": "2026-11-29T15:36:57.911Z"
     },
     {
       "id": "prd-fayoum-bowl-set",
@@ -210,8 +210,8 @@
       "stock_quantity": 8,
       "status": "PUBLISHED",
       "is_featured": 0,
-      "created_at": "2026-11-29T14:48:10.913Z",
-      "updated_at": "2026-11-29T14:48:10.913Z"
+      "created_at": "2026-11-29T15:36:57.920Z",
+      "updated_at": "2026-11-29T15:36:57.920Z"
     },
     {
       "id": "prd-akhmim-throw-1",
@@ -229,8 +229,8 @@
       "stock_quantity": 15,
       "status": "PUBLISHED",
       "is_featured": 1,
-      "created_at": "2026-11-29T14:48:10.920Z",
-      "updated_at": "2026-11-29T14:48:10.920Z"
+      "created_at": "2026-11-29T15:36:57.926Z",
+      "updated_at": "2026-11-29T15:36:57.926Z"
     },
     {
       "id": "prd-akhmim-cushions",
@@ -248,8 +248,8 @@
       "stock_quantity": 20,
       "status": "PUBLISHED",
       "is_featured": 0,
-      "created_at": "2026-11-29T14:48:10.927Z",
-      "updated_at": "2026-11-29T14:48:10.927Z"
+      "created_at": "2026-11-29T15:36:57.935Z",
+      "updated_at": "2026-11-29T15:36:57.935Z"
     },
     {
       "id": "prd-leather-pouf-1",
@@ -267,8 +267,8 @@
       "stock_quantity": 6,
       "status": "PUBLISHED",
       "is_featured": 1,
-      "created_at": "2026-11-29T14:48:10.934Z",
-      "updated_at": "2026-11-29T14:48:10.934Z"
+      "created_at": "2026-11-29T15:36:57.939Z",
+      "updated_at": "2026-11-29T15:36:57.939Z"
     },
     {
       "id": "prd-leather-tote",
@@ -286,91 +286,91 @@
       "stock_quantity": 5,
       "status": "PUBLISHED",
       "is_featured": 0,
-      "created_at": "2026-11-29T14:48:10.941Z",
-      "updated_at": "2026-11-29T14:48:10.941Z"
+      "created_at": "2026-11-29T15:36:57.947Z",
+      "updated_at": "2026-11-29T15:36:57.947Z"
     }
   ],
   "product_images": [
     {
-      "id": "47d8d12e-66b1-41c3-b4d8-32ddece460d6",
+      "id": "6d6f52f0-bbab-4152-affd-5ec200b5037f",
       "product_id": "prd-fayoum-vase-1",
       "image_url": "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80",
       "is_primary": 1,
       "sort_order": 0,
-      "created_at": "2026-11-29T14:48:10.909Z",
-      "updated_at": "2026-11-29T14:48:10.909Z"
+      "created_at": "2026-11-29T15:36:57.916Z",
+      "updated_at": "2026-11-29T15:36:57.916Z"
     },
     {
-      "id": "5e52f298-f919-4aae-806c-7eea18a2a69b",
+      "id": "9dfb5ddd-b255-4a87-9ded-2318286ec0ff",
       "product_id": "prd-fayoum-vase-1",
       "image_url": "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=800&q=80",
       "is_primary": 0,
       "sort_order": 1,
-      "created_at": "2026-11-29T14:48:10.911Z",
-      "updated_at": "2026-11-29T14:48:10.911Z"
+      "created_at": "2026-11-29T15:36:57.918Z",
+      "updated_at": "2026-11-29T15:36:57.918Z"
     },
     {
-      "id": "5006a3ce-bcdd-40a2-a57a-8f9475f745e9",
+      "id": "7738ede9-3b1e-4f0a-9e73-7fe4d65c4f60",
       "product_id": "prd-fayoum-bowl-set",
       "image_url": "https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=800&q=80",
       "is_primary": 1,
       "sort_order": 0,
-      "created_at": "2026-11-29T14:48:10.916Z",
-      "updated_at": "2026-11-29T14:48:10.916Z"
+      "created_at": "2026-11-29T15:36:57.923Z",
+      "updated_at": "2026-11-29T15:36:57.923Z"
     },
     {
-      "id": "47b21143-76be-42f0-86e1-e090a978f901",
+      "id": "3c2b8441-b84f-48b6-aa7c-380fcb7ffdea",
       "product_id": "prd-akhmim-throw-1",
       "image_url": "https://images.unsplash.com/photo-1606744824163-985d376605aa?auto=format&fit=crop&w=800&q=80",
       "is_primary": 1,
       "sort_order": 0,
-      "created_at": "2026-11-29T14:48:10.923Z",
-      "updated_at": "2026-11-29T14:48:10.923Z"
+      "created_at": "2026-11-29T15:36:57.930Z",
+      "updated_at": "2026-11-29T15:36:57.930Z"
     },
     {
-      "id": "0010d99d-9572-4406-ab4f-3483ffdae1d3",
+      "id": "edd46b22-f23d-42ae-b4cb-e6aa72f48df6",
       "product_id": "prd-akhmim-throw-1",
       "image_url": "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=800&q=80",
       "is_primary": 0,
       "sort_order": 1,
-      "created_at": "2026-11-29T14:48:10.925Z",
-      "updated_at": "2026-11-29T14:48:10.925Z"
+      "created_at": "2026-11-29T15:36:57.933Z",
+      "updated_at": "2026-11-29T15:36:57.933Z"
     },
     {
-      "id": "6545f5a8-80ec-4ac0-bc3d-5bfd57ec4deb",
+      "id": "b15ede4d-e86a-410b-9ffe-b0abf4b7f7d4",
       "product_id": "prd-akhmim-cushions",
       "image_url": "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=800&q=80",
       "is_primary": 1,
       "sort_order": 0,
-      "created_at": "2026-11-29T14:48:10.930Z",
-      "updated_at": "2026-11-29T14:48:10.930Z"
+      "created_at": "2026-11-29T15:36:57.937Z",
+      "updated_at": "2026-11-29T15:36:57.937Z"
     },
     {
-      "id": "18ee96b6-690e-4416-a891-7a899d46aa30",
+      "id": "66739e41-b0b0-4002-8bb8-99199f0ddad8",
       "product_id": "prd-leather-pouf-1",
       "image_url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80",
       "is_primary": 1,
       "sort_order": 0,
-      "created_at": "2026-11-29T14:48:10.937Z",
-      "updated_at": "2026-11-29T14:48:10.937Z"
+      "created_at": "2026-11-29T15:36:57.941Z",
+      "updated_at": "2026-11-29T15:36:57.941Z"
     },
     {
-      "id": "256c5c67-2e89-4e4f-9138-bca4364f1e11",
+      "id": "c21bb9ab-f937-41fa-9233-4391930bbb83",
       "product_id": "prd-leather-pouf-1",
       "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80",
       "is_primary": 0,
       "sort_order": 1,
-      "created_at": "2026-11-29T14:48:10.939Z",
-      "updated_at": "2026-11-29T14:48:10.939Z"
+      "created_at": "2026-11-29T15:36:57.944Z",
+      "updated_at": "2026-11-29T15:36:57.944Z"
     },
     {
-      "id": "fb83b007-6832-4566-bead-a7c81f374faa",
+      "id": "a364fca7-3824-485d-a510-70e486d477c9",
       "product_id": "prd-leather-tote",
       "image_url": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80",
       "is_primary": 1,
       "sort_order": 0,
-      "created_at": "2026-11-29T14:48:10.944Z",
-      "updated_at": "2026-11-29T14:48:10.944Z"
+      "created_at": "2026-11-29T15:36:57.950Z",
+      "updated_at": "2026-11-29T15:36:57.950Z"
     }
   ],
   "orders": [
@@ -391,8 +391,8 @@
       "shipping_address": "14 Maadi Degla",
       "shipping_city": "Road 206",
       "shipping_governorate": "Cairo",
-      "created_at": "2026-11-29T14:48:10.947Z",
-      "updated_at": "2026-11-29T14:48:10.947Z"
+      "created_at": "2026-11-29T15:36:57.953Z",
+      "updated_at": "2026-11-29T15:36:57.953Z"
     }
   ],
   "order_shipments": [
@@ -407,8 +407,8 @@
       "seller_net_amount_egp": 666.4,
       "fulfillment_status": "CONFIRMED",
       "tracking_number": "EGPOST-98231-FAY",
-      "created_at": "2026-11-29T14:48:10.952Z",
-      "updated_at": "2026-11-29T14:48:10.952Z"
+      "created_at": "2026-11-29T15:36:57.956Z",
+      "updated_at": "2026-11-29T15:36:57.956Z"
     },
     {
       "id": "shp-1001-akhmim",
@@ -421,13 +421,13 @@
       "seller_net_amount_egp": 1225,
       "fulfillment_status": "IN_SHIPMENT",
       "tracking_number": "BOSTA-EX-8832-SHG",
-      "created_at": "2026-11-29T14:48:10.958Z",
-      "updated_at": "2026-11-29T14:48:10.958Z"
+      "created_at": "2026-11-29T15:36:57.962Z",
+      "updated_at": "2026-11-29T15:36:57.962Z"
     }
   ],
   "order_items": [
     {
-      "id": "56527901-38d0-4c58-9bfc-c3562fcc87b8",
+      "id": "5e980612-0142-4c9a-ad22-f2c9378a789d",
       "order_id": "FB-2026-1001",
       "shipment_id": "shp-1001-amina",
       "product_id": "prd-fayoum-vase-1",
@@ -435,11 +435,11 @@
       "unit_price_egp": 680,
       "quantity": 1,
       "total_price_egp": 680,
-      "created_at": "2026-11-29T14:48:10.955Z",
-      "updated_at": "2026-11-29T14:48:10.955Z"
+      "created_at": "2026-11-29T15:36:57.959Z",
+      "updated_at": "2026-11-29T15:36:57.959Z"
     },
     {
-      "id": "c0c5dcdc-e502-472b-980b-25d2f1c9548d",
+      "id": "7e0d6f60-8ee9-4fb5-a58e-611ec68c1816",
       "order_id": "FB-2026-1001",
       "shipment_id": "shp-1001-akhmim",
       "product_id": "prd-akhmim-throw-1",
@@ -447,13 +447,13 @@
       "unit_price_egp": 1250,
       "quantity": 1,
       "total_price_egp": 1250,
-      "created_at": "2026-11-29T14:48:10.960Z",
-      "updated_at": "2026-11-29T14:48:10.960Z"
+      "created_at": "2026-11-29T15:36:57.964Z",
+      "updated_at": "2026-11-29T15:36:57.964Z"
     }
   ],
   "whatsapp_logs": [
     {
-      "id": "db7a93dc-9daa-4811-86c8-bc476d932df9",
+      "id": "f283e8f7-0a5c-4d5a-a2e5-9f0e2333c812",
       "order_id": "FB-2026-1001",
       "recipient_phone": "+201099887766",
       "event_type": "ORDER_STATUS_CONFIRMED",
@@ -461,18 +461,18 @@
       "status": "DEMO_SIMULATED",
       "is_demo_mode": 1,
       "status_message": "Demo Mode: API credentials not configured. WhatsApp message was logged and simulated in Demo Inspector.",
-      "created_at": "2026-11-29T14:48:10.963Z",
-      "updated_at": "2026-11-29T14:48:10.963Z"
+      "created_at": "2026-11-29T15:36:57.967Z",
+      "updated_at": "2026-11-29T15:36:57.967Z"
     }
   ],
   "database_backups": [
     {
-      "id": "03d459ea-43e7-408f-a046-f659dbc0cd92",
-      "filename": "fi_byti_backup_2026-11-29T14-48-11-021Z.db",
+      "id": "ad23b9c9-9c17-4697-ad6f-161f1bec30c5",
+      "filename": "fi_byti_backup_2026-11-29T15-36-58-042Z.db",
       "file_size": 18765,
       "backup_type": "MANUAL",
-      "created_at": "2026-11-29T14:48:11.025Z",
-      "updated_at": "2026-11-29T14:48:11.025Z"
+      "created_at": "2026-11-29T15:36:58.048Z",
+      "updated_at": "2026-11-29T15:36:58.048Z"
     }
   ]
 }

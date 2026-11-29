@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ShoppingBag, ArrowRight, ShieldCheck, Sparkles, MapPin, Truck } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useLanguage } from '../context/LanguageContext';
+import { getProductName, getProductMaterials, getStoreName, getCategoryName } from '../utils/productUtils';
 
 export default function HomePage() {
   const { lang, t } = useLanguage();
@@ -136,7 +137,7 @@ export default function HomePage() {
               </div>
               <div className="p-3 text-center">
                 <h3 className="font-serif font-bold text-sm text-artisan-slate dark:text-slate-100 group-hover:text-artisan-terracotta transition">
-                  {lang === 'ar' && cat.name_ar ? cat.name_ar : cat.name}
+                  {getCategoryName(cat, lang)}
                 </h3>
               </div>
             </Link>
@@ -152,52 +153,58 @@ export default function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {featuredProducts.map((product) => (
-            <div
-              key={product.id}
-              className="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm border border-artisan-terracotta/15 dark:border-slate-800 flex flex-col hover:shadow-lg transition group"
-            >
-              <div className="relative h-64 overflow-hidden bg-artisan-sand dark:bg-slate-800">
-                <img
-                  src={product.primary_image}
-                  alt={product.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                />
-                <div className="absolute top-3 left-3 rtl:left-auto rtl:right-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm text-artisan-slate dark:text-slate-200 text-[11px] font-medium px-2.5 py-1 rounded-full border dark:border-slate-700">
-                  📍 {product.seller_city}
-                </div>
-              </div>
+          {featuredProducts.map((product) => {
+            const productName = getProductName(product, lang);
+            const productMat = getProductMaterials(product, lang);
+            const storeName = getStoreName(product, lang);
 
-              <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                <div>
-                  <div className="text-[11px] font-semibold text-artisan-terracotta uppercase tracking-wider mb-1">
-                    {product.store_name}
+            return (
+              <div
+                key={product.id}
+                className="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm border border-artisan-terracotta/15 dark:border-slate-800 flex flex-col hover:shadow-lg transition group"
+              >
+                <div className="relative h-64 overflow-hidden bg-artisan-sand dark:bg-slate-800">
+                  <img
+                    src={product.primary_image}
+                    alt={productName}
+                    className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                  />
+                  <div className="absolute top-3 left-3 rtl:left-auto rtl:right-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm text-artisan-slate dark:text-slate-200 text-[11px] font-medium px-2.5 py-1 rounded-full border dark:border-slate-700">
+                    📍 {product.seller_city}
                   </div>
-                  <Link to={`/products/${product.id}`} className="font-serif font-bold text-base text-artisan-slate dark:text-white hover:text-artisan-terracotta line-clamp-2 transition">
-                    {lang === 'ar' && product.name_ar ? product.name_ar : product.name}
-                  </Link>
-                  <p className="text-xs text-artisan-slate/60 dark:text-slate-400 mt-1 line-clamp-2">
-                    {product.materials}
-                  </p>
                 </div>
 
-                <div className="pt-3 border-t dark:border-slate-800 flex items-center justify-between">
+                <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                   <div>
-                    <span className="text-xs text-gray-500 dark:text-slate-400 block">{t('price')}</span>
-                    <span className="font-bold text-lg text-artisan-slate dark:text-amber-100">{product.price_egp} <span className="text-xs font-normal">{t('egp')}</span></span>
+                    <div className="text-[11px] font-semibold text-artisan-terracotta uppercase tracking-wider mb-1">
+                      {storeName}
+                    </div>
+                    <Link to={`/products/${product.id}`} className="font-serif font-bold text-base text-artisan-slate dark:text-white hover:text-artisan-terracotta line-clamp-2 transition">
+                      {productName}
+                    </Link>
+                    <p className="text-xs text-artisan-slate/60 dark:text-slate-400 mt-1 line-clamp-2">
+                      {productMat}
+                    </p>
                   </div>
 
-                  <button
-                    onClick={() => addToCart(product, 1)}
-                    className="bg-artisan-terracotta text-white p-2.5 rounded-xl hover:bg-artisan-terracotta-dark shadow-sm transition"
-                    title={t('addToCart')}
-                  >
-                    <ShoppingBag className="w-5 h-5" />
-                  </button>
+                  <div className="pt-3 border-t dark:border-slate-800 flex items-center justify-between">
+                    <div>
+                      <span className="text-xs text-gray-400 block">{t('price')}</span>
+                      <span className="font-bold text-lg text-artisan-slate dark:text-amber-100">{product.price_egp} <span className="text-xs font-normal">{t('egp')}</span></span>
+                    </div>
+
+                    <button
+                      onClick={() => addToCart(product, 1)}
+                      className="bg-artisan-terracotta text-white p-2.5 rounded-xl hover:bg-artisan-terracotta-dark shadow-sm transition"
+                      title={t('addToCart')}
+                    >
+                      <ShoppingBag className="w-5 h-5" />
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
     </div>
