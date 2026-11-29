@@ -107,6 +107,24 @@ export const strings = {
 
     lawNotice: "Egypt Personal Data Protection Law No. 151 of 2020 Compliant",
 
+    // REGISTRATION FORM STRINGS
+    joinFiByti: "Join Fi Byti Marketplace",
+    createAccountDesc: "Create a buyer account to shop Egyptian crafts or register your artisan studio.",
+    iWantTo: "I want to:",
+    shopCraftsBuyer: "Shop Crafts (Buyer Account)",
+    sellCraftsArtisan: "Sell Crafts (Artisan Studio)",
+    passwordLabel: "Account Password *",
+    confirmPasswordLabel: "Confirm Password *",
+    artisanStoreDetails: "Artisan Studio & Workshop Details",
+    storeNameLabel: "Artisan Store / Studio Name *",
+    storeBioLabel: "Studio Bio / Regional Craft Story *",
+    addressDetailsLabel: "Workshop Street Address *",
+    pickupOptionLabel: "Enable Direct Pickup from Workshop (0 EGP) *",
+    verificationDisclosure: "Identity verification PDF/JPG document required after registration per Law 151/2020 guidelines.",
+    createAccountBtn: "Create My Account & Join",
+    registering: "Registering Account...",
+    alreadyHaveAccount: "Already have an account?",
+
     quickDemoAccounts: "1-Click Quick Demo Accounts",
     quickDemoSubtitle: "Select any demo persona below to auto-fill credentials and sign in instantly:",
     adminPersona: "Platform Administrator",
@@ -248,6 +266,24 @@ export const strings = {
     processingOrder: "جاري تنفيذ الطلب...",
 
     lawNotice: "متوافق مع قانون حماية البيانات الشخصية المصري رقم 151 لسنة 2020",
+
+    // REGISTRATION FORM STRINGS (ARABIC)
+    joinFiByti: "انضم إلى منصة في بيتي",
+    createAccountDesc: "أنشئ حساب مشتري لتسوق الحرف المصرية أو سجل ورشتك كحرفي بائع.",
+    iWantTo: "أرغب في:",
+    shopCraftsBuyer: "تسوق الحرف (حساب مشتري)",
+    sellCraftsArtisan: "بيع الحرف اليدوية (حساب حرفي بائع)",
+    passwordLabel: "كلمة المرور للحساب *",
+    confirmPasswordLabel: "تأكيد كلمة المرور *",
+    artisanStoreDetails: "بيانات الورشة المتخصصة والمتجر",
+    storeNameLabel: "اسم الورشة أو المتجر الحرفي *",
+    storeBioLabel: "قصة الورشة والتراث الحرفي *",
+    addressDetailsLabel: "عنوان الورشة بالتفصيل *",
+    pickupOptionLabel: "تفعيل خيار الاستلام المباشر من الورشة (مجاناً) *",
+    verificationDisclosure: "يلزم رفع صورة الرقم القومي أو مستند التوثيق بعد التسجيل بموجب قانون 151 لسنة 2020.",
+    createAccountBtn: "إنشاء حسابي والانضمام",
+    registering: "جاري إنشاء الحساب...",
+    alreadyHaveAccount: "لديك حساب بالفعل؟",
 
     quickDemoAccounts: "حسابات تجريبية سريعة بنقرة واحدة",
     quickDemoSubtitle: "اختر أي حساب تجريبي أدناه لتعبئة بيانات الدخول والتسجيل فوراً:",

@@ -51,6 +51,7 @@ const INITIAL_DB = {
       packaging_details: 'Double-walled corrugated box.',
       production_time_days: 3,
       stock_quantity: 12,
+      pickup_available: 1,
       status: 'PUBLISHED',
       primary_image: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80'
     },
@@ -74,6 +75,7 @@ const INITIAL_DB = {
       packaging_details: 'Padded wooden crate.',
       production_time_days: 4,
       stock_quantity: 8,
+      pickup_available: 1,
       status: 'PUBLISHED',
       primary_image: 'https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=800&q=80'
     },
@@ -97,6 +99,7 @@ const INITIAL_DB = {
       packaging_details: 'Organic linen dust bag.',
       production_time_days: 2,
       stock_quantity: 15,
+      pickup_available: 1,
       status: 'PUBLISHED',
       primary_image: 'https://images.unsplash.com/photo-1606744824163-985d376605aa?auto=format&fit=crop&w=800&q=80'
     },
@@ -120,6 +123,7 @@ const INITIAL_DB = {
       packaging_details: 'Cotton drawstring bag.',
       production_time_days: 1,
       stock_quantity: 20,
+      pickup_available: 1,
       status: 'PUBLISHED',
       primary_image: 'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=800&q=80'
     },
@@ -143,6 +147,7 @@ const INITIAL_DB = {
       packaging_details: 'Poly-sleeve inside carton.',
       production_time_days: 5,
       stock_quantity: 6,
+      pickup_available: 0,
       status: 'PUBLISHED',
       primary_image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80'
     },
@@ -166,6 +171,7 @@ const INITIAL_DB = {
       packaging_details: 'Canvas dust cover.',
       production_time_days: 4,
       stock_quantity: 5,
+      pickup_available: 0,
       status: 'PUBLISHED',
       primary_image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80'
     }
@@ -241,21 +247,21 @@ const INITIAL_DB = {
 };
 
 function getDb() {
-  const saved = localStorage.getItem('fibyti_ghpages_db_v6');
+  const saved = localStorage.getItem('fibyti_ghpages_db_v7');
   if (!saved) {
-    localStorage.setItem('fibyti_ghpages_db_v6', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v7', JSON.stringify(INITIAL_DB));
     return INITIAL_DB;
   }
   try {
     return JSON.parse(saved);
   } catch (e) {
-    localStorage.setItem('fibyti_ghpages_db_v6', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v7', JSON.stringify(INITIAL_DB));
     return INITIAL_DB;
   }
 }
 
 function saveDb(db) {
-  localStorage.setItem('fibyti_ghpages_db_v6', JSON.stringify(db));
+  localStorage.setItem('fibyti_ghpages_db_v7', JSON.stringify(db));
 }
 
 // Intercept window.fetch for /api
@@ -324,7 +330,7 @@ function handleMockRequest(url, config = {}) {
 
   // Reset Demo Endpoint
   if (url.includes('/api/reset-demo')) {
-    localStorage.setItem('fibyti_ghpages_db_v6', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v7', JSON.stringify(INITIAL_DB));
     return { status: 200, body: { message: 'Demo data reset successfully.' } };
   }
 
@@ -367,7 +373,7 @@ function handleMockRequest(url, config = {}) {
         city: body.city || 'Cairo',
         governorate: body.governorate || 'Cairo',
         address_details: body.addressDetails || '',
-        pickup_available: 1,
+        pickup_available: body.pickupAvailable ? 1 : 0,
         status: 'PENDING_VERIFICATION'
       };
       db.seller_profiles.push(sellerProfile);
@@ -410,11 +416,13 @@ function handleMockRequest(url, config = {}) {
             ...p,
             seller_id: sp.id,
             store_name: sp.store_name,
+            store_name_en: sp.store_name_en,
+            store_name_ar: sp.store_name_ar,
             store_bio: sp.store_bio,
             seller_city: sp.city,
             seller_governorate: sp.governorate,
             seller_address: sp.address_details,
-            pickup_available: sp.pickup_available,
+            pickup_available: sp.pickup_available !== undefined ? sp.pickup_available : (p.pickup_available || 1),
             seller_person_name: u.full_name,
             images: [{ id: 'img-1', image_url: p.primary_image }]
           }
@@ -430,7 +438,10 @@ function handleMockRequest(url, config = {}) {
       return {
         ...p,
         store_name: sp.store_name,
+        store_name_en: sp.store_name_en,
+        store_name_ar: sp.store_name_ar,
         seller_city: sp.city,
+        pickup_available: sp.pickup_available !== undefined ? sp.pickup_available : (p.pickup_available || 1),
         images: [{ image_url: p.primary_image }]
       };
     });
@@ -481,6 +492,7 @@ function handleMockRequest(url, config = {}) {
         packaging_details: body.packagingDetails || 'Craft box',
         production_time_days: parseInt(body.productionTimeDays) || 2,
         stock_quantity: parseInt(body.stockQuantity) || 10,
+        pickup_available: profile.pickup_available !== undefined ? profile.pickup_available : 1,
         status: body.status || 'PUBLISHED',
         primary_image: body.existingPhotoUrls || 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80'
       };
