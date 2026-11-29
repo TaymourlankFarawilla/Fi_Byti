@@ -8,7 +8,6 @@ export function CartProvider({ children }) {
     if (!saved) return [];
     try {
       const parsed = JSON.parse(saved);
-      // Filter out invalid items
       return Array.isArray(parsed) ? parsed.filter(i => i && i.productId && i.sellerProfileId) : [];
     } catch (e) {
       return [];
@@ -43,7 +42,14 @@ export function CartProvider({ children }) {
           return prev;
         }
         const updated = [...prev];
-        updated[existingIdx] = { ...existing, quantity: newQty };
+        updated[existingIdx] = {
+          ...existing,
+          quantity: newQty,
+          name: product.name || existing.name,
+          name_ar: product.name_ar || existing.name_ar,
+          materials: product.materials || existing.materials,
+          materials_ar: product.materials_ar || existing.materials_ar
+        };
         return updated;
       } else {
         if (quantity > stockAvailable) {
@@ -53,10 +59,12 @@ export function CartProvider({ children }) {
         return [...prev, {
           productId: product.id,
           name: product.name,
+          name_ar: product.name_ar,
           priceEgp: product.price_egp,
           stockQuantity: stockAvailable,
           sellerProfileId: product.seller_id || product.seller_profile_id,
           storeName: product.store_name || 'Artisan Workshop',
+          store_name_ar: product.store_name_ar || product.store_name,
           sellerCity: product.seller_city || product.city || 'Cairo',
           pickupAvailable: product.pickup_available === 1 || product.pickup_available === true,
           imageUrl: product.images && product.images[0] ? product.images[0].image_url : (product.primary_image || 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80'),
@@ -111,6 +119,7 @@ export function CartProvider({ children }) {
       acc[sId] = {
         sellerId: sId,
         storeName: item.storeName || 'Artisan Workshop',
+        store_name_ar: item.store_name_ar || item.storeName,
         sellerCity: item.sellerCity || 'Cairo',
         pickupAvailable: item.pickupAvailable,
         items: [],
