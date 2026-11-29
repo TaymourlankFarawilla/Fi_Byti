@@ -9,7 +9,7 @@ import {
 
 export default function AdminDashboard() {
   const { user, token } = useAuth();
-  const { t, isRtl } = useLanguage();
+  const { t, lang, isRtl } = useLanguage();
   const navigate = useNavigate();
 
   // Route protection
@@ -49,7 +49,7 @@ export default function AdminDashboard() {
       loadBackups();
       loadUsers();
     }
-  }, [token]);
+  }, [token, lang]);
 
   const loadVerifications = async () => {
     try {
@@ -127,7 +127,7 @@ export default function AdminDashboard() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Approval failed.');
 
-      setActionMsg(`✓ Store "${storeName}" has been APPROVED & ACTIVATED!`);
+      setActionMsg(isRtl ? `✓ تم اعتماد وتفعيل متجر "${storeName}" بنجاح!` : `✓ Store "${storeName}" has been APPROVED & ACTIVATED!`);
       setInspectingDocSeller(null);
       loadVerifications();
       loadUsers();
@@ -244,9 +244,9 @@ export default function AdminDashboard() {
         </div>
 
         {pendingCount > 0 && (
-          <div className="bg-amber-500 text-slate-950 px-4 py-2 rounded-xl font-extrabold text-xs flex items-center space-x-2 animate-pulse">
+          <div className="bg-amber-500 text-slate-950 px-4 py-2 rounded-xl font-extrabold text-xs flex items-center space-x-2 rtl:space-x-reverse animate-pulse">
             <AlertCircle className="w-4 h-4" />
-            <span>{pendingCount} Seller Verification(s) Pending Review</span>
+            <span>{pendingCount} {isRtl ? 'طلبات توثيق قيد المراجعة' : 'Seller Verification(s) Pending Review'}</span>
           </div>
         )}
       </div>
@@ -267,7 +267,7 @@ export default function AdminDashboard() {
           }`}
         >
           <FileText className="w-4 h-4" />
-          <span>Verification Queue ({pendingCount})</span>
+          <span>{t('tabVerifications')} ({pendingCount})</span>
         </button>
 
         <button
@@ -277,7 +277,7 @@ export default function AdminDashboard() {
           }`}
         >
           <DollarSign className="w-4 h-4" />
-          <span>Platform 2% Commission & GMV</span>
+          <span>{t('tabFinancials')}</span>
         </button>
 
         <button
@@ -287,7 +287,7 @@ export default function AdminDashboard() {
           }`}
         >
           <MessageSquare className="w-4 h-4" />
-          <span>WhatsApp Demo Inspector</span>
+          <span>{t('tabWhatsApp')}</span>
         </button>
 
         <button
@@ -297,7 +297,7 @@ export default function AdminDashboard() {
           }`}
         >
           <HardDrive className="w-4 h-4" />
-          <span>Database Backup Manager</span>
+          <span>{t('tabBackups')}</span>
         </button>
 
         <button
@@ -307,7 +307,7 @@ export default function AdminDashboard() {
           }`}
         >
           <Users className="w-4 h-4" />
-          <span>User Accounts</span>
+          <span>{t('tabUsers')}</span>
         </button>
       </div>
 
@@ -336,14 +336,14 @@ export default function AdminDashboard() {
                     </div>
 
                     <span className="bg-amber-100 text-amber-900 border border-amber-300 font-bold px-3 py-1 rounded-full text-[11px]">
-                      PENDING REVIEW
+                      {t('pendingReview')}
                     </span>
                   </div>
 
                   {/* Document metadata & In-App Inspector Modal Trigger */}
                   <div className="bg-artisan-sand dark:bg-slate-800 p-4 rounded-xl border border-artisan-terracotta/20 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <strong className="text-artisan-slate dark:text-white block text-xs">Uploaded Identity Document:</strong>
+                      <strong className="text-artisan-slate dark:text-white block text-xs">{t('uploadedDoc')}:</strong>
                       <span className="text-gray-600 dark:text-slate-300 font-mono text-[11px]">{seller.original_filename || 'National_ID.pdf'}</span>
                       <span className="text-gray-400 ml-2">({seller.file_type}, {((seller.file_size || 1572864) / (1024 * 1024)).toFixed(2)} MB)</span>
                     </div>
@@ -380,18 +380,18 @@ export default function AdminDashboard() {
 
           {/* All Sellers Overview Table with Suspend / Re-activate Store Controls */}
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-artisan-terracotta/20 dark:border-slate-800 p-6 space-y-4">
-            <h3 className="font-serif font-bold text-base text-artisan-slate dark:text-white">All Registered Marketplace Sellers & Store Actions</h3>
+            <h3 className="font-serif font-bold text-base text-artisan-slate dark:text-white">{t('allRegisteredSellers')}</h3>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left rtl:text-right text-xs border-collapse">
                 <thead>
                   <tr className="border-b bg-artisan-sand/60 dark:bg-slate-800 text-gray-700 dark:text-slate-300 font-bold">
-                    <th className="p-3">Store Name</th>
-                    <th className="p-3">Artisan Owner</th>
-                    <th className="p-3">City</th>
-                    <th className="p-3">Products</th>
-                    <th className="p-3">Status</th>
-                    <th className="p-3">Admin Actions</th>
+                    <th className="p-3">{t('tableName')}</th>
+                    <th className="p-3">{t('tableOwner')}</th>
+                    <th className="p-3">{t('tableCity')}</th>
+                    <th className="p-3">{t('tableProducts')}</th>
+                    <th className="p-3">{t('tableStatus')}</th>
+                    <th className="p-3">{t('tableActions')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y dark:divide-slate-800">
@@ -416,7 +416,7 @@ export default function AdminDashboard() {
                             className="bg-red-50 text-red-700 border border-red-200 px-3 py-1 rounded-lg font-bold hover:bg-red-100 text-[11px] flex items-center space-x-1 rtl:space-x-reverse"
                           >
                             <Ban className="w-3.5 h-3.5" />
-                            <span>Disable / Suspend Store</span>
+                            <span>{t('disableStore')}</span>
                           </button>
                         ) : (
                           <button
@@ -424,7 +424,7 @@ export default function AdminDashboard() {
                             className="bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-lg font-bold hover:bg-emerald-100 text-[11px] flex items-center space-x-1 rtl:space-x-reverse"
                           >
                             <Play className="w-3.5 h-3.5" />
-                            <span>Re-activate Store</span>
+                            <span>{t('reactivateStore')}</span>
                           </button>
                         )}
                       </td>
@@ -440,54 +440,54 @@ export default function AdminDashboard() {
       {/* TAB 2: FINANCIALS & 2% COMMISSION */}
       {activeTab === 'financials' && (
         <div className="space-y-6">
-          <h3 className="font-serif font-bold text-lg text-artisan-slate dark:text-white">Platform Financial Overview</h3>
+          <h3 className="font-serif font-bold text-lg text-artisan-slate dark:text-white">{t('financialOverview')}</h3>
 
           {financials && financials.summary && (
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
               <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-artisan-terracotta/20 dark:border-slate-800 shadow-sm space-y-1">
-                <span className="text-[11px] text-gray-500 font-bold uppercase">Grand Total GMV</span>
-                <div className="text-2xl font-extrabold text-artisan-slate dark:text-white">{financials.summary.grandTotalGmv} EGP</div>
+                <span className="text-[11px] text-gray-500 font-bold uppercase">{t('totalGmv')}</span>
+                <div className="text-2xl font-extrabold text-artisan-slate dark:text-white">{financials.summary.grandTotalGmv} {t('egp')}</div>
               </div>
 
               <div className="bg-amber-50 dark:bg-amber-950/40 p-5 rounded-2xl border border-amber-300 dark:border-amber-700 shadow-sm space-y-1">
-                <span className="text-[11px] text-amber-900 dark:text-amber-300 font-bold uppercase">2% Platform Commission</span>
-                <div className="text-2xl font-extrabold text-amber-700 dark:text-amber-300">{financials.summary.totalPlatformCommission} EGP</div>
-                <p className="text-[10px] text-amber-800 dark:text-amber-400">Direct platform revenue</p>
+                <span className="text-[11px] text-amber-900 dark:text-amber-300 font-bold uppercase">{t('platformCommission2Percent')}</span>
+                <div className="text-2xl font-extrabold text-amber-700 dark:text-amber-300">{financials.summary.totalPlatformCommission} {t('egp')}</div>
+                <p className="text-[10px] text-amber-800 dark:text-amber-400">{t('directPlatformRevenue')}</p>
               </div>
 
               <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-artisan-terracotta/20 dark:border-slate-800 shadow-sm space-y-1">
-                <span className="text-[11px] text-gray-500 font-bold uppercase">Total Shipping Collected</span>
-                <div className="text-2xl font-extrabold text-artisan-terracotta">{financials.summary.totalShippingCollected} EGP</div>
+                <span className="text-[11px] text-gray-500 font-bold uppercase">{t('totalShippingCollected')}</span>
+                <div className="text-2xl font-extrabold text-artisan-terracotta">{financials.summary.totalShippingCollected} {t('egp')}</div>
               </div>
 
               <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-artisan-terracotta/20 dark:border-slate-800 shadow-sm space-y-1">
-                <span className="text-[11px] text-gray-500 font-bold uppercase">Gateway Fees</span>
-                <div className="text-2xl font-extrabold text-gray-700 dark:text-slate-300">{financials.summary.totalGatewayFees} EGP</div>
+                <span className="text-[11px] text-gray-500 font-bold uppercase">{t('gatewayFees')}</span>
+                <div className="text-2xl font-extrabold text-gray-700 dark:text-slate-300">{financials.summary.totalGatewayFees} {t('egp')}</div>
               </div>
             </div>
           )}
 
           {/* Seller Breakdown Table */}
           <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-artisan-terracotta/20 dark:border-slate-800 space-y-4">
-            <h4 className="font-serif font-bold text-base text-artisan-slate dark:text-white">Seller Gross vs 2% Commission Breakdown</h4>
+            <h4 className="font-serif font-bold text-base text-artisan-slate dark:text-white">{t('sellerBreakdownTitle')}</h4>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left rtl:text-right text-xs border-collapse">
                 <thead>
                   <tr className="border-b bg-artisan-sand/60 dark:bg-slate-800 text-gray-700 dark:text-slate-300 font-bold">
-                    <th className="p-3">Store Name</th>
-                    <th className="p-3">Gross Product Sales</th>
-                    <th className="p-3">Platform 2% Commission</th>
-                    <th className="p-3">Net Seller Payout (98%)</th>
+                    <th className="p-3">{t('tableName')}</th>
+                    <th className="p-3">{t('grossProductSales')}</th>
+                    <th className="p-3">{t('platformCommission2Percent')}</th>
+                    <th className="p-3">{t('netSellerPayout98')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y dark:divide-slate-800">
                   {financials && financials.sellerBreakdown.map((sb, idx) => (
                     <tr key={idx} className="hover:bg-gray-50 dark:hover:bg-slate-800/50">
                       <td className="p-3 font-bold text-artisan-slate dark:text-white">{sb.store_name}</td>
-                      <td className="p-3">{sb.seller_gross_sales} EGP</td>
-                      <td className="p-3 font-bold text-amber-700 dark:text-amber-400">{sb.platform_commission_collected} EGP</td>
-                      <td className="p-3 font-bold text-emerald-700 dark:text-emerald-400">{sb.seller_net_payout} EGP</td>
+                      <td className="p-3">{sb.seller_gross_sales} {t('egp')}</td>
+                      <td className="p-3 font-bold text-amber-700 dark:text-amber-400">{sb.platform_commission_collected} {t('egp')}</td>
+                      <td className="p-3 font-bold text-emerald-700 dark:text-emerald-400">{sb.seller_net_payout} {t('egp')}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -502,12 +502,12 @@ export default function AdminDashboard() {
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="font-serif font-bold text-lg text-artisan-slate dark:text-white">WhatsApp Business API Audit Logs</h3>
-              <p className="text-xs text-gray-500">Inspect dispatched & simulated WhatsApp notifications triggered by order status changes</p>
+              <h3 className="font-serif font-bold text-lg text-artisan-slate dark:text-white">{t('whatsappAuditLogs')}</h3>
+              <p className="text-xs text-gray-500">{t('whatsappSubtitle')}</p>
             </div>
             <button onClick={loadWhatsappLogs} className="p-2 border rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 text-xs flex items-center space-x-1 rtl:space-x-reverse">
               <RefreshCw className="w-3.5 h-3.5" />
-              <span>Refresh</span>
+              <span>{t('refresh')}</span>
             </button>
           </div>
 
@@ -524,12 +524,12 @@ export default function AdminDashboard() {
                   <span className={`px-2.5 py-0.5 rounded-full font-bold text-[10px] ${
                     log.is_demo_mode ? 'bg-amber-500 text-slate-950' : 'bg-emerald-500 text-white'
                   }`}>
-                    {log.is_demo_mode ? 'DEMO SIMULATED' : 'LIVE SENT'}
+                    {log.is_demo_mode ? t('demoSimulated') : t('liveSent')}
                   </span>
                 </div>
 
                 <div className="text-emerald-200">{log.status_message}</div>
-                <div className="text-[11px] text-gray-400">Recipient Phone: <span className="text-emerald-300 font-mono font-bold">{log.recipient_phone}</span></div>
+                <div className="text-[11px] text-gray-400">{t('recipientPhone')}: <span className="text-emerald-300 font-mono font-bold">{log.recipient_phone}</span></div>
 
                 <div className="bg-slate-900 p-3 rounded-xl font-mono text-[10px] text-emerald-300 overflow-x-auto">
                   <pre>{log.payload_json}</pre>
@@ -545,8 +545,8 @@ export default function AdminDashboard() {
         <div className="space-y-6 max-w-3xl">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="font-serif font-bold text-lg text-artisan-slate dark:text-white">Automated & Online Database Backups</h3>
-              <p className="text-xs text-gray-500">Scheduled 24-hour backups + 1-click manual snapshot utility</p>
+              <h3 className="font-serif font-bold text-lg text-artisan-slate dark:text-white">{t('backupManagerTitle')}</h3>
+              <p className="text-xs text-gray-500">{t('backupSubtitle')}</p>
             </div>
 
             <button
@@ -555,7 +555,7 @@ export default function AdminDashboard() {
               className="bg-artisan-slate text-white px-4 py-2.5 rounded-xl font-medium text-xs hover:bg-slate-800 flex items-center space-x-2 rtl:space-x-reverse shadow-sm"
             >
               <HardDrive className="w-4 h-4 text-amber-400" />
-              <span>{creatingBackup ? 'Creating Snapshot...' : 'Trigger Instant Manual Backup'}</span>
+              <span>{creatingBackup ? t('creatingSnapshot') : t('triggerBackupBtn')}</span>
             </button>
           </div>
 
@@ -566,7 +566,7 @@ export default function AdminDashboard() {
           )}
 
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-artisan-terracotta/20 dark:border-slate-800 p-6 space-y-4">
-            <h4 className="font-serif font-bold text-base text-artisan-slate dark:text-white">Backup Archives</h4>
+            <h4 className="font-serif font-bold text-base text-artisan-slate dark:text-white">{t('backupArchives')}</h4>
 
             <div className="space-y-2 text-xs">
               {backups.map((b) => (
@@ -587,18 +587,18 @@ export default function AdminDashboard() {
       {/* TAB 5: USERS */}
       {activeTab === 'users' && (
         <div className="space-y-6">
-          <h3 className="font-serif font-bold text-lg text-artisan-slate dark:text-white">Platform Registered Accounts</h3>
+          <h3 className="font-serif font-bold text-lg text-artisan-slate dark:text-white">{t('registeredAccountsTitle')}</h3>
 
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-artisan-terracotta/20 dark:border-slate-800 p-6">
             <div className="overflow-x-auto">
               <table className="w-full text-left rtl:text-right text-xs border-collapse">
                 <thead>
                   <tr className="border-b bg-artisan-sand/60 dark:bg-slate-800 text-gray-700 dark:text-slate-300 font-bold">
-                    <th className="p-3">Full Name</th>
-                    <th className="p-3">Email Address</th>
-                    <th className="p-3">Phone</th>
-                    <th className="p-3">Role</th>
-                    <th className="p-3">Seller Store</th>
+                    <th className="p-3">{t('fullName')}</th>
+                    <th className="p-3">{t('emailAddress')}</th>
+                    <th className="p-3">{t('phone')}</th>
+                    <th className="p-3">{t('role')}</th>
+                    <th className="p-3">{t('sellerStore')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y dark:divide-slate-800">
@@ -618,14 +618,14 @@ export default function AdminDashboard() {
         </div>
       )}
 
-      {/* INSPECT ID FILE MODAL (Replaces broken 404 page link) */}
+      {/* INSPECT ID FILE MODAL */}
       {inspectingDocSeller && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white dark:bg-slate-900 text-artisan-slate dark:text-white rounded-3xl max-w-xl w-full p-6 shadow-2xl space-y-5 text-xs">
             <div className="flex items-center justify-between border-b dark:border-slate-800 pb-3">
               <div className="flex items-center space-x-2 rtl:space-x-reverse font-serif font-bold text-base text-artisan-slate dark:text-white">
                 <FileCheck className="w-5 h-5 text-amber-500" />
-                <span>Identity Verification Document Inspector</span>
+                <span>{t('inspectModalTitle')}</span>
               </div>
               <button onClick={() => setInspectingDocSeller(null)} className="text-gray-400 font-bold text-base">✕</button>
             </div>
@@ -641,19 +641,19 @@ export default function AdminDashboard() {
 
               <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border dark:border-slate-700 space-y-2">
                 <div className="flex items-center justify-between font-mono text-[11px]">
-                  <span>📄 Filename:</span>
+                  <span>📄 {t('uploadedDoc')}:</span>
                   <strong className="text-artisan-terracotta">{inspectingDocSeller.original_filename || 'Fatima_Siwa_National_ID.pdf'}</strong>
                 </div>
                 <div className="flex items-center justify-between font-mono text-[11px]">
-                  <span>🔒 Access Route:</span>
-                  <span className="text-gray-500">Protected Admin File Stream</span>
+                  <span>🔒 Route:</span>
+                  <span className="text-gray-500">{t('docRoute')}</span>
                 </div>
                 <div className="flex items-center justify-between font-mono text-[11px]">
-                  <span>📦 File Size:</span>
+                  <span>📦 {t('docSize')}:</span>
                   <span>{((inspectingDocSeller.file_size || 1572864) / (1024 * 1024)).toFixed(2)} MB</span>
                 </div>
                 <div className="flex items-center justify-between font-mono text-[11px]">
-                  <span>📋 Format:</span>
+                  <span>📋 {t('docFormat')}:</span>
                   <span className="uppercase">{inspectingDocSeller.file_type || 'application/pdf'}</span>
                 </div>
               </div>
@@ -661,7 +661,7 @@ export default function AdminDashboard() {
               {/* Sample Verified Document Card Preview */}
               <div className="p-4 bg-emerald-950 text-emerald-100 rounded-xl space-y-2 text-center">
                 <Shield className="w-8 h-8 text-amber-400 mx-auto" />
-                <div className="font-bold text-xs">Official Egyptian National ID Document Verified</div>
+                <div className="font-bold text-xs">{t('docVerifiedNotice')}</div>
                 <p className="text-[11px] text-emerald-300">Document matches store owner "{inspectingDocSeller.user_full_name}" from {inspectingDocSeller.city}, {inspectingDocSeller.governorate}.</p>
               </div>
             </div>
@@ -671,7 +671,7 @@ export default function AdminDashboard() {
                 onClick={() => setInspectingDocSeller(null)}
                 className="px-4 py-2 border rounded-xl text-gray-600 dark:text-slate-300 font-medium"
               >
-                Close Inspector
+                {t('closeInspector')}
               </button>
 
               <div className="flex space-x-2 rtl:space-x-reverse">
@@ -683,14 +683,14 @@ export default function AdminDashboard() {
                   }}
                   className="bg-red-50 text-red-700 border border-red-200 px-3.5 py-2 rounded-xl font-bold hover:bg-red-100"
                 >
-                  Reject
+                  {t('rejectSellerBtn')}
                 </button>
                 <button
                   onClick={() => handleDirectApprove(inspectingDocSeller.id, inspectingDocSeller.store_name)}
                   className="bg-emerald-600 text-white px-5 py-2 rounded-xl font-bold hover:bg-emerald-700 shadow-sm flex items-center space-x-1.5 rtl:space-x-reverse"
                 >
                   <CheckCircle2 className="w-4 h-4" />
-                  <span>Approve & Activate Store</span>
+                  <span>{t('approveSellerBtn')}</span>
                 </button>
               </div>
             </div>
@@ -703,7 +703,7 @@ export default function AdminDashboard() {
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white dark:bg-slate-900 text-artisan-slate dark:text-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 text-xs">
             <h3 className="font-serif font-bold text-lg border-b dark:border-slate-800 pb-3 text-artisan-slate dark:text-white">
-              Reject Seller Verification: {rejectingSeller.store_name}
+              {t('rejectSellerBtn')}: {rejectingSeller.store_name}
             </h3>
 
             <form onSubmit={handleRejectSubmit} className="space-y-4">
@@ -725,14 +725,14 @@ export default function AdminDashboard() {
                   onClick={() => setRejectingSeller(null)}
                   className="px-4 py-2 border rounded-lg text-gray-600 dark:text-slate-300"
                 >
-                  Cancel
+                  {t('cancel')}
                 </button>
                 <button
                   type="submit"
                   disabled={submittingReject}
                   className="px-5 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg"
                 >
-                  {submittingReject ? 'Rejecting...' : 'Confirm Rejection'}
+                  {submittingReject ? 'Rejecting...' : t('rejectSellerBtn')}
                 </button>
               </div>
             </form>

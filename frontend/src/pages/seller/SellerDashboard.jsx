@@ -9,7 +9,7 @@ import {
 
 export default function SellerDashboard() {
   const { user, sellerProfile, token, fetchMe } = useAuth();
-  const { t, isRtl } = useLanguage();
+  const { t, lang, isRtl } = useLanguage();
   const navigate = useNavigate();
 
   // Route protection
@@ -68,7 +68,7 @@ export default function SellerDashboard() {
       loadOrders();
       loadAnalytics();
     }
-  }, [token]);
+  }, [token, lang]);
 
   const loadSellerProfile = async () => {
     try {
@@ -217,7 +217,7 @@ export default function SellerDashboard() {
     const targetCatId = prodCatId || (categories[0] ? categories[0].id : 'cat-pottery');
 
     if (!prodName.trim() || !targetCatId || !prodDesc.trim() || !prodPrice || !prodMaterials.trim()) {
-      alert('Please fill in all required product fields (Title, Category, Price, Description, Materials).');
+      alert('Please fill in all required product fields.');
       return;
     }
 
@@ -336,7 +336,7 @@ export default function SellerDashboard() {
             </div>
             <div>
               <h1 className="text-2xl font-serif font-bold text-artisan-slate dark:text-white">
-                {profileData ? profileData.store_name : t('artisanPortal')}
+                {profileData ? (isRtl && profileData.store_name_ar ? profileData.store_name_ar : profileData.store_name) : t('artisanPortal')}
               </h1>
               <p className="text-xs text-artisan-slate/60 dark:text-slate-400">
                 Independent Artisan Seller Portal • {profileData ? `${profileData.city}, ${profileData.governorate}` : ''}
@@ -349,25 +349,25 @@ export default function SellerDashboard() {
             {status === 'APPROVED' && (
               <span className="bg-emerald-100 text-emerald-800 border border-emerald-300 px-3.5 py-1 rounded-full text-xs font-bold flex items-center space-x-1 rtl:space-x-reverse">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                <span>Store Active & Verified</span>
+                <span>{t('storeActiveVerified')}</span>
               </span>
             )}
             {status === 'PENDING_VERIFICATION' && (
               <span className="bg-amber-100 text-amber-800 border border-amber-300 px-3.5 py-1 rounded-full text-xs font-bold flex items-center space-x-1 rtl:space-x-reverse">
                 <Clock className="w-4 h-4 text-amber-600" />
-                <span>Verification Pending Review</span>
+                <span>{t('verificationPendingReview')}</span>
               </span>
             )}
             {status === 'SUSPENDED' && (
               <span className="bg-red-100 text-red-800 border border-red-300 px-3.5 py-1 rounded-full text-xs font-bold flex items-center space-x-1 rtl:space-x-reverse">
                 <Ban className="w-4 h-4 text-red-600" />
-                <span>Store Suspended by Admin</span>
+                <span>{t('storeSuspendedByAdmin')}</span>
               </span>
             )}
             {status === 'REJECTED' && (
               <span className="bg-red-100 text-red-800 border border-red-300 px-3.5 py-1 rounded-full text-xs font-bold flex items-center space-x-1 rtl:space-x-reverse">
                 <AlertTriangle className="w-4 h-4 text-red-600" />
-                <span>Verification Rejected</span>
+                <span>{t('verificationRejected')}</span>
               </span>
             )}
           </div>
@@ -378,9 +378,9 @@ export default function SellerDashboard() {
           <div className="bg-red-50 dark:bg-red-950 p-4 rounded-xl border border-red-200 dark:border-red-800 text-xs text-red-800 dark:text-red-300 space-y-1">
             <div className="font-bold flex items-center space-x-2 rtl:space-x-reverse">
               <Ban className="w-4 h-4 text-red-600" />
-              <span>Notice: Your store has been suspended by administration.</span>
+              <span>{t('suspendedNotice')}</span>
             </div>
-            <p>Your products are temporarily hidden from the public marketplace catalog until re-activated by an administrator.</p>
+            <p>{t('suspendedDesc')}</p>
           </div>
         )}
 
@@ -389,11 +389,9 @@ export default function SellerDashboard() {
           <div className="bg-amber-50 dark:bg-amber-950/40 p-4 rounded-xl border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 space-y-2">
             <div className="font-bold flex items-center space-x-2 rtl:space-x-reverse">
               <Clock className="w-4 h-4 text-amber-600" />
-              <span>Identity Verification Required</span>
+              <span>{t('verificationRequired')}</span>
             </div>
-            <p>
-              Under platform security policies, your store remains inactive until an administrator reviews and approves your identity document submission.
-            </p>
+            <p>{t('verificationRequiredDesc')}</p>
           </div>
         )}
       </div>
@@ -404,25 +402,25 @@ export default function SellerDashboard() {
           onClick={() => setActiveTab('products')}
           className={`pb-3 border-b-2 transition ${activeTab === 'products' ? 'border-artisan-terracotta text-artisan-terracotta font-bold' : 'border-transparent text-gray-500 hover:text-artisan-slate'}`}
         >
-          {t('manageListings')} ({products.length})
+          {t('tabMyListings')} ({products.length})
         </button>
         <button
           onClick={() => setActiveTab('orders')}
           className={`pb-3 border-b-2 transition ${activeTab === 'orders' ? 'border-artisan-terracotta text-artisan-terracotta font-bold' : 'border-transparent text-gray-500 hover:text-artisan-slate'}`}
         >
-          {t('myOrders')} ({shipments.length})
+          {t('tabOrdersFulfillment')} ({shipments.length})
         </button>
         <button
           onClick={() => setActiveTab('financials')}
           className={`pb-3 border-b-2 transition ${activeTab === 'financials' ? 'border-artisan-terracotta text-artisan-terracotta font-bold' : 'border-transparent text-gray-500 hover:text-artisan-slate'}`}
         >
-          {t('netEarnings')}
+          {t('tabNetEarnings')}
         </button>
         <button
           onClick={() => setActiveTab('verification')}
           className={`pb-3 border-b-2 transition ${activeTab === 'verification' ? 'border-artisan-terracotta text-artisan-terracotta font-bold' : 'border-transparent text-gray-500 hover:text-artisan-slate'}`}
         >
-          {t('sellerVerificationTitle')}
+          {t('tabVerificationUpload')}
         </button>
       </div>
 
@@ -448,10 +446,8 @@ export default function SellerDashboard() {
           {products.length === 0 ? (
             <div className="bg-white dark:bg-slate-900 p-12 rounded-2xl border border-dashed border-gray-300 dark:border-slate-800 text-center space-y-3">
               <Package className="w-12 h-12 text-artisan-terracotta mx-auto" />
-              <h4 className="font-serif font-bold text-base text-artisan-slate dark:text-white">No Listings Created Yet for Your Store</h4>
-              <p className="text-xs text-artisan-slate/60 dark:text-slate-400 max-w-md mx-auto">
-                Once approved, you can publish your handmade products with name, price in EGP, materials, dimensions, weight, and photos.
-              </p>
+              <h4 className="font-serif font-bold text-base text-artisan-slate dark:text-white">{t('noListingsYet')}</h4>
+              <p className="text-xs text-artisan-slate/60 dark:text-slate-400 max-w-md mx-auto">{t('noListingsDesc')}</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -461,7 +457,7 @@ export default function SellerDashboard() {
                     <div className="h-44 rounded-xl overflow-hidden bg-artisan-sand dark:bg-slate-800 relative">
                       <img src={product.primary_image} alt="" className="w-full h-full object-cover" />
                       <span className="absolute top-2 right-2 badge-gold text-[10px] uppercase font-bold">
-                        Stock: {product.stock_quantity}
+                        {t('stock')}: {product.stock_quantity}
                       </span>
                     </div>
 
@@ -472,8 +468,8 @@ export default function SellerDashboard() {
                     </div>
 
                     <div className="text-xs space-y-1 text-gray-600 dark:text-slate-300 border-t dark:border-slate-800 pt-2">
-                      <div><strong>Dimensions:</strong> {product.size_dimensions}</div>
-                      <div><strong>Weight:</strong> {product.weight_kg} kg • <strong>Lead Time:</strong> {product.production_time_days} days</div>
+                      <div><strong>{t('dimensions')}:</strong> {product.size_dimensions}</div>
+                      <div><strong>{t('weight')}:</strong> {product.weight_kg} kg • <strong>{t('leadTime')}:</strong> {product.production_time_days} days</div>
                     </div>
                   </div>
 
@@ -499,11 +495,11 @@ export default function SellerDashboard() {
       {/* TAB 2: ORDERS & FULFILLMENT (ISOLATED TO LOGGED IN SELLER) */}
       {activeTab === 'orders' && (
         <div className="space-y-6">
-          <h3 className="font-serif font-bold text-lg text-artisan-slate dark:text-white">{t('myOrders')}</h3>
+          <h3 className="font-serif font-bold text-lg text-artisan-slate dark:text-white">{t('artisanOrderFulfillment')}</h3>
 
           {shipments.length === 0 ? (
             <div className="bg-white dark:bg-slate-900 p-12 rounded-2xl border dark:border-slate-800 text-center text-xs text-gray-500 dark:text-slate-400">
-              No orders received yet for your store.
+              {t('noOrdersYet')}
             </div>
           ) : (
             <div className="space-y-4">
@@ -511,12 +507,12 @@ export default function SellerDashboard() {
                 <div key={shipment.id} className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-artisan-terracotta/20 dark:border-slate-800 shadow-sm space-y-4 text-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b dark:border-slate-800 pb-3">
                     <div>
-                      <span className="text-gray-500">Buyer:</span> <strong className="text-artisan-slate dark:text-white font-bold">{shipment.shipping_full_name}</strong>
+                      <span className="text-gray-500">{t('buyer')}:</span> <strong className="text-artisan-slate dark:text-white font-bold">{shipment.shipping_full_name}</strong>
                       <span className="text-gray-400 ml-3">📍 {shipment.shipping_city}, {shipment.shipping_governorate}</span>
                     </div>
 
                     <div className="flex items-center space-x-3 rtl:space-x-reverse">
-                      <span className="badge-olive">Carrier: {shipment.shipping_method}</span>
+                      <span className="badge-olive">{t('carrier')}: {shipment.shipping_method}</span>
                       <span className="font-bold uppercase text-artisan-terracotta">Status: {shipment.fulfillment_status}</span>
                     </div>
                   </div>
@@ -533,9 +529,9 @@ export default function SellerDashboard() {
 
                   <div className="border-t dark:border-slate-800 pt-3 flex flex-wrap items-center justify-between gap-4">
                     <div className="text-gray-600 dark:text-slate-300">
-                      <div>Gross Amount: <strong>{shipment.seller_subtotal_egp} EGP</strong></div>
-                      <div>2% Platform Commission: <strong>{shipment.seller_commission_egp} EGP</strong></div>
-                      <div className="text-emerald-700 dark:text-emerald-400 font-bold">Your Net Payout (98%): {shipment.seller_net_amount_egp} EGP</div>
+                      <div>{t('grossAmount')}: <strong>{shipment.seller_subtotal_egp} {t('egp')}</strong></div>
+                      <div>{t('commissionRate')}: <strong>{shipment.seller_commission_egp} {t('egp')}</strong></div>
+                      <div className="text-emerald-700 dark:text-emerald-400 font-bold">{t('netPayout98Label')}: {shipment.seller_net_amount_egp} {t('egp')}</div>
                     </div>
 
                     <button
@@ -547,7 +543,7 @@ export default function SellerDashboard() {
                       }}
                       className="bg-artisan-terracotta text-white px-4 py-2 rounded-lg font-medium text-xs hover:bg-artisan-terracotta-dark"
                     >
-                      Update Fulfillment Status & Trigger WhatsApp
+                      {t('updateFulfillmentBtn')}
                     </button>
                   </div>
                 </div>
@@ -588,11 +584,11 @@ export default function SellerDashboard() {
         <div className="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-artisan-terracotta/20 dark:border-slate-800 shadow-sm space-y-6 max-w-2xl">
           <h3 className="font-serif font-bold text-lg text-artisan-slate dark:text-white border-b dark:border-slate-800 pb-3 flex items-center space-x-2 rtl:space-x-reverse">
             <ShieldCheck className="w-5 h-5 text-artisan-terracotta" />
-            <span>{t('sellerVerificationTitle')} (PDF, JPG, PNG &lt; 5 MB)</span>
+            <span>{t('sellerVerificationTitle')}</span>
           </h3>
 
           <p className="text-xs text-artisan-slate/70 dark:text-slate-300 leading-relaxed">
-            Required under platform guidelines and Law 151/2020. Upload your National ID or Commercial Register document. Your document is stored securely in encrypted private file storage and restricted strictly to authorized administrators.
+            {t('sellerVerificationDesc')}
           </p>
 
           {docUploadMsg && (
@@ -603,7 +599,7 @@ export default function SellerDashboard() {
 
           {verificationDoc && (
             <div className="bg-artisan-sand dark:bg-slate-800 p-4 rounded-xl border border-artisan-terracotta/20 dark:border-slate-700 space-y-1 text-xs">
-              <div className="font-bold text-artisan-slate dark:text-white">Current Uploaded Document:</div>
+              <div className="font-bold text-artisan-slate dark:text-white">{t('currentUploadedDoc')}:</div>
               <div>Filename: {verificationDoc.original_filename}</div>
               <div>File Format: {verificationDoc.file_type}</div>
               <div>File Size: {(verificationDoc.file_size / (1024 * 1024)).toFixed(2)} MB</div>
@@ -613,7 +609,7 @@ export default function SellerDashboard() {
 
           <form onSubmit={handleDocUpload} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-artisan-slate dark:text-slate-200 mb-2">Select Identity File (PDF, JPG, PNG up to 5MB):</label>
+              <label className="block text-xs font-bold text-artisan-slate dark:text-slate-200 mb-2">{t('selectIdentityFile')}:</label>
               <input
                 type="file"
                 accept=".pdf,.jpg,.jpeg,.png"
@@ -627,7 +623,7 @@ export default function SellerDashboard() {
               disabled={uploadingDoc}
               className="bg-artisan-terracotta text-white font-medium text-xs px-6 py-3 rounded-xl hover:bg-artisan-terracotta-dark shadow-sm"
             >
-              {uploadingDoc ? 'Uploading...' : 'Submit Identity Document for Admin Review'}
+              {uploadingDoc ? t('uploading') : t('submitIdForReview')}
             </button>
           </form>
         </div>
@@ -639,7 +635,7 @@ export default function SellerDashboard() {
           <div className="bg-white dark:bg-slate-900 text-artisan-slate dark:text-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl overflow-y-auto max-h-[90vh] space-y-4">
             <div className="flex items-center justify-between border-b dark:border-slate-800 pb-3">
               <h3 className="font-serif font-bold text-lg text-artisan-slate dark:text-white">
-                {editingProduct ? 'Edit Product Listing' : t('publishProduct')}
+                {editingProduct ? t('editListing') : t('publishProduct')}
               </h3>
               <button onClick={() => setProductModalOpen(false)} className="text-gray-400 hover:text-gray-600 font-bold">✕</button>
             </div>
@@ -647,7 +643,7 @@ export default function SellerDashboard() {
             <form onSubmit={handleSaveProduct} className="space-y-4 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="sm:col-span-2">
-                  <label className="block font-bold mb-1">Product Title *</label>
+                  <label className="block font-bold mb-1">{t('productTitle')}</label>
                   <input
                     type="text"
                     required
@@ -659,7 +655,7 @@ export default function SellerDashboard() {
                 </div>
 
                 <div>
-                  <label className="block font-bold mb-1">Craft Category *</label>
+                  <label className="block font-bold mb-1">{t('craftCategory')}</label>
                   <select
                     required
                     value={prodCatId}
@@ -673,7 +669,7 @@ export default function SellerDashboard() {
                 </div>
 
                 <div>
-                  <label className="block font-bold mb-1">Price in EGP *</label>
+                  <label className="block font-bold mb-1">{t('priceEgpLabel')}</label>
                   <input
                     type="number"
                     required
@@ -685,7 +681,7 @@ export default function SellerDashboard() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block font-bold mb-1">Product Description *</label>
+                  <label className="block font-bold mb-1">{t('productDesc')}</label>
                   <textarea
                     rows={3}
                     required
@@ -697,7 +693,7 @@ export default function SellerDashboard() {
                 </div>
 
                 <div>
-                  <label className="block font-bold mb-1">Craft Materials *</label>
+                  <label className="block font-bold mb-1">{t('craftMaterials')}</label>
                   <input
                     type="text"
                     required
@@ -709,7 +705,7 @@ export default function SellerDashboard() {
                 </div>
 
                 <div>
-                  <label className="block font-bold mb-1">Size & Dimensions *</label>
+                  <label className="block font-bold mb-1">{t('sizeDimensions')}</label>
                   <input
                     type="text"
                     required
@@ -721,7 +717,7 @@ export default function SellerDashboard() {
                 </div>
 
                 <div>
-                  <label className="block font-bold mb-1">Weight (kg) *</label>
+                  <label className="block font-bold mb-1">{t('weightKg')}</label>
                   <input
                     type="number"
                     step="0.1"
@@ -733,7 +729,7 @@ export default function SellerDashboard() {
                 </div>
 
                 <div>
-                  <label className="block font-bold mb-1">Production Lead Time (Days) *</label>
+                  <label className="block font-bold mb-1">{t('productionTimeDays')}</label>
                   <input
                     type="number"
                     required
@@ -744,7 +740,7 @@ export default function SellerDashboard() {
                 </div>
 
                 <div>
-                  <label className="block font-bold mb-1">Available Quantity (Stock) *</label>
+                  <label className="block font-bold mb-1">{t('availableStock')}</label>
                   <input
                     type="number"
                     required
@@ -755,7 +751,7 @@ export default function SellerDashboard() {
                 </div>
 
                 <div>
-                  <label className="block font-bold mb-1">Listing Status</label>
+                  <label className="block font-bold mb-1">{t('listingStatus')}</label>
                   <select
                     value={prodStatus}
                     onChange={(e) => setProdStatus(e.target.value)}
@@ -768,7 +764,7 @@ export default function SellerDashboard() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block font-bold mb-1">Packaging Details *</label>
+                  <label className="block font-bold mb-1">{t('packagingDetails')}</label>
                   <input
                     type="text"
                     required
@@ -780,7 +776,7 @@ export default function SellerDashboard() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block font-bold mb-1">Sample Photo Image URL (Optional)</label>
+                  <label className="block font-bold mb-1">{t('samplePhotoUrl')}</label>
                   <input
                     type="text"
                     value={samplePhotoUrl}
@@ -797,14 +793,14 @@ export default function SellerDashboard() {
                   onClick={() => setProductModalOpen(false)}
                   className="px-4 py-2 text-gray-600 dark:text-slate-300 border rounded-lg"
                 >
-                  Cancel
+                  {t('cancel')}
                 </button>
                 <button
                   type="submit"
                   disabled={submittingProd}
                   className="px-5 py-2 bg-artisan-terracotta text-white rounded-lg font-bold"
                 >
-                  {submittingProd ? 'Saving...' : 'Save Product Listing'}
+                  {submittingProd ? t('saving') : t('saveProductListing')}
                 </button>
               </div>
             </form>
@@ -817,7 +813,7 @@ export default function SellerDashboard() {
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white dark:bg-slate-900 text-artisan-slate dark:text-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b dark:border-slate-800 pb-3">
-              <h3 className="font-serif font-bold text-lg text-artisan-slate dark:text-white">Update Shipment Fulfillment Status</h3>
+              <h3 className="font-serif font-bold text-lg text-artisan-slate dark:text-white">{t('updateFulfillmentTitle')}</h3>
               <button onClick={() => setSelectedShipment(null)} className="text-gray-400 font-bold">✕</button>
             </div>
 
@@ -830,7 +826,7 @@ export default function SellerDashboard() {
 
             <form onSubmit={handleUpdateShipmentStatus} className="space-y-4 text-xs">
               <div>
-                <label className="block font-bold mb-1">Fulfillment Status:</label>
+                <label className="block font-bold mb-1">{t('fulfillmentStatusLabel')}:</label>
                 <select
                   value={newFulfillmentStatus}
                   onChange={(e) => setNewFulfillmentStatus(e.target.value)}
@@ -844,7 +840,7 @@ export default function SellerDashboard() {
               </div>
 
               <div>
-                <label className="block font-bold mb-1">Carrier Tracking Number:</label>
+                <label className="block font-bold mb-1">{t('carrierTrackingNumber')}:</label>
                 <input
                   type="text"
                   value={trackingNumber}
@@ -855,7 +851,7 @@ export default function SellerDashboard() {
               </div>
 
               <div>
-                <label className="block font-bold mb-1">Carrier Notes:</label>
+                <label className="block font-bold mb-1">{t('carrierNotes')}:</label>
                 <input
                   type="text"
                   value={carrierNotes}
@@ -878,7 +874,7 @@ export default function SellerDashboard() {
                   disabled={updatingStatus}
                   className="px-5 py-2 bg-artisan-terracotta text-white rounded-lg font-bold"
                 >
-                  {updatingStatus ? 'Updating...' : 'Save & Trigger WhatsApp Notification'}
+                  {updatingStatus ? t('saving') : t('saveAndTriggerWhatsApp')}
                 </button>
               </div>
             </form>
