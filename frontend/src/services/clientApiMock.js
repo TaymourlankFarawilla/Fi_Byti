@@ -7,11 +7,11 @@
 
 const INITIAL_DB = {
   categories: [
-    { id: 'cat-pottery', name_en: 'Pottery & Ceramics', name_ar: 'فخار وخزف الفايوم', slug: 'pottery-ceramics', description_en: 'Handcrafted Egyptian earthenware, glazed clay vases, and Fayoum pottery.', description_ar: 'فخار مصري يدوي الصنع، فازات طين مطلية بالورنيش، ومنتجات تونس بالفايوم.', image_url: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80' },
-    { id: 'cat-textiles', name_en: 'Handwoven Textiles', name_ar: 'منسوجات قطن أخميم', slug: 'handwoven-textiles', description_en: 'Authentic Akhmim cotton throws, bedspreads, and hand-loomed rugs.', description_ar: 'مفارش وأغطية سرير قطنية منسوجة على النول اليدوي بسوهاج وأخميم.', image_url: 'https://images.unsplash.com/photo-1606744824163-985d376605aa?auto=format&fit=crop&w=600&q=80' },
-    { id: 'cat-leather', name_en: 'Artisan Leathercraft', name_ar: 'صناعات جلدية خان الخليلي', slug: 'artisan-leathercraft', description_en: 'Genuine Egyptian leather bags, hand-carved poufs, and footwear.', description_ar: 'حقائب جلدية مصرية طبيعية، بوفات محفورة يدوياً، ومنتجات جلدية فاخرة.', image_url: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80' },
-    { id: 'cat-jewelry', name_en: 'Fine Egyptian Jewelry', name_ar: 'مجوهرات وفضيات سيوة التراثية', slug: 'fine-egyptian-jewelry', description_en: 'Sterling silver filigree, brass cartouches, and turquoise beadwork.', description_ar: 'فضيات تراثية، خراطيش نحاسية، وأعمال خرز الفيروز.', image_url: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80' },
-    { id: 'cat-wood', name_en: 'Woodwork & Carvings', name_ar: 'حفر ونقش خشب الزيتون والصدف', slug: 'woodwork-carvings', description_en: 'Mother-of-pearl inlaid boxes, olive wood bowls, and Islamic geometric screens.', description_ar: 'علب مطعمة بالصدف، أطباق خشب زيتون، وأرابيسك إسلامي هندسي.', image_url: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80' }
+    { id: 'cat-pottery', name: 'Pottery & Ceramics', name_en: 'Pottery & Ceramics', name_ar: 'فخار وخزف الفايوم', slug: 'pottery-ceramics', description: 'Handcrafted Egyptian earthenware, glazed clay vases, and Fayoum pottery.', description_en: 'Handcrafted Egyptian earthenware, glazed clay vases, and Fayoum pottery.', description_ar: 'فخار مصري يدوي الصنع، فازات طين مطلية بالورنيش، ومنتجات تونس بالفايوم.', image_url: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80' },
+    { id: 'cat-textiles', name: 'Handwoven Textiles', name_en: 'Handwoven Textiles', name_ar: 'منسوجات قطن أخميم', slug: 'handwoven-textiles', description: 'Authentic Akhmim cotton throws, bedspreads, and hand-loomed rugs.', description_en: 'Authentic Akhmim cotton throws, bedspreads, and hand-loomed rugs.', description_ar: 'مفارش وأغطية سرير قطنية منسوجة على النول اليدوي بسوهاج وأخميم.', image_url: 'https://images.unsplash.com/photo-1606744824163-985d376605aa?auto=format&fit=crop&w=600&q=80' },
+    { id: 'cat-leather', name: 'Artisan Leathercraft', name_en: 'Artisan Leathercraft', name_ar: 'صناعات جلدية خان الخليلي', slug: 'artisan-leathercraft', description: 'Genuine Egyptian leather bags, hand-carved poufs, and footwear.', description_en: 'Genuine Egyptian leather bags, hand-carved poufs, and footwear.', description_ar: 'حقائب جلدية مصرية طبيعية، بوفات محفورة يدوياً، ومنتجات جلدية فاخرة.', image_url: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80' },
+    { id: 'cat-jewelry', name: 'Fine Egyptian Jewelry', name_en: 'Fine Egyptian Jewelry', name_ar: 'مجوهرات وفضيات سيوة التراثية', slug: 'fine-egyptian-jewelry', description: 'Sterling silver filigree, brass cartouches, and turquoise beadwork.', description_en: 'Sterling silver filigree, brass cartouches, and turquoise beadwork.', description_ar: 'فضيات تراثية، خراطيش نحاسية، وأعمال خرز الفيروز.', image_url: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80' },
+    { id: 'cat-wood', name: 'Woodwork & Carvings', name_en: 'Woodwork & Carvings', name_ar: 'حفر ونقش خشب الزيتون والصدف', slug: 'woodwork-carvings', description: 'Mother-of-pearl inlaid boxes, olive wood bowls, and Islamic geometric screens.', description_en: 'Mother-of-pearl inlaid boxes, olive wood bowls, and Islamic geometric screens.', description_ar: 'علب مطعمة بالصدف، أطباق خشب زيتون، وأرابيسك إسلامي هندسي.', image_url: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80' }
   ],
   users: [
     { id: 'usr-admin-1', email: 'admin@fibyti.eg', password_hash: 'Admin123!', full_name: 'Platform Administrator', phone_number: '+201001112233', role: 'ADMIN' },
@@ -22,10 +22,10 @@ const INITIAL_DB = {
     { id: 'usr-buyer-sarah', email: 'buyer.sarah@fibyti.eg', password_hash: 'Buyer123!', full_name: 'Sarah Mansour', phone_number: '+201099887766', role: 'BUYER' }
   ],
   seller_profiles: [
-    { id: 'sel-amina-ceramics', user_id: 'usr-seller-amina', store_name_en: 'Amina Fayoum Clay Studio', store_name_ar: 'ورشة أمينة للفخار والخزف', store_bio: 'Third-generation Fayoum pottery artisan preserving traditional Tunis Village clay glazing techniques.', city: 'Fayoum', governorate: 'Fayoum', address_details: 'Tunis Village, Main Workshop Road', pickup_available: 1, status: 'APPROVED' },
-    { id: 'sel-nile-looms', user_id: 'usr-seller-nile', store_name_en: 'Nile Looms Handwoven Textiles', store_name_ar: 'أنوال النيل للمنسوجات اليدوية', store_bio: 'Master loom weavers from Akhmim, Sohag, crafting 100% Egyptian cotton home textiles.', city: 'Sohag', governorate: 'Sohag', address_details: 'Akhmim Weavers District, Studio 12', pickup_available: 1, status: 'APPROVED' },
-    { id: 'sel-khedive-leather', user_id: 'usr-seller-tarek', store_name_en: 'Khedive Handmade Leather', store_name_ar: 'الخديوي للجلود الطبيعية', store_bio: 'Hand-embossed full grain leather bags and traditional ottomans made in Historic Cairo.', city: 'Cairo', governorate: 'Cairo', address_details: 'Khan El-Khalili, Al-Muizz Street #44', pickup_available: 0, status: 'APPROVED' },
-    { id: 'sel-siwa-crafts', user_id: 'usr-seller-siwa', store_name_en: 'Siwa Oasis Salt & Silver', store_name_ar: 'منتجات ملح وفضيات سيوة', store_bio: 'Hand-carved crystalline salt lamps and authentic Amazigh embroidered wool shawls from Siwa Oasis.', city: 'Siwa', governorate: 'Matrouh', address_details: 'Shali Fortress District', pickup_available: 1, status: 'PENDING_VERIFICATION' }
+    { id: 'sel-amina-ceramics', user_id: 'usr-seller-amina', store_name: 'Amina Fayoum Clay Studio', store_name_en: 'Amina Fayoum Clay Studio', store_name_ar: 'ورشة أمينة للفخار والخزف', store_bio: 'Third-generation Fayoum pottery artisan preserving traditional Tunis Village clay glazing techniques.', city: 'Fayoum', governorate: 'Fayoum', address_details: 'Tunis Village, Main Workshop Road', pickup_available: 1, status: 'APPROVED' },
+    { id: 'sel-nile-looms', user_id: 'usr-seller-nile', store_name: 'Nile Looms Handwoven Textiles', store_name_en: 'Nile Looms Handwoven Textiles', store_name_ar: 'أنوال النيل للمنسوجات اليدوية', store_bio: 'Master loom weavers from Akhmim, Sohag, crafting 100% Egyptian cotton home textiles.', city: 'Sohag', governorate: 'Sohag', address_details: 'Akhmim Weavers District, Studio 12', pickup_available: 1, status: 'APPROVED' },
+    { id: 'sel-khedive-leather', user_id: 'usr-seller-tarek', store_name: 'Khedive Handmade Leather', store_name_en: 'Khedive Handmade Leather', store_name_ar: 'الخديوي للجلود الطبيعية', store_bio: 'Hand-embossed full grain leather bags and traditional ottomans made in Historic Cairo.', city: 'Cairo', governorate: 'Cairo', address_details: 'Khan El-Khalili, Al-Muizz Street #44', pickup_available: 0, status: 'APPROVED' },
+    { id: 'sel-siwa-crafts', user_id: 'usr-seller-siwa', store_name: 'Siwa Oasis Salt & Silver', store_name_en: 'Siwa Oasis Salt & Silver', store_name_ar: 'منتجات ملح وفضيات سيوة', store_bio: 'Hand-carved crystalline salt lamps and authentic Amazigh embroidered wool shawls from Siwa Oasis.', city: 'Siwa', governorate: 'Matrouh', address_details: 'Shali Fortress District', pickup_available: 1, status: 'PENDING_VERIFICATION' }
   ],
   seller_verification_docs: [
     { id: 'doc-siwa-id', seller_profile_id: 'sel-siwa-crafts', original_filename: 'Fatima_Siwa_National_ID.pdf', file_type: 'application/pdf', file_size: 1572864, uploaded_at: new Date().toISOString() }
@@ -35,12 +35,15 @@ const INITIAL_DB = {
       id: 'prd-fayoum-vase-1',
       seller_profile_id: 'sel-amina-ceramics',
       category_id: 'cat-pottery',
+      name: 'Fayoum Turquoise Glazed Clay Vase',
       name_en: 'Fayoum Turquoise Glazed Clay Vase',
       name_ar: 'مزهرية طين الفايوم المطلية بالتركواز',
       slug: 'fayoum-turquoise-glazed-clay-vase',
+      description: 'Hand-thrown earthenware clay vase crafted by master potters in Tunis Village, Fayoum. Features traditional oxide turquoise glazing.',
       description_en: 'Hand-thrown earthenware clay vase crafted by master potters in Tunis Village, Fayoum. Features traditional oxide turquoise glazing.',
       description_ar: 'مزهرية فخارية مصنوعة يدوياً على عجلة الفخار بواسطة أمهر حرفيي قرية تونس بالفايوم. تمتاز بطلاء أكسيد التركواز التراثي ونقوش سعف النخل.',
       price_egp: 680,
+      materials: 'Natural Fayoum Clay, Glaze',
       materials_en: 'Natural Fayoum Clay, Glaze',
       materials_ar: 'طين الفايوم الطبيعي، أكسيد التركواز',
       size_dimensions: 'Height: 28 cm, Dia: 18 cm',
@@ -55,12 +58,15 @@ const INITIAL_DB = {
       id: 'prd-fayoum-bowl-set',
       seller_profile_id: 'sel-amina-ceramics',
       category_id: 'cat-pottery',
+      name: 'Handcrafted Terracotta Salad Bowls (Set of 3)',
       name_en: 'Handcrafted Terracotta Salad Bowls (Set of 3)',
       name_ar: 'أطقم أطباق سلطة فخارية مصنوعة يدوياً (3 قطع)',
       slug: 'handcrafted-terracotta-salad-bowls-set-of-3',
+      description: 'Rustic handmade clay bowl set for entertaining and fruit display. Food-safe lead-free interior glaze.',
       description_en: 'Rustic handmade clay bowl set for entertaining and fruit display. Food-safe lead-free interior glaze.',
       description_ar: 'طقم أطباق فخارية ريفية لتقديم الطعام والفاكهة. طلاء داخلي آمن خالي من الرصاص.',
       price_egp: 950,
+      materials: 'Red Nile Terracotta Clay',
       materials_en: 'Red Nile Terracotta Clay',
       materials_ar: 'طين أحمر نيل طبيعي',
       size_dimensions: 'Large: 25cm, Medium: 20cm, Small: 15cm',
@@ -75,12 +81,15 @@ const INITIAL_DB = {
       id: 'prd-akhmim-throw-1',
       seller_profile_id: 'sel-nile-looms',
       category_id: 'cat-textiles',
+      name: 'Akhmim Handloomed 100% Egyptian Cotton Throw',
       name_en: 'Akhmim Handloomed 100% Egyptian Cotton Throw',
       name_ar: 'مفرش قطن مصري 100% غزل أخميم',
       slug: 'akhmim-handloomed-100-percent-egyptian-cotton-throw',
+      description: 'Woven on historic wooden handlooms in Upper Egypt using long-staple Egyptian cotton.',
       description_en: 'Woven on historic wooden handlooms in Upper Egypt using long-staple Egyptian cotton.',
       description_ar: 'منسوج على الأنوال الخشبية التاريخية بصعيد مصر باستخدام القطن المصري طويل التيلة.',
       price_egp: 1250,
+      materials: '100% Pure Egyptian Long-Staple Cotton',
       materials_en: '100% Pure Egyptian Long-Staple Cotton',
       materials_ar: 'قطن مصري طويل التيلة 100%',
       size_dimensions: '220 cm × 160 cm',
@@ -95,12 +104,15 @@ const INITIAL_DB = {
       id: 'prd-akhmim-cushions',
       seller_profile_id: 'sel-nile-looms',
       category_id: 'cat-textiles',
+      name: 'Geometric Handwoven Cushion Covers (Pair)',
       name_en: 'Geometric Handwoven Cushion Covers (Pair)',
       name_ar: 'أغطية وسائد هندسية نسيج يدوي (زوج)',
       slug: 'geometric-handwoven-cushion-covers-pair',
+      description: 'Pair of decorative accent pillow covers featuring traditional Upper Egyptian jacquard weave patterns.',
       description_en: 'Pair of decorative accent pillow covers featuring traditional Upper Egyptian jacquard weave patterns.',
       description_ar: 'زوج أغطية وسائد ديكور بنقوش نسيج الصعيد التقليدية باللونين النيلي والكريمي.',
       price_egp: 540,
+      materials: 'Handwoven Cotton & Linen Blend',
       materials_en: 'Handwoven Cotton & Linen Blend',
       materials_ar: 'نسيج قطن وكتان يدوي',
       size_dimensions: '50 cm × 50 cm',
@@ -115,12 +127,15 @@ const INITIAL_DB = {
       id: 'prd-leather-pouf-1',
       seller_profile_id: 'sel-khedive-leather',
       category_id: 'cat-leather',
+      name: 'Hand-Embossed Full-Grain Leather Pouf',
       name_en: 'Hand-Embossed Full-Grain Leather Pouf',
       name_ar: 'بوف جاف جلد طبيعي مزخرف يدوياً',
       slug: 'hand-embossed-full-grain-leather-pouf',
+      description: 'Stitched by hand in Khan El-Khalili using vegetable-tanned Egyptian cowhide leather.',
       description_en: 'Stitched by hand in Khan El-Khalili using vegetable-tanned Egyptian cowhide leather.',
       description_ar: 'مخيط يدوياً بخان الخليلي باستخدام الجلد البقري الطبيعي المدبوغ نباتياً.',
       price_egp: 1850,
+      materials: 'Vegetable-Tanned Full-Grain Leather',
       materials_en: 'Vegetable-Tanned Full-Grain Leather',
       materials_ar: 'جلد طبيعي مدبوغ نباتياً',
       size_dimensions: 'Diameter: 55 cm, Height: 35 cm',
@@ -135,12 +150,15 @@ const INITIAL_DB = {
       id: 'prd-leather-tote',
       seller_profile_id: 'sel-khedive-leather',
       category_id: 'cat-leather',
+      name: 'Hand-Carved Artisan Leather Tote Bag',
       name_en: 'Hand-Carved Artisan Leather Tote Bag',
       name_ar: 'حقيبة كتف جلدية مصنوعة يدوياً',
       slug: 'hand-carved-artisan-leather-tote-bag',
+      description: 'Timeless everyday leather shoulder tote bag with magnetic snap closure and brass hardware.',
       description_en: 'Timeless everyday leather shoulder tote bag with magnetic snap closure and brass hardware.',
       description_ar: 'حقيبة جلد طبيعي يومية مع قفل مغناطيسي وجيب داخلي للهاتف وإكسسوارات نحاسية.',
       price_egp: 2100,
+      materials: 'Egyptian Calfskin Leather',
       materials_en: 'Egyptian Calfskin Leather',
       materials_ar: 'جلد بقر طبيعي',
       size_dimensions: '38 cm × 32 cm × 12 cm',
@@ -223,21 +241,21 @@ const INITIAL_DB = {
 };
 
 function getDb() {
-  const saved = localStorage.getItem('fibyti_ghpages_db_v4');
+  const saved = localStorage.getItem('fibyti_ghpages_db_v5');
   if (!saved) {
-    localStorage.setItem('fibyti_ghpages_db_v4', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v5', JSON.stringify(INITIAL_DB));
     return INITIAL_DB;
   }
   try {
     return JSON.parse(saved);
   } catch (e) {
-    localStorage.setItem('fibyti_ghpages_db_v4', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v5', JSON.stringify(INITIAL_DB));
     return INITIAL_DB;
   }
 }
 
 function saveDb(db) {
-  localStorage.setItem('fibyti_ghpages_db_v4', JSON.stringify(db));
+  localStorage.setItem('fibyti_ghpages_db_v5', JSON.stringify(db));
 }
 
 // Intercept window.fetch for /api
@@ -279,8 +297,6 @@ function resolveLocalizedProduct(p, isAr) {
   return {
     ...p,
     name: isAr ? (p.name_ar || p.name_en || p.name) : (p.name_en || p.name || p.name_ar),
-    name_en: p.name_en || p.name,
-    name_ar: p.name_ar || p.name,
     description: isAr ? (p.description_ar || p.description_en || p.description) : (p.description_en || p.description || p.description_ar),
     materials: isAr ? (p.materials_ar || p.materials_en || p.materials) : (p.materials_en || p.materials || p.materials_ar)
   };
@@ -308,7 +324,7 @@ function handleMockRequest(url, config = {}) {
 
   // Reset Demo Endpoint
   if (url.includes('/api/reset-demo')) {
-    localStorage.setItem('fibyti_ghpages_db_v4', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v5', JSON.stringify(INITIAL_DB));
     return { status: 200, body: { message: 'Demo data reset successfully.' } };
   }
 
@@ -371,8 +387,8 @@ function handleMockRequest(url, config = {}) {
   if (url.includes('/api/categories')) {
     const formattedCategories = db.categories.map(c => ({
       ...c,
-      name: isAr ? (c.name_ar || c.name_en) : (c.name_en || c.name_ar),
-      description: isAr ? (c.description_ar || c.description_en) : (c.description_en || c.description_ar)
+      name: isAr ? (c.name_ar || c.name_en || c.name) : (c.name_en || c.name || c.name_ar),
+      description: isAr ? (c.description_ar || c.description_en || c.description) : (c.description_en || c.description || c.description_ar)
     }));
     return { status: 200, body: { categories: formattedCategories } };
   }
@@ -452,11 +468,14 @@ function handleMockRequest(url, config = {}) {
         category_id: body.categoryId || 'cat-pottery',
         name_en: body.name || 'Handmade Craft',
         name_ar: body.name || 'منتج حرفي جديد',
+        name: body.name || 'Handmade Craft',
         description_en: body.description || '',
         description_ar: body.description || '',
+        description: body.description || '',
         price_egp: parseFloat(body.priceEgp) || 500,
         materials_en: body.materials || 'Clay',
         materials_ar: body.materials || 'طين طبيعي',
+        materials: body.materials || 'Clay',
         size_dimensions: body.sizeDimensions || 'Standard',
         weight_kg: parseFloat(body.weightKg) || 0.5,
         packaging_details: body.packagingDetails || 'Craft box',
@@ -475,7 +494,7 @@ function handleMockRequest(url, config = {}) {
       const c = db.categories.find(cat => cat.id === p.category_id) || {};
       return {
         ...p,
-        category_name: isAr ? (c.name_ar || c.name_en) : (c.name_en || c.name_ar)
+        category_name: isAr ? (c.name_ar || c.name_en || c.name) : (c.name_en || c.name || c.name_ar)
       };
     });
 
@@ -493,7 +512,7 @@ function handleMockRequest(url, config = {}) {
           if (shp.seller_profile_id === profile.id) {
             sellerShipments.push({
               ...shp,
-              store_name: isAr ? (shp.store_name_ar || shp.store_name_en) : (shp.store_name_en || shp.store_name_ar),
+              store_name: isAr ? (shp.store_name_ar || shp.store_name_en || shp.store_name) : (shp.store_name_en || shp.store_name || shp.store_name_ar),
               shipping_full_name: ord.shipping_full_name,
               shipping_city: ord.shipping_city,
               shipping_governorate: ord.shipping_governorate,
@@ -625,7 +644,7 @@ function handleMockRequest(url, config = {}) {
         }
       });
       return {
-        store_name: isAr ? (sp.store_name_ar || sp.store_name_en) : (sp.store_name_en || sp.store_name_ar),
+        store_name: isAr ? (sp.store_name_ar || sp.store_name_en || sp.store_name) : (sp.store_name_en || sp.store_name || sp.store_name_ar),
         email: u.email,
         seller_gross_sales: Math.round(gross * 100) / 100,
         platform_commission_collected: Math.round(comm * 100) / 100,
