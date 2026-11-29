@@ -46,9 +46,11 @@ export function CartProvider({ children }) {
           ...existing,
           quantity: newQty,
           name: product.name || existing.name,
-          name_ar: product.name_ar || existing.name_ar,
+          name_en: product.name_en || existing.name_en || product.name,
+          name_ar: product.name_ar || existing.name_ar || product.name,
           materials: product.materials || existing.materials,
-          materials_ar: product.materials_ar || existing.materials_ar
+          materials_en: product.materials_en || existing.materials_en || product.materials,
+          materials_ar: product.materials_ar || existing.materials_ar || product.materials
         };
         return updated;
       } else {
@@ -59,12 +61,17 @@ export function CartProvider({ children }) {
         return [...prev, {
           productId: product.id,
           name: product.name,
-          name_ar: product.name_ar,
+          name_en: product.name_en || product.name,
+          name_ar: product.name_ar || product.name,
+          materials: product.materials,
+          materials_en: product.materials_en || product.materials,
+          materials_ar: product.materials_ar || product.materials,
           priceEgp: product.price_egp,
           stockQuantity: stockAvailable,
           sellerProfileId: product.seller_id || product.seller_profile_id,
           storeName: product.store_name || 'Artisan Workshop',
-          store_name_ar: product.store_name_ar || product.store_name,
+          store_name_en: product.store_name_en || product.storeName || 'Artisan Workshop',
+          store_name_ar: product.store_name_ar || product.storeName || 'ورشة الحرفي',
           sellerCity: product.seller_city || product.city || 'Cairo',
           pickupAvailable: product.pickup_available === 1 || product.pickup_available === true,
           imageUrl: product.images && product.images[0] ? product.images[0].image_url : (product.primary_image || 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80'),
@@ -119,7 +126,8 @@ export function CartProvider({ children }) {
       acc[sId] = {
         sellerId: sId,
         storeName: item.storeName || 'Artisan Workshop',
-        store_name_ar: item.store_name_ar || item.storeName,
+        store_name_en: item.store_name_en || item.storeName || 'Artisan Workshop',
+        store_name_ar: item.store_name_ar || item.storeName || 'ورشة الحرفي',
         sellerCity: item.sellerCity || 'Cairo',
         pickupAvailable: item.pickupAvailable,
         items: [],
