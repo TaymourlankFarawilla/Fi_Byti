@@ -330,7 +330,7 @@ export const strings = {
     resetDemoSuccess: "تمت إعادة ضبط كافة البيانات التجريبية إلى حالتها الأصلية بنجاح!",
 
     langEnglish: "English",
-    langArabic: "الوضع الداكن",
+    langArabic: "العربية",
     themeLight: "الوضع الفاتح",
     themeDark: "الوضع الداكن",
 

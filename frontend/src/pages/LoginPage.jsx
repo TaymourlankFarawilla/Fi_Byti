@@ -61,7 +61,7 @@ export default function LoginPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           {/* Admin */}
           <button
-            onClick={() => handleLoginSubmit(null, 'admin@fibyti.eg', 'Admin123!')}
+            onClick={() => handleLoginSubmit(null, 'admin@fibyti.eg', 'Admin@123')}
             className="p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-amber-300 dark:border-amber-500/40 text-left rtl:text-right hover:scale-[1.02] transition shadow-sm flex items-center space-x-3 rtl:space-x-reverse group"
           >
             <div className="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 font-bold flex items-center justify-center shrink-0">
@@ -71,13 +71,13 @@ export default function LoginPage() {
               <strong className="font-bold text-artisan-slate dark:text-white block group-hover:text-amber-600">
                 {t('adminPersona')}
               </strong>
-              <span className="text-[11px] text-gray-500 font-mono">admin@fibyti.eg</span>
+              <span className="text-[11px] text-gray-500 font-mono">admin@fibyti.eg (Admin@123)</span>
             </div>
           </button>
 
           {/* Approved Seller */}
           <button
-            onClick={() => handleLoginSubmit(null, 'artisan.amina@fibyti.eg', 'Seller123!')}
+            onClick={() => handleLoginSubmit(null, 'artisan.amina@fibyti.eg', 'Seller@123')}
             className="p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-emerald-300 dark:border-emerald-500/40 text-left rtl:text-right hover:scale-[1.02] transition shadow-sm flex items-center space-x-3 rtl:space-x-reverse group"
           >
             <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center shrink-0">
@@ -87,13 +87,13 @@ export default function LoginPage() {
               <strong className="font-bold text-artisan-slate dark:text-white block group-hover:text-emerald-600">
                 {t('approvedSellerPersona')}
               </strong>
-              <span className="text-[11px] text-gray-500 font-mono">artisan.amina@fibyti.eg</span>
+              <span className="text-[11px] text-gray-500 font-mono">artisan.amina@fibyti.eg (Seller@123)</span>
             </div>
           </button>
 
           {/* Pending Seller */}
           <button
-            onClick={() => handleLoginSubmit(null, 'artisan.siwa@fibyti.eg', 'Seller123!')}
+            onClick={() => handleLoginSubmit(null, 'artisan.siwa@fibyti.eg', 'Seller@123')}
             className="p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-orange-300 dark:border-orange-500/40 text-left rtl:text-right hover:scale-[1.02] transition shadow-sm flex items-center space-x-3 rtl:space-x-reverse group"
           >
             <div className="w-9 h-9 rounded-xl bg-orange-500 text-white font-bold flex items-center justify-center shrink-0">
@@ -103,13 +103,13 @@ export default function LoginPage() {
               <strong className="font-bold text-artisan-slate dark:text-white block group-hover:text-orange-600">
                 {t('pendingSellerPersona')}
               </strong>
-              <span className="text-[11px] text-gray-500 font-mono">artisan.siwa@fibyti.eg</span>
+              <span className="text-[11px] text-gray-500 font-mono">artisan.siwa@fibyti.eg (Seller@123)</span>
             </div>
           </button>
 
           {/* Buyer */}
           <button
-            onClick={() => handleLoginSubmit(null, 'buyer.sarah@fibyti.eg', 'Buyer123!')}
+            onClick={() => handleLoginSubmit(null, 'buyer.sarah@fibyti.eg', 'Buyer@123')}
             className="p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-sky-300 dark:border-sky-500/40 text-left rtl:text-right hover:scale-[1.02] transition shadow-sm flex items-center space-x-3 rtl:space-x-reverse group"
           >
             <div className="w-9 h-9 rounded-xl bg-sky-500 text-white font-bold flex items-center justify-center shrink-0">
@@ -119,7 +119,7 @@ export default function LoginPage() {
               <strong className="font-bold text-artisan-slate dark:text-white block group-hover:text-sky-600">
                 {t('buyerPersona')}
               </strong>
-              <span className="text-[11px] text-gray-500 font-mono">buyer.sarah@fibyti.eg</span>
+              <span className="text-[11px] text-gray-500 font-mono">buyer.sarah@fibyti.eg (Buyer@123)</span>
             </div>
           </button>
         </div>

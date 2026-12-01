@@ -1,6 +1,6 @@
 # 🏺 Fi Byti (في بيتي) - Responsive Egyptian Handmade Craft Marketplace
 
-**Fi Byti (في بيتي)** is a responsive Egyptian web marketplace designed to connect independent artisan sellers across Egypt (Fayoum, Akhmim, Khan El-Khalili, Siwa) directly with craft lovers. The platform acts as an intermediary with a transparent **2% platform commission** on product sales.
+**Fi Byti (في بيتي)** is a responsive Egyptian web marketplace designed to connect independent artisan sellers across Egypt (Fayoum, Akhmim, Khan El-Khalili, Siwa, Aswan, Luxor, Alexandria, Damietta, Qena) directly with craft lovers. The platform acts as an intermediary with a transparent **2% platform commission** on product sales.
 
 ---
 
@@ -30,7 +30,7 @@
 - Identity documents are protected in private storage and restricted to authorized admins.
 
 ### 2. Seller Products & Catalog
-- Approved sellers manage handmade craft listings with name, description, EGP price, materials, dimensions, weight (kg), packaging details, lead time, stock count, and multi-photo gallery.
+- 32 registered artisan sellers with 187 unique craft listings strictly categorized within 3 natural materials: **Wood (خشب)**, **Metal (معدن)**, and **Leather (جلد)**.
 - Live stock availability tracking preventing purchases exceeding available inventory.
 
 ### 3. Dynamic Multi-Seller Cart & Split Shipping
@@ -59,16 +59,19 @@
 
 ---
 
-## 👥 Demo Personas & Credentials
+## 👥 Demo Personas & Standardized Credentials
 
-| Role | Name & Studio | Email | Password | Status |
+| Role | Name & Studio | Email | Standardized Password | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| 🛡️ **Administrator** | Platform Admin | `admin@fibyti.eg` | `Admin123!` | Active Admin |
-| 🏺 **Approved Seller 1** | Amina Fayoum Clay Studio | `artisan.amina@fibyti.eg` | `Seller123!` | Store Approved |
-| 🧵 **Approved Seller 2** | Nile Looms Akhmim Textiles | `artisan.nile@fibyti.eg` | `Seller123!` | Store Approved |
-| 💼 **Approved Seller 3** | Khedive Leather Cairo | `artisan.tarek@fibyti.eg` | `Seller123!` | Store Approved |
-| 📄 **Pending Seller** | Siwa Oasis Salt & Silver | `artisan.siwa@fibyti.eg` | `Seller123!` | Pending Verification |
-| 🛍️ **Buyer Account** | Sarah Mansour | `buyer.sarah@fibyti.eg` | `Buyer123!` | Active Buyer |
+| 🛡️ **Administrator** | Platform Admin | `admin@fibyti.eg` | `Admin@123` | Active Admin |
+| 🏺 **Approved Seller 1** | Amina Fayoum Clay Studio | `artisan.amina@fibyti.eg` | `Seller@123` | Approved (Has Products & Sold Orders) |
+| 🧵 **Approved Seller 2** | Nile Looms Akhmim Textiles | `artisan.nile@fibyti.eg` | `Seller@123` | Approved (Has Products) |
+| 💼 **Approved Seller 3** | Khedive Leather Cairo | `artisan.tarek@fibyti.eg` | `Seller@123` | Approved (Has Products) |
+| 📄 **Pending Seller** | Siwa Oasis Salt & Silver | `artisan.siwa@fibyti.eg` | `Seller@123` | Pending Verification (0 Products) |
+| 🛍️ **Buyer Account 1** | Sarah Mansour | `buyer.sarah@fibyti.eg` | `Buyer@123` | Active Buyer (Has Purchased Orders) |
+| 🛍️ **Buyer Account 2** | Omar Hassan | `buyer.omar@fibyti.eg` | `Buyer@123` | Active Buyer (Has Purchased Orders) |
+| 🛍️ **Buyer Account 3** | Nour El-Din | `buyer.nour@fibyti.eg` | `Buyer@123` | Active Buyer (Has Purchased Orders) |
+| 🛍️ **Buyer Accounts 4-13** | Layla, Khaled, Yasmin, Hassan, Dalia, Amr, Mariam, Sherif, Hana, Mostafa | `buyer.<name>@fibyti.eg` | `Buyer@123` | Active Buyers (1-3 Orders Each) |
 
 ---
 
