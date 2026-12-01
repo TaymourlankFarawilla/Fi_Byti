@@ -1,31 +1,32 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { PackageCheck, Truck, Store, MapPin, AlertCircle, CreditCard } from 'lucide-react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
+import {
+  ShoppingBag, Truck, CheckCircle2, Clock, MapPin, DollarSign,
+  Filter, ArrowUpDown, CreditCard, Wallet, Banknote, Shield
+} from 'lucide-react';
+import { getProductName, getStoreName } from '../utils/productUtils';
 
 export default function BuyerOrdersPage() {
   const { user, token } = useAuth();
-  const { t, isRtl } = useLanguage();
-  const navigate = useNavigate();
-
-  // Route protection
-  useEffect(() => {
-    if (!user) {
-      navigate('/login');
-    }
-  }, [user, navigate]);
+  const { t, lang, isRtl } = useLanguage();
 
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  // Filters & Sorting state
+  const [selectedStatus, setSelectedStatus] = useState('ALL');
+  const [selectedPayment, setSelectedPayment] = useState('ALL');
+  const [sortBy, setSortBy] = useState('newest'); // 'newest' | 'oldest' | 'price_desc' | 'price_asc'
+
   useEffect(() => {
     if (token) {
-      fetchOrders();
+      loadOrders();
     }
-  }, [token]);
+  }, [token, lang]);
 
-  const fetchOrders = async () => {
+  const loadOrders = async () => {
+    setLoading(true);
     try {
       const res = await fetch('/api/checkout/orders', {
         headers: { Authorization: `Bearer ${token}` }
@@ -39,114 +40,279 @@ export default function BuyerOrdersPage() {
     }
   };
 
-  if (!user) return null;
+  // Compute Grand Summary Metrics across ALL orders
+  const metrics = useMemo(() => {
+    let totalSpent = 0;
+    let totalShipmentsCount = 0;
+    let activeShipmentsCount = 0;
+
+    orders.forEach(order => {
+      totalSpent += (order.total_amount_egp || 0);
+      if (order.shipments) {
+        totalShipmentsCount += order.shipments.length;
+        order.shipments.forEach(shp => {
+          if (shp.fulfillment_status === 'CONFIRMED' || shp.fulfillment_status === 'IN_SHIPMENT') {
+            activeShipmentsCount++;
+          }
+        });
+      }
+    });
+
+    return {
+      totalSpent: Math.round(totalSpent * 100) / 100,
+      totalOrders: orders.length,
+      totalShipmentsCount,
+      activeShipmentsCount
+    };
+  }, [orders]);
+
+  // Filtered and Sorted Orders
+  const filteredOrders = useMemo(() => {
+    return orders.filter(order => {
+      // Status filter
+      if (selectedStatus !== 'ALL' && order.status !== selectedStatus) {
+        return false;
+      }
+
+      // Payment Method filter
+      if (selectedPayment !== 'ALL' && order.payment_method !== selectedPayment) {
+        return false;
+      }
+
+      return true;
+    }).sort((a, b) => {
+      if (sortBy === 'newest') return new Date(b.created_at) - new Date(a.created_at);
+      if (sortBy === 'oldest') return new Date(a.created_at) - new Date(b.created_at);
+      if (sortBy === 'price_desc') return b.total_amount_egp - a.total_amount_egp;
+      if (sortBy === 'price_asc') return a.total_amount_egp - b.total_amount_egp;
+      return 0;
+    });
+  }, [orders, selectedStatus, selectedPayment, sortBy]);
 
   if (loading) {
     return (
-      <div className="max-w-4xl mx-auto py-20 text-center">
-        <div className="animate-spin w-8 h-8 border-4 border-artisan-terracotta border-t-transparent rounded-full mx-auto mb-2"></div>
-        <p className="text-xs text-gray-500">Loading your marketplace orders...</p>
+      <div className="max-w-7xl mx-auto px-4 py-20 text-center">
+        <div className="animate-spin w-10 h-10 border-4 border-artisan-terracotta border-t-transparent rounded-full mx-auto mb-3"></div>
+        <p className="text-sm text-artisan-slate/70 dark:text-slate-400">Loading your purchase history...</p>
       </div>
     );
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div className="mb-8 border-b dark:border-slate-800 pb-4">
-        <h1 className="text-3xl font-serif font-bold text-artisan-slate dark:text-white">{t('myOrders')}</h1>
-        <p className="text-sm text-artisan-slate/70 dark:text-slate-400 mt-1">Track your handmade craft orders and fulfillment status across artisan studios</p>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      {/* Header */}
+      <div className="border-b dark:border-slate-800 pb-4">
+        <h1 className="text-3xl font-serif font-bold text-artisan-slate dark:text-white">{t('myOrdersTitle')}</h1>
+        <p className="text-sm text-artisan-slate/70 dark:text-slate-400 mt-1">{t('myOrdersSubtitle')}</p>
       </div>
 
-      {orders.length === 0 ? (
-        <div className="bg-white dark:bg-slate-900 p-12 rounded-2xl border dark:border-slate-800 text-center space-y-3">
-          <PackageCheck className="w-12 h-12 text-artisan-terracotta mx-auto" />
-          <h3 className="font-serif font-bold text-lg text-artisan-slate dark:text-white">No Orders Placed Yet</h3>
-          <p className="text-xs text-gray-500 dark:text-slate-400">Discover authentic crafts from Fayoum, Akhmim, and Khan El-Khalili.</p>
-          <Link to="/catalog" className="inline-block bg-artisan-terracotta text-white px-5 py-2.5 rounded-lg text-xs font-medium">
-            {t('browseMarketplace')}
-          </Link>
+      {/* TOP FINANCIAL METRICS SUMMARY CARD */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Metric 1: Total Money Spent */}
+        <div className="bg-gradient-to-br from-amber-500 to-amber-600 text-slate-950 p-6 rounded-2xl shadow-md space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-extrabold uppercase tracking-wider opacity-90">{t('totalMoneySpent')}</span>
+            <DollarSign className="w-5 h-5 text-slate-950 opacity-80" />
+          </div>
+          <div className="text-3xl font-black">{metrics.totalSpent} <span className="text-xs font-bold">{t('egp')}</span></div>
+          <p className="text-[11px] opacity-90 font-medium">Grand total across {metrics.totalOrders} order(s)</p>
+        </div>
+
+        {/* Metric 2: Total Orders */}
+        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-artisan-terracotta/20 dark:border-slate-800 shadow-sm space-y-2">
+          <div className="flex items-center justify-between text-gray-500 dark:text-slate-400">
+            <span className="text-xs font-bold uppercase tracking-wider">{t('totalOrdersPlaced')}</span>
+            <ShoppingBag className="w-5 h-5 text-artisan-terracotta" />
+          </div>
+          <div className="text-3xl font-extrabold text-artisan-slate dark:text-white">{metrics.totalOrders}</div>
+          <p className="text-[11px] text-gray-400">Purchased craft transactions</p>
+        </div>
+
+        {/* Metric 3: Total Shipments */}
+        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-artisan-terracotta/20 dark:border-slate-800 shadow-sm space-y-2">
+          <div className="flex items-center justify-between text-gray-500 dark:text-slate-400">
+            <span className="text-xs font-bold uppercase tracking-wider">{t('totalShipmentsCount')}</span>
+            <Truck className="w-5 h-5 text-artisan-terracotta" />
+          </div>
+          <div className="text-3xl font-extrabold text-artisan-slate dark:text-white">{metrics.totalShipmentsCount}</div>
+          <p className="text-[11px] text-gray-400">Split shipments from artisan studios</p>
+        </div>
+
+        {/* Metric 4: Active In-Transit */}
+        <div className="bg-emerald-50 dark:bg-emerald-950/40 p-6 rounded-2xl border border-emerald-300 dark:border-emerald-800 shadow-sm space-y-2">
+          <div className="flex items-center justify-between text-emerald-800 dark:text-emerald-300">
+            <span className="text-xs font-bold uppercase tracking-wider">{t('activeShipments')}</span>
+            <Clock className="w-5 h-5 text-emerald-600" />
+          </div>
+          <div className="text-3xl font-extrabold text-emerald-700 dark:text-emerald-300">{metrics.activeShipmentsCount}</div>
+          <p className="text-[11px] text-emerald-800 dark:text-emerald-400">Confirmed or currently in transit</p>
+        </div>
+      </div>
+
+      {/* FILTER & SORTING CONTROLS */}
+      <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-artisan-terracotta/20 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-4 text-xs">
+
+        {/* Status Filter Tabs */}
+        <div className="flex items-center space-x-2 rtl:space-x-reverse overflow-x-auto pb-1">
+          <span className="font-bold text-gray-500 dark:text-slate-400 flex items-center space-x-1 rtl:space-x-reverse mr-2">
+            <Filter className="w-3.5 h-3.5 text-artisan-terracotta" />
+            <span>Status:</span>
+          </span>
+
+          {['ALL', 'DELIVERED', 'IN_SHIPMENT', 'CONFIRMED', 'CANCELLED'].map((st) => (
+            <button
+              key={st}
+              onClick={() => setSelectedStatus(st)}
+              className={`px-3 py-1.5 rounded-xl font-bold whitespace-nowrap transition ${
+                selectedStatus === st
+                  ? 'bg-artisan-terracotta text-white shadow-sm'
+                  : 'bg-artisan-sand/60 dark:bg-slate-800 text-gray-700 dark:text-slate-300 hover:bg-gray-200 dark:hover:bg-slate-700'
+              }`}
+            >
+              {st === 'ALL' ? t('allStatuses') : st}
+            </button>
+          ))}
+        </div>
+
+        {/* Payment Method & Sorting Dropdowns */}
+        <div className="flex items-center space-x-4 rtl:space-x-reverse">
+          {/* Payment Filter */}
+          <div className="flex items-center space-x-1.5 rtl:space-x-reverse">
+            <span className="font-bold text-gray-500 dark:text-slate-400">Payment:</span>
+            <select
+              value={selectedPayment}
+              onChange={(e) => setSelectedPayment(e.target.value)}
+              className="bg-artisan-sand/60 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 dark:text-white rounded-lg p-1.5 font-bold"
+            >
+              <option value="ALL">{t('allPaymentMethods')}</option>
+              <option value="CARD">Visa / Mastercard (Card)</option>
+              <option value="WALLET">Mobile Wallet</option>
+              <option value="COD">Cash on Delivery (COD)</option>
+            </select>
+          </div>
+
+          {/* Sort By Dropdown */}
+          <div className="flex items-center space-x-1.5 rtl:space-x-reverse">
+            <ArrowUpDown className="w-3.5 h-3.5 text-artisan-terracotta" />
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="bg-artisan-sand/60 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 dark:text-white rounded-lg p-1.5 font-bold"
+            >
+              <option value="newest">{t('sortNewestFirst')}</option>
+              <option value="oldest">{t('sortOldestFirst')}</option>
+              <option value="price_desc">{t('sortPriceHighLow')}</option>
+              <option value="price_asc">{t('sortPriceLowHigh')}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      {/* ORDERS LIST */}
+      {filteredOrders.length === 0 ? (
+        <div className="bg-white dark:bg-slate-900 p-12 rounded-2xl border border-dashed border-gray-300 dark:border-slate-800 text-center space-y-3 text-xs">
+          <ShoppingBag className="w-10 h-10 text-artisan-terracotta mx-auto" />
+          <h3 className="font-serif font-bold text-base text-artisan-slate dark:text-white">
+            {orders.length > 0 ? t('noOrdersMatchFilter') : t('noOrdersYetBuyer')}
+          </h3>
+          <p className="text-gray-500 dark:text-slate-400 max-w-md mx-auto">{t('noOrdersDesc')}</p>
         </div>
       ) : (
         <div className="space-y-6">
-          {orders.map((order) => (
-            <div key={order.id} className="bg-white dark:bg-slate-900 rounded-2xl border border-artisan-terracotta/20 dark:border-slate-800 overflow-hidden shadow-sm flex flex-col justify-between space-y-4">
+          {filteredOrders.map((order) => (
+            <div key={order.id} className="bg-white dark:bg-slate-900 rounded-2xl border border-artisan-terracotta/20 dark:border-slate-800 shadow-sm overflow-hidden space-y-4">
 
-              {/* Order Header */}
-              <div className="bg-artisan-sand dark:bg-slate-800 p-4 border-b border-artisan-terracotta/15 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 text-xs">
+              {/* Order Header Banner */}
+              <div className="bg-artisan-sand dark:bg-slate-800/80 p-5 border-b border-artisan-terracotta/15 dark:border-slate-700 flex flex-wrap items-center justify-between gap-4 text-xs">
                 <div>
-                  <span className="text-gray-500 dark:text-slate-400">Order ID:</span> <strong className="font-mono text-sm text-artisan-slate dark:text-white">#{order.id}</strong>
-                  <span className="text-gray-400 ml-3">• {new Date(order.created_at).toLocaleDateString()}</span>
+                  <div className="flex items-center space-x-2 rtl:space-x-reverse">
+                    <span className="font-serif font-bold text-base text-artisan-slate dark:text-white">Order #{order.id}</span>
+                    <span className="text-gray-400">•</span>
+                    <span className="text-gray-500 dark:text-slate-400">{new Date(order.created_at).toLocaleDateString()}</span>
+                  </div>
+                  <div className="text-[11px] text-gray-500 dark:text-slate-400 mt-0.5">
+                    Recipient: <strong className="text-artisan-slate dark:text-slate-200">{order.shipping_full_name}</strong> ({order.shipping_city}, {order.shipping_governorate})
+                  </div>
                 </div>
 
                 <div className="flex items-center space-x-3 rtl:space-x-reverse">
-                  <span className="badge-gold uppercase">{order.payment_method} ({order.payment_status})</span>
-                  <span className={`px-2.5 py-0.5 rounded-full font-bold uppercase text-[11px] ${
-                    order.status === 'DELIVERED' ? 'bg-emerald-100 text-emerald-800' :
-                    order.status === 'IN_SHIPMENT' ? 'bg-sky-100 text-sky-800' : 'bg-amber-100 text-amber-800'
+                  {/* Payment Method Badge */}
+                  <span className="px-3 py-1 bg-white dark:bg-slate-900 rounded-full border dark:border-slate-700 text-gray-700 dark:text-slate-200 font-bold flex items-center space-x-1.5 rtl:space-x-reverse">
+                    {order.payment_method === 'CARD' && <CreditCard className="w-3.5 h-3.5 text-blue-600" />}
+                    {order.payment_method === 'WALLET' && <Wallet className="w-3.5 h-3.5 text-amber-600" />}
+                    {order.payment_method === 'COD' && <Banknote className="w-3.5 h-3.5 text-emerald-600" />}
+                    <span>{order.payment_method}</span>
+                  </span>
+
+                  {/* Order Fulfillment Badge */}
+                  <span className={`px-3 py-1 rounded-full font-bold uppercase text-[11px] ${
+                    order.status === 'DELIVERED' ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' :
+                    order.status === 'IN_SHIPMENT' ? 'bg-blue-100 text-blue-800 border border-blue-300' :
+                    order.status === 'CANCELLED' ? 'bg-red-100 text-red-800 border border-red-300' : 'bg-amber-100 text-amber-800 border border-amber-300'
                   }`}>
                     {order.status}
                   </span>
                 </div>
               </div>
 
-              {/* Seller Shipments Breakdown */}
-              <div className="p-4 space-y-4">
-                <div className="text-xs font-bold text-gray-700 dark:text-slate-300">Artisan Shipments ({order.shipments ? order.shipments.length : 0}):</div>
+              {/* Split Shipments per Seller Studio */}
+              <div className="p-5 space-y-4 text-xs">
+                <div className="font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider text-[11px]">
+                  Artisan Studio Shipments ({order.shipments ? order.shipments.length : 0}):
+                </div>
 
-                {order.shipments && order.shipments.map((shipment) => (
-                  <div key={shipment.id} className="bg-gray-50 dark:bg-slate-800/60 p-4 rounded-xl border border-gray-200 dark:border-slate-700 space-y-3 text-xs">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b dark:border-slate-700 pb-2">
-                      <div className="flex items-center space-x-2 rtl:space-x-reverse">
-                        <Store className="w-4 h-4 text-artisan-terracotta" />
-                        <strong className="text-artisan-slate dark:text-white">{shipment.store_name}</strong>
-                        <span className="text-gray-400">({shipment.seller_city})</span>
-                      </div>
+                {order.shipments && order.shipments.map((shp) => {
+                  const storeNameDisplay = getStoreName(shp, lang);
 
-                      <div className="flex items-center space-x-2 rtl:space-x-reverse">
-                        <span className="font-semibold text-gray-600 dark:text-slate-300">Carrier: {shipment.shipping_method}</span>
-                        <span className={`px-2 py-0.5 rounded font-bold text-[10px] uppercase ${
-                          shipment.fulfillment_status === 'DELIVERED' ? 'bg-emerald-600 text-white' :
-                          shipment.fulfillment_status === 'IN_SHIPMENT' ? 'bg-sky-600 text-white' : 'bg-amber-600 text-white'
-                        }`}>
-                          {shipment.fulfillment_status}
-                        </span>
-                      </div>
-                    </div>
-
-                    {shipment.tracking_number && (
-                      <div className="text-[11px] text-artisan-terracotta font-mono font-bold bg-white dark:bg-slate-900 p-2 rounded border dark:border-slate-700">
-                        📦 Tracking Number: {shipment.tracking_number}
-                      </div>
-                    )}
-
-                    {/* Shipment Items */}
-                    <div className="space-y-1">
-                      {shipment.items && shipment.items.map((item) => (
-                        <div key={item.id} className="flex items-center justify-between py-1 text-gray-700 dark:text-slate-300">
-                          <span>{item.product_name} x {item.quantity}</span>
-                          <span className="font-bold">{item.total_price_egp} {t('egp')}</span>
+                  return (
+                    <div key={shp.id} className="bg-artisan-sand/40 dark:bg-slate-800/40 p-4 rounded-xl border border-gray-200 dark:border-slate-800 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b dark:border-slate-800 pb-2">
+                        <div className="flex items-center space-x-2 rtl:space-x-reverse">
+                          <strong className="font-serif font-bold text-sm text-artisan-slate dark:text-white">{storeNameDisplay}</strong>
+                          <span className="text-gray-400">📍 {shp.seller_city}</span>
                         </div>
-                      ))}
+
+                        <div className="flex items-center space-x-2 rtl:space-x-reverse">
+                          <span className="badge-olive text-[11px]">Carrier: {shp.shipping_method}</span>
+                          <span className="font-mono text-gray-500 dark:text-slate-400">Track: {shp.tracking_number}</span>
+                        </div>
+                      </div>
+
+                      {/* Items list */}
+                      <div className="divide-y dark:divide-slate-800">
+                        {shp.items && shp.items.map((itm) => (
+                          <div key={itm.id} className="py-2 flex justify-between items-center text-gray-700 dark:text-slate-300">
+                            <div>
+                              <strong className="text-artisan-slate dark:text-white">{itm.product_name}</strong>
+                              <span className="text-gray-400 ml-2">x {itm.quantity}</span>
+                            </div>
+                            <span className="font-bold text-artisan-slate dark:text-amber-100">{itm.total_price_egp} {t('egp')}</span>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="flex justify-between items-center text-[11px] text-gray-500 dark:text-slate-400 border-t dark:border-slate-800 pt-2">
+                        <span>Shipping Fee: +{shp.shipping_cost_egp} {t('egp')}</span>
+                        <span className="font-bold text-artisan-terracotta">Shipment Subtotal: {shp.seller_subtotal_egp + shp.shipping_cost_egp} {t('egp')}</span>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
 
-              {/* SINGLE GRAND TOTAL BLOCK AT THE VERY BOTTOM OF THE ORDER CARD */}
-              <div className="p-4 bg-artisan-sand/60 dark:bg-slate-800/80 border-t dark:border-slate-700 flex flex-wrap items-center justify-between gap-3 text-xs">
-                <div className="space-y-0.5 text-gray-600 dark:text-slate-300">
-                  <div><span className="text-gray-500 dark:text-slate-400">Recipient:</span> <strong>{order.shipping_full_name}</strong> ({order.shipping_phone})</div>
-                  <div><span className="text-gray-500 dark:text-slate-400">Subtotal:</span> {order.subtotal_egp} {t('egp')} | <span className="text-gray-500 dark:text-slate-400">Shipping:</span> {order.total_shipping_egp} {t('egp')}</div>
+              {/* Single Order Grand Total Footer */}
+              <div className="bg-gray-50 dark:bg-slate-800/60 p-5 border-t border-gray-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 text-xs">
+                <div className="text-gray-500 dark:text-slate-400 space-x-4 rtl:space-x-reverse">
+                  <span>Products: <strong>{order.subtotal_egp} {t('egp')}</strong></span>
+                  <span>Shipping: <strong className="text-artisan-terracotta">+{order.total_shipping_egp} {t('egp')}</strong></span>
+                  <span>Gateway Fee: <strong>+{order.total_gateway_fee_egp || 0} {t('egp')}</strong></span>
                 </div>
 
-                <div className="text-right rtl:text-left bg-white dark:bg-slate-900 px-4 py-2 rounded-xl border dark:border-slate-700 shadow-sm">
-                  <span className="text-[11px] text-gray-400 block uppercase tracking-wider font-bold">{t('grandTotal')}</span>
-                  <span className="text-xl font-extrabold text-artisan-terracotta dark:text-orange-400">
-                    {order.total_amount_egp} <span className="text-xs font-normal text-artisan-slate dark:text-white">{t('egp')}</span>
-                  </span>
+                <div className="text-base font-extrabold text-artisan-slate dark:text-white flex items-baseline space-x-2 rtl:space-x-reverse">
+                  <span>Order Grand Total:</span>
+                  <span className="text-2xl text-artisan-terracotta dark:text-orange-400">{order.total_amount_egp} <span className="text-xs font-normal text-artisan-slate dark:text-white">{t('egp')}</span></span>
                 </div>
               </div>
-
             </div>
           ))}
         </div>

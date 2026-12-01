@@ -105,6 +105,23 @@ export const strings = {
     confirmOrder: "Confirm Order",
     processingOrder: "Processing Order...",
 
+    // MY ORDERS ENHANCED UI STRINGS
+    myOrdersTitle: "My Orders & Purchases",
+    myOrdersSubtitle: "Track order fulfillment, shipments split, and total money spent across Egyptian craft studios",
+    totalMoneySpent: "Total Money Spent",
+    totalOrdersPlaced: "Total Orders Placed",
+    totalShipmentsCount: "Total Craft Shipments",
+    activeShipments: "In-Transit Shipments",
+    allStatuses: "All Statuses",
+    allPaymentMethods: "All Payment Methods",
+    sortNewestFirst: "Date: Newest First",
+    sortOldestFirst: "Date: Oldest First",
+    sortPriceHighLow: "Amount: High to Low",
+    sortPriceLowHigh: "Amount: Low to High",
+    noOrdersMatchFilter: "No orders match your filter criteria.",
+    noOrdersYetBuyer: "You haven't placed any craft orders yet.",
+    noOrdersDesc: "Explore our Egyptian marketplace catalog to discover authentic handmade clay, leather, and woodcrafts.",
+
     lawNotice: "Egypt Personal Data Protection Law No. 151 of 2020 Compliant",
 
     // REGISTRATION FORM STRINGS
@@ -265,6 +282,23 @@ export const strings = {
     confirmOrder: "تأكيد الطلب النهائي",
     processingOrder: "جاري تنفيذ الطلب...",
 
+    // MY ORDERS ENHANCED UI STRINGS (ARABIC)
+    myOrdersTitle: "سجل طلباتي ومشترياتي",
+    myOrdersSubtitle: "متابعة تنفيذ الطلبات وتفاصيل الشحنات المنفصلة وإجمالي المبالغ المدفوعة للورش الحرفية",
+    totalMoneySpent: "إجمالي المبالغ المدفوعة",
+    totalOrdersPlaced: "إجمالي الطلبات المنفذة",
+    totalShipmentsCount: "إجمالي شحنات الحرفيين",
+    activeShipments: "شحنات جاري توصيلها",
+    allStatuses: "جميع الحالات",
+    allPaymentMethods: "جميع طرق الدفع",
+    sortNewestFirst: "التاريخ: الأحدث أولاً",
+    sortOldestFirst: "التاريخ: الأقدم أولاً",
+    sortPriceHighLow: "المبلغ: من الأعلى للأقل",
+    sortPriceLowHigh: "المبلغ: من الأقل للأعلى",
+    noOrdersMatchFilter: "لا توجد طلبات تطابق خيارات التصفية المختارة.",
+    noOrdersYetBuyer: "لم تقم بإجراء أي طلبات مشتريات بعد.",
+    noOrdersDesc: "تصفح معروضات السوق المصري لتكتشف الفخار الملون والمنسوجات والمنتجات الجلدية والأخشاب.",
+
     lawNotice: "متوافق مع قانون حماية البيانات الشخصية المصري رقم 151 لسنة 2020",
 
     // REGISTRATION FORM STRINGS (ARABIC)
@@ -296,7 +330,7 @@ export const strings = {
     resetDemoSuccess: "تمت إعادة ضبط كافة البيانات التجريبية إلى حالتها الأصلية بنجاح!",
 
     langEnglish: "English",
-    langArabic: "العربية",
+    langArabic: "الوضع الداكن",
     themeLight: "الوضع الفاتح",
     themeDark: "الوضع الداكن",
 
