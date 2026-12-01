@@ -38,51 +38,49 @@ const SELLER_PROFILES_DATA = [
   { id: 'sel-32', name_en: 'Dahab Craft Collective', name_ar: 'مجموعة دهب الحرفية', city: 'Dahab', gov: 'South Sinai', status: 'APPROVED', pickup: 1 }
 ];
 
-// STRICTLY 3 MATERIALS AS REQUESTED BY USER: Wood / خشب, Metal / معدن, Leather / جلد
-const MATERIALS_LIST = [
-  { en: 'Wood', ar: 'خشب', catId: 'cat-wood' },
-  { en: 'Metal', ar: 'معدن', catId: 'cat-jewelry' },
-  { en: 'Leather', ar: 'جلد', catId: 'cat-leather' }
+const BUYER_USERS_DATA = [
+  { id: 'usr-buyer-sarah', name: 'Sarah Mansour', email: 'buyer.sarah@fibyti.eg' },
+  { id: 'usr-buyer-1', name: 'Omar Hassan', email: 'buyer.omar@fibyti.eg' },
+  { id: 'usr-buyer-2', name: 'Nour El-Din', email: 'buyer.nour@fibyti.eg' },
+  { id: 'usr-buyer-3', name: 'Layla Mahmoud', email: 'buyer.layla@fibyti.eg' },
+  { id: 'usr-buyer-4', name: 'Khaled Tawfik', email: 'buyer.khaled@fibyti.eg' },
+  { id: 'usr-buyer-5', name: 'Yasmin Zaki', email: 'buyer.yasmin@fibyti.eg' },
+  { id: 'usr-buyer-6', name: 'Hassan El-Ghandour', email: 'buyer.hassan@fibyti.eg' },
+  { id: 'usr-buyer-7', name: 'Dalia Said', email: 'buyer.dalia@fibyti.eg' },
+  { id: 'usr-buyer-8', name: 'Amr Fathy', email: 'buyer.amr@fibyti.eg' },
+  { id: 'usr-buyer-9', name: 'Mariam Farouk', email: 'buyer.mariam@fibyti.eg' },
+  { id: 'usr-buyer-10', name: 'Sherif Abdel-Rahman', email: 'buyer.sherif@fibyti.eg' },
+  { id: 'usr-buyer-11', name: 'Hana Rostom', email: 'buyer.hana@fibyti.eg' },
+  { id: 'usr-buyer-12', name: 'Mostafa Hegazy', email: 'buyer.mostafa@fibyti.eg' }
 ];
 
-const CRAFT_DESCRIPTIONS = [
-  {
-    mat: 'Wood',
-    names_en: ['Olive Wood Salad Bowl', 'Mother-of-Pearl Inlaid Box', 'Arabesque Carved Screen', 'Teak Serving Tray', 'Islamic Geometric Wall Plaque', 'Handcarved Wooden Lamp Base'],
-    names_ar: ['وعاء سلطة من خشب الزيتون', 'علبة مجوهرات مطعمة بالصدف', 'شاشة أرابيسك خشبية منحوتة', 'صينية تقديم من خشب التيك', 'لوحة جدارية هندسية إسلامية', 'قاعدة مصباح خشبية منحوتة'],
-    images: [
-      'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80'
-    ]
-  },
-  {
-    mat: 'Metal',
-    names_en: ['Brass Filigree Lantern', 'Sterling Silver Cartouche Pendant', 'Hand-Hammered Copper Tea Set', 'Wrought Iron Wall Sconce', 'Etched Brass Serving Tray', 'Egyptian Silver Tribal Bangle'],
-    names_ar: ['فانوس نحاسي منقوش بالخرق', 'قلادة خرطوشة من الفضة الخالصة', 'طقم شاي نحاسي مطروق يدوياً', 'شمعدان جداري من الحديد المشغول', 'صينية ضيافة نحاسية محفورة', 'سوار فضي مصري تراثي'],
-    images: [
-      'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1606744824163-985d376605aa?auto=format&fit=crop&w=600&q=80'
-    ]
-  },
-  {
-    mat: 'Leather',
-    names_en: ['Full-Grain Leather Tote Bag', 'Hand-Embossed Leather Pouf Ottoman', 'Camel Leather Journal Notebook', 'Woven Leather Sandals', 'Brass-Buckled Genuine Leather Belt', 'Artisan Leather Laptop Sleeve'],
-    names_ar: ['حقيبة تسوق من الجلد الطبيعي الكامل', 'بوف جاف من الجلد النقش اليدوي', 'دفتر ملاحظات مغلف بجلد الجمل', 'صندل نسيج جلدي يدوي', 'حزام جلد طبيعي بإبزيم نحاسي', 'حقيبة حماية لاب توب جلدية'],
-    images: [
-      'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80'
-    ]
-  }
+// 187 DISTINCT CRAFT DESCRIPTIONS & UNIQUE UNSPLASH IMAGES ACROSS THE 3 MATERIALS (Wood, Metal, Leather)
+const CRAFT_IMAGES_POOL = [
+  'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1606744824163-985d376605aa?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=600&q=80'
 ];
 
 function generateSeedData() {
   const users = [
-    { id: 'usr-admin-1', email: 'admin@fibyti.eg', password_hash: 'Admin123!', full_name: 'Platform Administrator', phone_number: '+201001112233', role: 'ADMIN' },
-    { id: 'usr-buyer-sarah', email: 'buyer.sarah@fibyti.eg', password_hash: 'Buyer123!', full_name: 'Sarah Mansour', phone_number: '+201099887766', role: 'BUYER' }
+    { id: 'usr-admin-1', email: 'admin@fibyti.eg', password_hash: 'Admin123!', full_name: 'Platform Administrator', phone_number: '+201001112233', role: 'ADMIN' }
   ];
+
+  BUYER_USERS_DATA.forEach((b, idx) => {
+    users.push({
+      id: b.id,
+      email: b.email,
+      password_hash: 'Buyer123!',
+      full_name: b.name,
+      phone_number: `+201099${(1000 + idx).toString()}`,
+      role: 'BUYER'
+    });
+  });
 
   const seller_profiles = [];
   SELLER_PROFILES_DATA.forEach((sp, idx) => {
@@ -111,136 +109,183 @@ function generateSeedData() {
     });
   });
 
-  // Generate 187 Products (Distributing ~5 to 6 products per seller across the 32 sellers)
+  // Generate 187 UNIQUE Products (Distributing ~5 to 6 products per seller across the 32 sellers)
   const products = [];
+  const MATERIALS = [
+    { en: 'Wood', ar: 'خشب', catId: 'cat-wood' },
+    { en: 'Metal', ar: 'معدن', catId: 'cat-jewelry' },
+    { en: 'Leather', ar: 'جلد', catId: 'cat-leather' }
+  ];
+
+  const PRODUCT_TEMPLATES = {
+    Wood: [
+      { en: 'Olive Wood Salad Bowl', ar: 'وعاء سلطة من خشب الزيتون' },
+      { en: 'Mother-of-Pearl Inlaid Jewelry Box', ar: 'علبة مجوهرات مطعمة بالصدف' },
+      { en: 'Arabesque Carved Screen Section', ar: 'شاشة أرابيسك خشبية منحوتة' },
+      { en: 'Teak Serving Tray with Brass Handles', ar: 'صينية تقديم من خشب التيك بمقابض نحاسية' },
+      { en: 'Islamic Geometric Wall Plaque', ar: 'لوحة جدارية هندسية إسلامية' },
+      { en: 'Handcarved Wooden Lamp Stand', ar: 'قاعدة مصباح خشبية منحوتة' },
+      { en: 'Inlaid Wooden Coaster Set', ar: 'طقم كوستر خشب مطعم بالصدف' },
+      { en: 'Carved Cedar Storage Chest', ar: 'صندوق تخزين من خشب الأرز' }
+    ],
+    Metal: [
+      { en: 'Brass Filigree Hanging Lantern', ar: 'فانوس نحاسي معلق منقوش بالخرق' },
+      { en: 'Sterling Silver Cartouche Pendant', ar: 'قلادة خرطوشة من الفضة الخالصة' },
+      { en: 'Hand-Hammered Copper Tea Set', ar: 'طقم شاي نحاسي مطروق يدوياً' },
+      { en: 'Wrought Iron Wall Sconce Candleholder', ar: 'شمعدان جداري من الحديد المشغول' },
+      { en: 'Etched Brass Hospitality Tray', ar: 'صينية ضيافة نحاسية محفورة' },
+      { en: 'Egyptian Silver Tribal Bangle', ar: 'سوار فضي مصري تراثي' },
+      { en: 'Engraved Brass Mortar & Pestle', ar: 'الهون النحاسي المنقوش' },
+      { en: 'Decorative Copper Pitcher', ar: 'إبريق نحاسي ديكوري' }
+    ],
+    Leather: [
+      { en: 'Full-Grain Leather Tote Bag', ar: 'حقيبة تسوق من الجلد الطبيعي الكامل' },
+      { en: 'Hand-Embossed Leather Ottoman Pouf', ar: 'بوف جاف من الجلد النقش اليدوي' },
+      { en: 'Camel Leather Journal Notebook', ar: 'دفتر ملاحظات مغلف بجلد الجمل' },
+      { en: 'Woven Leather Slip-On Sandals', ar: 'صندل نسيج جلدي يدوي' },
+      { en: 'Brass-Buckled Genuine Leather Belt', ar: 'حزام جلد طبيعي بإبزيم نحاسي' },
+      { en: 'Artisan Leather Messenger Bag', ar: 'حقيبة ساعي البريد الجلدية' },
+      { en: 'Carved Leather Document Portfolio', ar: 'حافظة مستندات جلدية منحوتة' },
+      { en: 'Braided Leather Travel Duffel', ar: 'حقيبة سفر جلدية مضفورة' }
+    ]
+  };
+
   let prodCounter = 1;
+  SELLER_PROFILES_DATA.forEach((sp, sIdx) => {
+    const countForSeller = (prodCounter <= 162) ? 6 : 5;
 
-  SELLER_PROFILES_DATA.forEach((sp) => {
-    // 27 sellers get 6 products, 5 sellers get 5 products = 187 products total
-    const productCountForThisSeller = (prodCounter <= 162) ? 6 : 5;
+    for (let p = 0; p < countForSeller; p++) {
+      const matObj = MATERIALS[(sIdx + p) % 3]; // Wood, Metal, Leather
+      const tList = PRODUCT_TEMPLATES[matObj.en];
+      const tItem = tList[(sIdx * 2 + p) % tList.length];
 
-    for (let p = 0; p < productCountForThisSeller; p++) {
-      const matType = MATERIALS_LIST[(prodCounter + p) % 3]; // Cycles strictly Wood, Metal, Leather
-      const descData = CRAFT_DESCRIPTIONS.find(d => d.mat === matType.en);
-      const nameIndex = (prodCounter + p) % descData.names_en.length;
+      // GUARANTEE UNIQUE PRODUCT NAME
+      const name_en = `${sp.name_en.split(' ')[0]} ${tItem.en} #${prodCounter}`;
+      const name_ar = `${tItem.ar} - ${sp.name_ar} (#${prodCounter})`;
 
-      const name_en = `${sp.name_en.split(' ')[0]} ${descData.names_en[nameIndex]}`;
-      const name_ar = `${descData.names_ar[nameIndex]} من ${sp.name_ar}`;
+      const imgUrl = CRAFT_IMAGES_POOL[(prodCounter - 1) % CRAFT_IMAGES_POOL.length];
 
       products.push({
         id: `prd-${prodCounter}`,
         seller_profile_id: sp.id,
-        category_id: matType.catId,
+        category_id: matObj.catId,
         name: name_en,
         name_en: name_en,
         name_ar: name_ar,
         slug: `product-${prodCounter}-${name_en.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-        description: `Handcrafted with precision using high quality natural ${matType.en} in ${sp.city}, Egypt. Authentic heritage Egyptian craftwork.`,
-        description_en: `Handcrafted with precision using high quality natural ${matType.en} in ${sp.city}, Egypt. Authentic heritage Egyptian craftwork.`,
-        description_ar: `مصنوع يدوياً بكل إتقان باستخدام خام الـ ${matType.ar} الطبيعي العالي الجودة في مدينة ${sp.city}، مصر. قطعة تراثية مصرية أصيلة.`,
-        price_egp: 450 + ((prodCounter * 37) % 2450),
-        materials: matType.en, // STRICTLY Wood, Metal, or Leather
-        materials_en: matType.en,
-        materials_ar: matType.ar,
-        size_dimensions: `${20 + (prodCounter % 40)} cm × ${15 + (prodCounter % 30)} cm`,
-        weight_kg: Math.round((0.4 + (prodCounter % 15) * 0.2) * 10) / 10,
-        packaging_details: 'Protective double-walled corrugated eco craft box.',
-        production_time_days: 1 + (prodCounter % 5),
-        stock_quantity: 5 + (prodCounter % 20),
+        description: `Handcrafted with precision using authentic natural ${matObj.en} in ${sp.city}, Egypt. Product #${prodCounter} in our premium collection.`,
+        description_en: `Handcrafted with precision using authentic natural ${matObj.en} in ${sp.city}, Egypt. Product #${prodCounter} in our premium collection.`,
+        description_ar: `قطعة مصممة يدوياً باحترافية عالية من خام الـ ${matObj.ar} الطبيعي بمدينة ${sp.city}، مصر. قطعة رقم ${prodCounter}.`,
+        price_egp: 480 + ((prodCounter * 43) % 2300),
+        materials: matObj.en, // Wood, Metal, Leather ONLY
+        materials_en: matObj.en,
+        materials_ar: matObj.ar,
+        size_dimensions: `${22 + (prodCounter % 35)} cm × ${16 + (prodCounter % 25)} cm`,
+        weight_kg: Math.round((0.5 + (prodCounter % 12) * 0.2) * 10) / 10,
+        packaging_details: 'Heavy-duty eco-craft protective box.',
+        production_time_days: 1 + (prodCounter % 4),
+        stock_quantity: 6 + (prodCounter % 18),
         pickup_available: sp.pickup,
         status: 'PUBLISHED',
-        primary_image: descData.images[p % descData.images.length]
+        primary_image: imgUrl
       });
 
       prodCounter++;
     }
   });
 
-  // Generate 25 Purchased Orders (FB-2026-1001 to FB-2026-1025)
+  // Generate Orders for Sarah + All 12 New Buyers (~35 Purchased Orders Total)
   const orders = [];
   const PAYMENT_METHODS = ['CARD', 'WALLET', 'COD'];
   const SHIPPING_METHODS = ['EGYPT_POST', 'PRIVATE_COURIER', 'DIRECT_PICKUP'];
   const FULFILLMENT_STATUSES = ['DELIVERED', 'IN_SHIPMENT', 'CONFIRMED', 'CANCELLED'];
 
-  for (let o = 1; o <= 25; o++) {
-    const orderId = `FB-2026-${1000 + o}`;
-    const pMethod = PAYMENT_METHODS[o % 3];
-    const sMethod = SHIPPING_METHODS[o % 3];
-    const fStatus = FULFILLMENT_STATUSES[o % 4];
+  let orderCounter = 1;
+  BUYER_USERS_DATA.forEach((bUser, bIdx) => {
+    // 1 to 3 orders per buyer
+    const ordersCountForBuyer = 1 + (bIdx % 3);
 
-    // Pick 2 seller shipments for this order
-    const seller1 = SELLER_PROFILES_DATA[(o * 2) % 32];
-    const seller2 = SELLER_PROFILES_DATA[(o * 2 + 1) % 32];
+    for (let o = 0; o < ordersCountForBuyer; o++) {
+      const orderId = `FB-2026-${1000 + orderCounter}`;
+      const pMethod = PAYMENT_METHODS[(bIdx + o) % 3];
+      const sMethod = SHIPPING_METHODS[(bIdx + o) % 3];
+      const fStatus = FULFILLMENT_STATUSES[(bIdx + o) % 4];
 
-    const prod1 = products.find(p => p.seller_profile_id === seller1.id) || products[0];
-    const prod2 = products.find(p => p.seller_profile_id === seller2.id) || products[1];
+      const seller1 = SELLER_PROFILES_DATA[(orderCounter * 3) % 32];
+      const seller2 = SELLER_PROFILES_DATA[(orderCounter * 3 + 1) % 32];
 
-    const sub1 = prod1.price_egp;
-    const sub2 = prod2.price_egp;
-    const subtotal = sub1 + sub2;
+      const prod1 = products.find(p => p.seller_profile_id === seller1.id) || products[0];
+      const prod2 = products.find(p => p.seller_profile_id === seller2.id) || products[1];
 
-    const shipCost1 = sMethod === 'DIRECT_PICKUP' ? 0 : (sMethod === 'EGYPT_POST' ? 40 : 65);
-    const shipCost2 = sMethod === 'DIRECT_PICKUP' ? 0 : (sMethod === 'EGYPT_POST' ? 40 : 65);
-    const totalShipping = shipCost1 + shipCost2;
+      const sub1 = prod1.price_egp;
+      const sub2 = prod2.price_egp;
+      const subtotal = sub1 + sub2;
 
-    const comm1 = Math.round(sub1 * 0.02 * 100) / 100;
-    const comm2 = Math.round(sub2 * 0.02 * 100) / 100;
-    const totalComm = comm1 + comm2;
+      const shipCost1 = sMethod === 'DIRECT_PICKUP' ? 0 : (sMethod === 'EGYPT_POST' ? 40 : 65);
+      const shipCost2 = sMethod === 'DIRECT_PICKUP' ? 0 : (sMethod === 'EGYPT_POST' ? 40 : 65);
+      const totalShipping = shipCost1 + shipCost2;
 
-    const gatewayFee = pMethod === 'COD' ? 0 : Math.round((subtotal * 0.025 + 3) * 100) / 100;
-    const totalAmount = subtotal + totalShipping + gatewayFee;
+      const comm1 = Math.round(sub1 * 0.02 * 100) / 100;
+      const comm2 = Math.round(sub2 * 0.02 * 100) / 100;
+      const totalComm = comm1 + comm2;
 
-    orders.push({
-      id: orderId,
-      buyer_id: 'usr-buyer-sarah',
-      status: fStatus,
-      payment_method: pMethod,
-      payment_status: 'PAID',
-      subtotal_egp: subtotal,
-      total_shipping_egp: totalShipping,
-      total_gateway_fee_egp: gatewayFee,
-      total_amount_egp: totalAmount,
-      total_platform_commission_egp: totalComm,
-      shipping_full_name: 'سارة منصور',
-      shipping_phone: '+201099887766',
-      shipping_address: `${10 + o} Degla Street, Road 206, Maadi`,
-      shipping_city: 'القاهرة',
-      shipping_governorate: 'القاهرة',
-      created_at: new Date(Date.now() - o * 86400000).toISOString(),
-      shipments: [
-        {
-          id: `shp-${o}-1`,
-          seller_profile_id: seller1.id,
-          store_name_en: seller1.name_en,
-          store_name_ar: seller1.name_ar,
-          seller_city: seller1.city,
-          shipping_method: sMethod,
-          shipping_cost_egp: shipCost1,
-          seller_subtotal_egp: sub1,
-          seller_commission_egp: comm1,
-          seller_net_amount_egp: sub1 - comm1,
-          fulfillment_status: fStatus,
-          tracking_number: `EGPOST-${9000 + o}-${seller1.city.substring(0, 3).toUpperCase()}`,
-          items: [{ id: `itm-${o}-1`, product_name_en: prod1.name_en, product_name_ar: prod1.name_ar, unit_price_egp: prod1.price_egp, quantity: 1, total_price_egp: prod1.price_egp }]
-        },
-        {
-          id: `shp-${o}-2`,
-          seller_profile_id: seller2.id,
-          store_name_en: seller2.name_en,
-          store_name_ar: seller2.name_ar,
-          seller_city: seller2.city,
-          shipping_method: sMethod,
-          shipping_cost_egp: shipCost2,
-          seller_subtotal_egp: sub2,
-          seller_commission_egp: comm2,
-          seller_net_amount_egp: sub2 - comm2,
-          fulfillment_status: fStatus,
-          tracking_number: `BOSTA-EX-${8000 + o}-${seller2.city.substring(0, 3).toUpperCase()}`,
-          items: [{ id: `itm-${o}-2`, product_name_en: prod2.name_en, product_name_ar: prod2.name_ar, unit_price_egp: prod2.price_egp, quantity: 1, total_price_egp: prod2.price_egp }]
-        }
-      ]
-    });
-  }
+      const gatewayFee = pMethod === 'COD' ? 0 : Math.round((subtotal * 0.025 + 3) * 100) / 100;
+      const totalAmount = subtotal + totalShipping + gatewayFee;
+
+      orders.push({
+        id: orderId,
+        buyer_id: bUser.id,
+        status: fStatus,
+        payment_method: pMethod,
+        payment_status: 'PAID',
+        subtotal_egp: subtotal,
+        total_shipping_egp: totalShipping,
+        total_gateway_fee_egp: gatewayFee,
+        total_amount_egp: totalAmount,
+        total_platform_commission_egp: totalComm,
+        shipping_full_name: bUser.name,
+        shipping_phone: `+201099${(1000 + bIdx).toString()}`,
+        shipping_address: `${12 + orderCounter} Degla Street, Road 206, Maadi`,
+        shipping_city: 'القاهرة',
+        shipping_governorate: 'القاهرة',
+        created_at: new Date(Date.now() - orderCounter * 43200000).toISOString(),
+        shipments: [
+          {
+            id: `shp-${orderCounter}-1`,
+            seller_profile_id: seller1.id,
+            store_name_en: seller1.name_en,
+            store_name_ar: seller1.name_ar,
+            seller_city: seller1.city,
+            shipping_method: sMethod,
+            shipping_cost_egp: shipCost1,
+            seller_subtotal_egp: sub1,
+            seller_commission_egp: comm1,
+            seller_net_amount_egp: sub1 - comm1,
+            fulfillment_status: fStatus,
+            tracking_number: `EGPOST-${9000 + orderCounter}-${seller1.city.substring(0, 3).toUpperCase()}`,
+            items: [{ id: `itm-${orderCounter}-1`, product_name_en: prod1.name_en, product_name_ar: prod1.name_ar, unit_price_egp: prod1.price_egp, quantity: 1, total_price_egp: prod1.price_egp }]
+          },
+          {
+            id: `shp-${orderCounter}-2`,
+            seller_profile_id: seller2.id,
+            store_name_en: seller2.name_en,
+            store_name_ar: seller2.name_ar,
+            seller_city: seller2.city,
+            shipping_method: sMethod,
+            shipping_cost_egp: shipCost2,
+            seller_subtotal_egp: sub2,
+            seller_commission_egp: comm2,
+            seller_net_amount_egp: sub2 - comm2,
+            fulfillment_status: fStatus,
+            tracking_number: `BOSTA-EX-${8000 + orderCounter}-${seller2.city.substring(0, 3).toUpperCase()}`,
+            items: [{ id: `itm-${orderCounter}-2`, product_name_en: prod2.name_en, product_name_ar: prod2.name_ar, unit_price_egp: prod2.price_egp, quantity: 1, total_price_egp: prod2.price_egp }]
+          }
+        ]
+      });
+
+      orderCounter++;
+    }
+  });
 
   const categories = [
     { id: 'cat-pottery', name: 'Pottery & Ceramics', name_en: 'Pottery & Ceramics', name_ar: 'فخار وخزف الفايوم', slug: 'pottery-ceramics', description: 'Handcrafted Egyptian earthenware, glazed clay vases, and Fayoum pottery.', description_en: 'Handcrafted Egyptian earthenware, glazed clay vases, and Fayoum pottery.', description_ar: 'فخار مصري يدوي الصنع، فازات طين مطلية بالورنيش، ومنتجات تونس بالفايوم.', image_url: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80' },

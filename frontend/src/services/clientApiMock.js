@@ -176,7 +176,7 @@ function generateDataset() {
         name_ar: name_ar,
         slug: `product-${prodCounter}-${name_en.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
         description: `Handcrafted with precision using authentic natural ${matObj.en} in ${sp.city}, Egypt. Product #${prodCounter} in our premium collection.`,
-        description_en: `Handcrafted with precision using authentic natural ${matType.en || matObj.en} in ${sp.city}, Egypt. Product #${prodCounter} in our premium collection.`,
+        description_en: `Handcrafted with precision using authentic natural ${matObj.en} in ${sp.city}, Egypt. Product #${prodCounter} in our premium collection.`,
         description_ar: `قطعة مصممة يدوياً باحترافية عالية من خام الـ ${matObj.ar} الطبيعي بمدينة ${sp.city}، مصر. قطعة رقم ${prodCounter}.`,
         price_egp: 480 + ((prodCounter * 43) % 2300),
         materials: matObj.en, // Wood, Metal, Leather ONLY
