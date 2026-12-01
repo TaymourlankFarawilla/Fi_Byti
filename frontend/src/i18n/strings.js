@@ -122,6 +122,17 @@ export const strings = {
     noOrdersYetBuyer: "You haven't placed any craft orders yet.",
     noOrdersDesc: "Explore our Egyptian marketplace catalog to discover authentic handmade clay, leather, and woodcrafts.",
 
+    // DASHBOARD TAB KEYS
+    tabVerifications: "Verification Queue",
+    tabFinancials: "Platform 2% Commission & GMV",
+    tabWhatsApp: "WhatsApp Demo Inspector",
+    tabBackups: "Database Backup Manager",
+    tabUsers: "User Accounts",
+    tabMyListings: "My Craft Listings",
+    tabOrdersFulfillment: "Orders & Fulfillment",
+    tabNetEarnings: "Store Net Earnings Summary",
+    tabVerificationUpload: "Identity Verification Upload",
+
     lawNotice: "Egypt Personal Data Protection Law No. 151 of 2020 Compliant",
 
     // REGISTRATION FORM STRINGS
@@ -298,6 +309,17 @@ export const strings = {
     noOrdersMatchFilter: "لا توجد طلبات تطابق خيارات التصفية المختارة.",
     noOrdersYetBuyer: "لم تقم بإجراء أي طلبات مشتريات بعد.",
     noOrdersDesc: "تصفح معروضات السوق المصري لتكتشف الفخار الملون والمنسوجات والمنتجات الجلدية والأخشاب.",
+
+    // DASHBOARD TAB KEYS (ARABIC)
+    tabVerifications: "طلبات توثيق الهوية",
+    tabFinancials: "عمولة المنصة 2% والأرباح",
+    tabWhatsApp: "سجل إشعارات واتساب",
+    tabBackups: "إدارة النسخ الاحتياطية",
+    tabUsers: "حسابات المستخدمين",
+    tabMyListings: "معروضات الورشة",
+    tabOrdersFulfillment: "إدارة الطلبات والشحنات",
+    tabNetEarnings: "ملخص الأرباح وصافي المبيعات",
+    tabVerificationUpload: "رفع مستند التوثيق",
 
     lawNotice: "متوافق مع قانون حماية البيانات الشخصية المصري رقم 151 لسنة 2020",
 
