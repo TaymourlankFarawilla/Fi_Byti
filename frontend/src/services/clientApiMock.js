@@ -1,234 +1,258 @@
 /**
  * Client-Side API Mock Interceptor for GitHub Pages Deployment
  * Synchronously handles all /api/ endpoints directly on client-side state
- * using immutable dual-language properties (name_en & name_ar)
- * guaranteeing 100% reliable infinite bidirectional language toggling!
+ * featuring 32 Artisan Sellers, 187 Products (restricted to Wood, Metal, Leather),
+ * and 25 Purchased Orders with diverse payment & delivery methods.
  */
 
-const INITIAL_DB = {
-  categories: [
+const SELLER_PROFILES_DATA = [
+  { id: 'sel-1', name_en: 'Amina Fayoum Clay Studio', name_ar: 'ورشة أمينة للفخار والخزف', city: 'Fayoum', gov: 'Fayoum', status: 'APPROVED', pickup: 1 },
+  { id: 'sel-2', name_en: 'Nile Looms Handwoven Textiles', name_ar: 'أنوال النيل للمنسوجات اليدوية', city: 'Sohag', gov: 'Sohag', status: 'APPROVED', pickup: 1 },
+  { id: 'sel-3', name_en: 'Khedive Handmade Leather', name_ar: 'الخديوي للجلود الطبيعية', city: 'Cairo', gov: 'Cairo', status: 'APPROVED', pickup: 0 },
+  { id: 'sel-4', name_en: 'Siwa Oasis Salt & Silver', name_ar: 'منتجات ملح وفضيات سيوة', city: 'Siwa', gov: 'Matrouh', status: 'PENDING_VERIFICATION', pickup: 1 },
+  { id: 'sel-5', name_en: 'Aswan Nubian Craft Studio', name_ar: 'ورشة النوبة لمنتجات أسوان', city: 'Aswan', gov: 'Aswan', status: 'APPROVED', pickup: 1 },
+  { id: 'sel-6', name_en: 'Old Cairo Arabesque Woodwork', name_ar: 'أرابيسك القاهرة القديمة', city: 'Cairo', gov: 'Cairo', status: 'APPROVED', pickup: 1 },
+  { id: 'sel-7', name_en: 'Khan El-Khalili Brass & Metal', name_ar: 'نحاسيات خان الخليلي', city: 'Cairo', gov: 'Cairo', status: 'APPROVED', pickup: 0 },
+  { id: 'sel-8', name_en: 'Akhmim Heritage Weavers', name_ar: 'نسيج أخميم التراثي', city: 'Sohag', gov: 'Sohag', status: 'APPROVED', pickup: 1 },
+  { id: 'sel-9', name_en: 'Tunis Village Art Studio', name_ar: 'استوديو قرية تونس للفنون', city: 'Fayoum', gov: 'Fayoum', status: 'APPROVED', pickup: 1 },
+  { id: 'sel-10', name_en: 'Luxor Carved Alabaster Studio', name_ar: 'ورشة نحت الألباستر بالأقصر', city: 'Luxor', gov: 'Luxor', status: 'APPROVED', pickup: 1 },
+  { id: 'sel-11', name_en: 'Alexandria Shell & Wood', name_ar: 'صدفيات وأخشاب الإسكندرية', city: 'Alexandria', gov: 'Alexandria', status: 'APPROVED', pickup: 1 },
+  { id: 'sel-12', name_en: 'Qena Terracotta & Metal Guild', name_ar: 'معادن وفخار قنا', city: 'Qena', gov: 'Qena', status: 'APPROVED', pickup: 1 },
+  { id: 'sel-13', name_en: 'Sinai Bedouin Leather & Metal', name_ar: 'جلود ومعادن بدو سيناء', city: 'Arish', gov: 'North Sinai', status: 'APPROVED', pickup: 0 },
+  { id: 'sel-14', name_en: 'Damietta Fine Wood Carvers', name_ar: 'حفارو خشب دمياط', city: 'Damietta', gov: 'Damietta', status: 'APPROVED', pickup: 1 },
+  { id: 'sel-15', name_en: 'Giza Pyramid Artisan Leather', name_ar: 'جلود الأهرامات بالجيزة', city: 'Giza', gov: 'Giza', status: 'APPROVED', pickup: 1 },
+  { id: 'sel-16', name_en: 'Tanta Brassware & Metal', name_ar: 'نحاسيات ومعدنيات طنطا', city: 'Tanta', gov: 'Gharbia', status: 'APPROVED', pickup: 1 },
+  { id: 'sel-17', name_en: 'Mansoura Handcarved Olive Wood', name_ar: 'أخشاب المنصورة المنحوتة', city: 'Mansoura', gov: 'Dakahlia', status: 'APPROVED', pickup: 1 },
+  { id: 'sel-18', name_en: 'Port Said Maritime Metal & Wood', name_ar: 'معادن وأخشاب بورسعيد', city: 'Port Said', gov: 'Port Said', status: 'APPROVED', pickup: 1 },
+  { id: 'sel-19', name_en: 'Suez Canal Artisan Guild', name_ar: 'حرفيو السويس', city: 'Suez', gov: 'Suez', status: 'APPROVED', pickup: 1 },
+  { id: 'sel-20', name_en: 'Minya Heritage Carvers', name_ar: 'نحاتو التراث بالمنيا', city: 'Minya', gov: 'Minya', status: 'APPROVED', pickup: 1 },
+  { id: 'sel-21', name_en: 'Beni Suef Clay & Metal Studio', name_ar: 'معادن بني سويف', city: 'Beni Suef', gov: 'Beni Suef', status: 'APPROVED', pickup: 1 },
+  { id: 'sel-22', name_en: 'Asyut Silver & Wood Artisans', name_ar: 'فضيات وأخشاب أسيوط', city: 'Asyut', gov: 'Asyut', status: 'APPROVED', pickup: 1 },
+  { id: 'sel-23', name_en: 'Red Sea Coral & Metalwork', name_ar: 'معادن البحر الأحمر', city: 'Hurghada', gov: 'Red Sea', status: 'APPROVED', pickup: 1 },
+  { id: 'sel-24', name_en: 'Marsa Matrouh Desert Leather', name_ar: 'جلود مطروح الصحراوية', city: 'Matrouh', gov: 'Matrouh', status: 'APPROVED', pickup: 1 },
+  { id: 'sel-25', name_en: 'Damanhour Loom & Wood Crafts', name_ar: 'أخشاب دمنهور', city: 'Damanhour', gov: 'Beheira', status: 'APPROVED', pickup: 1 },
+  { id: 'sel-26', name_en: 'Zagazig Heritage Leather', name_ar: 'جلود الزقازيق التراثية', city: 'Zagazig', gov: 'Sharqia', status: 'APPROVED', pickup: 1 },
+  { id: 'sel-27', name_en: 'Banha Brass & Copper Guild', name_ar: 'نحاسيات بنها', city: 'Banha', gov: 'Qalyubia', status: 'APPROVED', pickup: 1 },
+  { id: 'sel-28', name_en: 'Kafr El-Sheikh Craft Studio', name_ar: 'حرف كفر الشيخ', city: 'Kafr El-Sheikh', gov: 'Kafr El-Sheikh', status: 'APPROVED', pickup: 1 },
+  { id: 'sel-29', name_en: 'Ismailia Oasis Wood & Leather', name_ar: 'أخشاب وجلود الإسماعيلية', city: 'Ismailia', gov: 'Ismailia', status: 'PENDING_VERIFICATION', pickup: 1 },
+  { id: 'sel-30', name_en: 'Fayoum Palm Wood & Metal', name_ar: 'أخشاب ومعادن الفايوم', city: 'Fayoum', gov: 'Fayoum', status: 'PENDING_VERIFICATION', pickup: 1 },
+  { id: 'sel-31', name_en: 'El-Arish Sinai Artisans', name_ar: 'حرفيو العريش', city: 'Arish', gov: 'North Sinai', status: 'SUSPENDED', pickup: 0 },
+  { id: 'sel-32', name_en: 'Dahab Craft Collective', name_ar: 'مجموعة دهب الحرفية', city: 'Dahab', gov: 'South Sinai', status: 'APPROVED', pickup: 1 }
+];
+
+// STRICTLY 3 MATERIALS AS REQUESTED BY USER: Wood / خشب, Metal / معدن, Leather / جلد
+const MATERIALS_LIST = [
+  { en: 'Wood', ar: 'خشب', catId: 'cat-wood' },
+  { en: 'Metal', ar: 'معدن', catId: 'cat-jewelry' },
+  { en: 'Leather', ar: 'جلد', catId: 'cat-leather' }
+];
+
+const CRAFT_DESCRIPTIONS = [
+  {
+    mat: 'Wood',
+    names_en: ['Olive Wood Salad Bowl', 'Mother-of-Pearl Inlaid Box', 'Arabesque Carved Screen', 'Teak Serving Tray', 'Islamic Geometric Wall Plaque', 'Handcarved Wooden Lamp Base'],
+    names_ar: ['وعاء سلطة من خشب الزيتون', 'علبة مجوهرات مطعمة بالصدف', 'شاشة أرابيسك خشبية منحوتة', 'صينية تقديم من خشب التيك', 'لوحة جدارية هندسية إسلامية', 'قاعدة مصباح خشبية منحوتة'],
+    images: [
+      'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80',
+      'https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=600&q=80',
+      'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80'
+    ]
+  },
+  {
+    mat: 'Metal',
+    names_en: ['Brass Filigree Lantern', 'Sterling Silver Cartouche Pendant', 'Hand-Hammered Copper Tea Set', 'Wrought Iron Wall Sconce', 'Etched Brass Serving Tray', 'Egyptian Silver Tribal Bangle'],
+    names_ar: ['فانوس نحاسي منقوش بالخرق', 'قلادة خرطوشة من الفضة الخالصة', 'طقم شاي نحاسي مطروق يدوياً', 'شمعدان جداري من الحديد المشغول', 'صينية ضيافة نحاسية محفورة', 'سوار فضي مصري تراثي'],
+    images: [
+      'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80',
+      'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=600&q=80',
+      'https://images.unsplash.com/photo-1606744824163-985d376605aa?auto=format&fit=crop&w=600&q=80'
+    ]
+  },
+  {
+    mat: 'Leather',
+    names_en: ['Full-Grain Leather Tote Bag', 'Hand-Embossed Leather Pouf Ottoman', 'Camel Leather Journal Notebook', 'Woven Leather Sandals', 'Brass-Buckled Genuine Leather Belt', 'Artisan Leather Laptop Sleeve'],
+    names_ar: ['حقيبة تسوق من الجلد الطبيعي الكامل', 'بوف جاف من الجلد النقش اليدوي', 'دفتر ملاحظات مغلف بجلد الجمل', 'صندل نسيج جلدي يدوي', 'حزام جلد طبيعي بإبزيم نحاسي', 'حقيبة حماية لاب توب جلدية'],
+    images: [
+      'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80',
+      'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=600&q=80',
+      'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80'
+    ]
+  }
+];
+
+function generateDataset() {
+  const users = [
+    { id: 'usr-admin-1', email: 'admin@fibyti.eg', password_hash: 'Admin123!', full_name: 'Platform Administrator', phone_number: '+201001112233', role: 'ADMIN' },
+    { id: 'usr-buyer-sarah', email: 'buyer.sarah@fibyti.eg', password_hash: 'Buyer123!', full_name: 'Sarah Mansour', phone_number: '+201099887766', role: 'BUYER' }
+  ];
+
+  const seller_profiles = [];
+  SELLER_PROFILES_DATA.forEach((sp, idx) => {
+    const usrId = `usr-seller-${idx + 1}`;
+    users.push({
+      id: usrId,
+      email: idx === 0 ? 'artisan.amina@fibyti.eg' : (idx === 1 ? 'artisan.nile@fibyti.eg' : (idx === 2 ? 'artisan.tarek@fibyti.eg' : (idx === 3 ? 'artisan.siwa@fibyti.eg' : `artisan${idx + 1}@fibyti.eg`))),
+      password_hash: 'Seller123!',
+      full_name: sp.name_en,
+      phone_number: `+2010${(10000000 + idx).toString().slice(1)}`,
+      role: 'SELLER'
+    });
+
+    seller_profiles.push({
+      id: sp.id,
+      user_id: usrId,
+      store_name: sp.name_en,
+      store_name_en: sp.name_en,
+      store_name_ar: sp.name_ar,
+      store_bio: `Authentic handmade craft studio based in ${sp.city}, Egypt. Dedicated to preserving Egyptian heritage crafts.`,
+      city: sp.city,
+      governorate: sp.gov,
+      address_details: `${sp.city} Artisan District, Workshop #${idx + 1}`,
+      pickup_available: sp.pickup,
+      status: sp.status
+    });
+  });
+
+  // Generate 187 Products (Distributing ~5 to 6 products per seller across the 32 sellers)
+  const products = [];
+  let prodCounter = 1;
+
+  SELLER_PROFILES_DATA.forEach((sp) => {
+    // 27 sellers get 6 products, 5 sellers get 5 products = 187 products total
+    const productCountForThisSeller = (prodCounter <= 162) ? 6 : 5;
+
+    for (let p = 0; p < productCountForThisSeller; p++) {
+      const matType = MATERIALS_LIST[(prodCounter + p) % 3]; // Cycles strictly Wood, Metal, Leather
+      const descData = CRAFT_DESCRIPTIONS.find(d => d.mat === matType.en);
+      const nameIndex = (prodCounter + p) % descData.names_en.length;
+
+      const name_en = `${sp.name_en.split(' ')[0]} ${descData.names_en[nameIndex]}`;
+      const name_ar = `${descData.names_ar[nameIndex]} من ${sp.name_ar}`;
+
+      products.push({
+        id: `prd-${prodCounter}`,
+        seller_profile_id: sp.id,
+        category_id: matType.catId,
+        name: name_en,
+        name_en: name_en,
+        name_ar: name_ar,
+        slug: `product-${prodCounter}-${name_en.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+        description: `Handcrafted with precision using high quality natural ${matType.en} in ${sp.city}, Egypt. Authentic heritage Egyptian craftwork.`,
+        description_en: `Handcrafted with precision using high quality natural ${matType.en} in ${sp.city}, Egypt. Authentic heritage Egyptian craftwork.`,
+        description_ar: `مصنوع يدوياً بكل إتقان باستخدام خام الـ ${matType.ar} الطبيعي العالي الجودة في مدينة ${sp.city}، مصر. قطعة تراثية مصرية أصيلة.`,
+        price_egp: 450 + ((prodCounter * 37) % 2450),
+        materials: matType.en, // STRICTLY Wood, Metal, or Leather
+        materials_en: matType.en,
+        materials_ar: matType.ar,
+        size_dimensions: `${20 + (prodCounter % 40)} cm × ${15 + (prodCounter % 30)} cm`,
+        weight_kg: Math.round((0.4 + (prodCounter % 15) * 0.2) * 10) / 10,
+        packaging_details: 'Protective double-walled corrugated eco craft box.',
+        production_time_days: 1 + (prodCounter % 5),
+        stock_quantity: 5 + (prodCounter % 20),
+        pickup_available: sp.pickup,
+        status: 'PUBLISHED',
+        primary_image: descData.images[p % descData.images.length]
+      });
+
+      prodCounter++;
+    }
+  });
+
+  // Generate 25 Purchased Orders (FB-2026-1001 to FB-2026-1025)
+  const orders = [];
+  const PAYMENT_METHODS = ['CARD', 'WALLET', 'COD'];
+  const SHIPPING_METHODS = ['EGYPT_POST', 'PRIVATE_COURIER', 'DIRECT_PICKUP'];
+  const FULFILLMENT_STATUSES = ['DELIVERED', 'IN_SHIPMENT', 'CONFIRMED', 'CANCELLED'];
+
+  for (let o = 1; o <= 25; o++) {
+    const orderId = `FB-2026-${1000 + o}`;
+    const pMethod = PAYMENT_METHODS[o % 3];
+    const sMethod = SHIPPING_METHODS[o % 3];
+    const fStatus = FULFILLMENT_STATUSES[o % 4];
+
+    // Pick 2 seller shipments for this order
+    const seller1 = SELLER_PROFILES_DATA[(o * 2) % 32];
+    const seller2 = SELLER_PROFILES_DATA[(o * 2 + 1) % 32];
+
+    const prod1 = products.find(p => p.seller_profile_id === seller1.id) || products[0];
+    const prod2 = products.find(p => p.seller_profile_id === seller2.id) || products[1];
+
+    const sub1 = prod1.price_egp;
+    const sub2 = prod2.price_egp;
+    const subtotal = sub1 + sub2;
+
+    const shipCost1 = sMethod === 'DIRECT_PICKUP' ? 0 : (sMethod === 'EGYPT_POST' ? 40 : 65);
+    const shipCost2 = sMethod === 'DIRECT_PICKUP' ? 0 : (sMethod === 'EGYPT_POST' ? 40 : 65);
+    const totalShipping = shipCost1 + shipCost2;
+
+    const comm1 = Math.round(sub1 * 0.02 * 100) / 100;
+    const comm2 = Math.round(sub2 * 0.02 * 100) / 100;
+    const totalComm = comm1 + comm2;
+
+    const gatewayFee = pMethod === 'COD' ? 0 : Math.round((subtotal * 0.025 + 3) * 100) / 100;
+    const totalAmount = subtotal + totalShipping + gatewayFee;
+
+    orders.push({
+      id: orderId,
+      buyer_id: 'usr-buyer-sarah',
+      status: fStatus,
+      payment_method: pMethod,
+      payment_status: 'PAID',
+      subtotal_egp: subtotal,
+      total_shipping_egp: totalShipping,
+      total_gateway_fee_egp: gatewayFee,
+      total_amount_egp: totalAmount,
+      total_platform_commission_egp: totalComm,
+      shipping_full_name: 'سارة منصور',
+      shipping_phone: '+201099887766',
+      shipping_address: `${10 + o} Degla Street, Road 206, Maadi`,
+      shipping_city: 'القاهرة',
+      shipping_governorate: 'القاهرة',
+      created_at: new Date(Date.now() - o * 86400000).toISOString(),
+      shipments: [
+        {
+          id: `shp-${o}-1`,
+          seller_profile_id: seller1.id,
+          store_name_en: seller1.name_en,
+          store_name_ar: seller1.name_ar,
+          seller_city: seller1.city,
+          shipping_method: sMethod,
+          shipping_cost_egp: shipCost1,
+          seller_subtotal_egp: sub1,
+          seller_commission_egp: comm1,
+          seller_net_amount_egp: sub1 - comm1,
+          fulfillment_status: fStatus,
+          tracking_number: `EGPOST-${9000 + o}-${seller1.city.substring(0, 3).toUpperCase()}`,
+          items: [{ id: `itm-${o}-1`, product_name_en: prod1.name_en, product_name_ar: prod1.name_ar, unit_price_egp: prod1.price_egp, quantity: 1, total_price_egp: prod1.price_egp }]
+        },
+        {
+          id: `shp-${o}-2`,
+          seller_profile_id: seller2.id,
+          store_name_en: seller2.name_en,
+          store_name_ar: seller2.name_ar,
+          seller_city: seller2.city,
+          shipping_method: sMethod,
+          shipping_cost_egp: shipCost2,
+          seller_subtotal_egp: sub2,
+          seller_commission_egp: comm2,
+          seller_net_amount_egp: sub2 - comm2,
+          fulfillment_status: fStatus,
+          tracking_number: `BOSTA-EX-${8000 + o}-${seller2.city.substring(0, 3).toUpperCase()}`,
+          items: [{ id: `itm-${o}-2`, product_name_en: prod2.name_en, product_name_ar: prod2.name_ar, unit_price_egp: prod2.price_egp, quantity: 1, total_price_egp: prod2.price_egp }]
+        }
+      ]
+    });
+  }
+
+  const categories = [
     { id: 'cat-pottery', name: 'Pottery & Ceramics', name_en: 'Pottery & Ceramics', name_ar: 'فخار وخزف الفايوم', slug: 'pottery-ceramics', description: 'Handcrafted Egyptian earthenware, glazed clay vases, and Fayoum pottery.', description_en: 'Handcrafted Egyptian earthenware, glazed clay vases, and Fayoum pottery.', description_ar: 'فخار مصري يدوي الصنع، فازات طين مطلية بالورنيش، ومنتجات تونس بالفايوم.', image_url: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80' },
     { id: 'cat-textiles', name: 'Handwoven Textiles', name_en: 'Handwoven Textiles', name_ar: 'منسوجات قطن أخميم', slug: 'handwoven-textiles', description: 'Authentic Akhmim cotton throws, bedspreads, and hand-loomed rugs.', description_en: 'Authentic Akhmim cotton throws, bedspreads, and hand-loomed rugs.', description_ar: 'مفارش وأغطية سرير قطنية منسوجة على النول اليدوي بسوهاج وأخميم.', image_url: 'https://images.unsplash.com/photo-1606744824163-985d376605aa?auto=format&fit=crop&w=600&q=80' },
     { id: 'cat-leather', name: 'Artisan Leathercraft', name_en: 'Artisan Leathercraft', name_ar: 'صناعات جلدية خان الخليلي', slug: 'artisan-leathercraft', description: 'Genuine Egyptian leather bags, hand-carved poufs, and footwear.', description_en: 'Genuine Egyptian leather bags, hand-carved poufs, and footwear.', description_ar: 'حقائب جلدية مصرية طبيعية، بوفات محفورة يدوياً، ومنتجات جلدية فاخرة.', image_url: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80' },
     { id: 'cat-jewelry', name: 'Fine Egyptian Jewelry', name_en: 'Fine Egyptian Jewelry', name_ar: 'مجوهرات وفضيات سيوة التراثية', slug: 'fine-egyptian-jewelry', description: 'Sterling silver filigree, brass cartouches, and turquoise beadwork.', description_en: 'Sterling silver filigree, brass cartouches, and turquoise beadwork.', description_ar: 'فضيات تراثية، خراطيش نحاسية، وأعمال خرز الفيروز.', image_url: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80' },
     { id: 'cat-wood', name: 'Woodwork & Carvings', name_en: 'Woodwork & Carvings', name_ar: 'حفر ونقش خشب الزيتون والصدف', slug: 'woodwork-carvings', description: 'Mother-of-pearl inlaid boxes, olive wood bowls, and Islamic geometric screens.', description_en: 'Mother-of-pearl inlaid boxes, olive wood bowls, and Islamic geometric screens.', description_ar: 'علب مطعمة بالصدف، أطباق خشب زيتون، وأرابيسك إسلامي هندسي.', image_url: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80' }
-  ],
-  users: [
-    { id: 'usr-admin-1', email: 'admin@fibyti.eg', password_hash: 'Admin123!', full_name: 'Platform Administrator', phone_number: '+201001112233', role: 'ADMIN' },
-    { id: 'usr-seller-amina', email: 'artisan.amina@fibyti.eg', password_hash: 'Seller123!', full_name: 'Amina El-Fayoumi', phone_number: '+201012345678', role: 'SELLER' },
-    { id: 'usr-seller-nile', email: 'artisan.nile@fibyti.eg', password_hash: 'Seller123!', full_name: 'Youssef Akhmim', phone_number: '+201023456789', role: 'SELLER' },
-    { id: 'usr-seller-tarek', email: 'artisan.tarek@fibyti.eg', password_hash: 'Seller123!', full_name: 'Tarek Leatherworks', phone_number: '+201034567890', role: 'SELLER' },
-    { id: 'usr-seller-siwa', email: 'artisan.siwa@fibyti.eg', password_hash: 'Seller123!', full_name: 'Fatima Siwi', phone_number: '+201045678901', role: 'SELLER' },
-    { id: 'usr-buyer-sarah', email: 'buyer.sarah@fibyti.eg', password_hash: 'Buyer123!', full_name: 'Sarah Mansour', phone_number: '+201099887766', role: 'BUYER' }
-  ],
-  seller_profiles: [
-    { id: 'sel-amina-ceramics', user_id: 'usr-seller-amina', store_name: 'Amina Fayoum Clay Studio', store_name_en: 'Amina Fayoum Clay Studio', store_name_ar: 'ورشة أمينة للفخار والخزف', store_bio: 'Third-generation Fayoum pottery artisan preserving traditional Tunis Village clay glazing techniques.', city: 'Fayoum', governorate: 'Fayoum', address_details: 'Tunis Village, Main Workshop Road', pickup_available: 1, status: 'APPROVED' },
-    { id: 'sel-nile-looms', user_id: 'usr-seller-nile', store_name: 'Nile Looms Handwoven Textiles', store_name_en: 'Nile Looms Handwoven Textiles', store_name_ar: 'أنوال النيل للمنسوجات اليدوية', store_bio: 'Master loom weavers from Akhmim, Sohag, crafting 100% Egyptian cotton home textiles.', city: 'Sohag', governorate: 'Sohag', address_details: 'Akhmim Weavers District, Studio 12', pickup_available: 1, status: 'APPROVED' },
-    { id: 'sel-khedive-leather', user_id: 'usr-seller-tarek', store_name: 'Khedive Handmade Leather', store_name_en: 'Khedive Handmade Leather', store_name_ar: 'الخديوي للجلود الطبيعية', store_bio: 'Hand-embossed full grain leather bags and traditional ottomans made in Historic Cairo.', city: 'Cairo', governorate: 'Cairo', address_details: 'Khan El-Khalili, Al-Muizz Street #44', pickup_available: 0, status: 'APPROVED' },
-    { id: 'sel-siwa-crafts', user_id: 'usr-seller-siwa', store_name: 'Siwa Oasis Salt & Silver', store_name_en: 'Siwa Oasis Salt & Silver', store_name_ar: 'منتجات ملح وفضيات سيوة', store_bio: 'Hand-carved crystalline salt lamps and authentic Amazigh embroidered wool shawls from Siwa Oasis.', city: 'Siwa', governorate: 'Matrouh', address_details: 'Shali Fortress District', pickup_available: 1, status: 'PENDING_VERIFICATION' }
-  ],
-  seller_verification_docs: [
-    { id: 'doc-siwa-id', seller_profile_id: 'sel-siwa-crafts', original_filename: 'Fatima_Siwa_National_ID.pdf', file_type: 'application/pdf', file_size: 1572864, uploaded_at: new Date().toISOString() }
-  ],
-  products: [
-    {
-      id: 'prd-fayoum-vase-1',
-      seller_profile_id: 'sel-amina-ceramics',
-      category_id: 'cat-pottery',
-      name: 'Fayoum Turquoise Glazed Clay Vase',
-      name_en: 'Fayoum Turquoise Glazed Clay Vase',
-      name_ar: 'مزهرية طين الفايوم المطلية بالتركواز',
-      slug: 'fayoum-turquoise-glazed-clay-vase',
-      description: 'Hand-thrown earthenware clay vase crafted by master potters in Tunis Village, Fayoum. Features traditional oxide turquoise glazing.',
-      description_en: 'Hand-thrown earthenware clay vase crafted by master potters in Tunis Village, Fayoum. Features traditional oxide turquoise glazing.',
-      description_ar: 'مزهرية فخارية مصنوعة يدوياً على عجلة الفخار بواسطة أمهر حرفيي قرية تونس بالفايوم. تمتاز بطلاء أكسيد التركواز التراثي ونقوش سعف النخل.',
-      price_egp: 680,
-      materials: 'Natural Fayoum Clay, Glaze',
-      materials_en: 'Natural Fayoum Clay, Glaze',
-      materials_ar: 'طين الفايوم الطبيعي، أكسيد التركواز',
-      size_dimensions: 'Height: 28 cm, Dia: 18 cm',
-      weight_kg: 1.4,
-      packaging_details: 'Double-walled corrugated box.',
-      production_time_days: 3,
-      stock_quantity: 12,
-      pickup_available: 1,
-      status: 'PUBLISHED',
-      primary_image: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80'
-    },
-    {
-      id: 'prd-fayoum-bowl-set',
-      seller_profile_id: 'sel-amina-ceramics',
-      category_id: 'cat-pottery',
-      name: 'Handcrafted Terracotta Salad Bowls (Set of 3)',
-      name_en: 'Handcrafted Terracotta Salad Bowls (Set of 3)',
-      name_ar: 'أطقم أطباق سلطة فخارية مصنوعة يدوياً (3 قطع)',
-      slug: 'handcrafted-terracotta-salad-bowls-set-of-3',
-      description: 'Rustic handmade clay bowl set for entertaining and fruit display. Food-safe lead-free interior glaze.',
-      description_en: 'Rustic handmade clay bowl set for entertaining and fruit display. Food-safe lead-free interior glaze.',
-      description_ar: 'طقم أطباق فخارية ريفية لتقديم الطعام والفاكهة. طلاء داخلي آمن خالي من الرصاص.',
-      price_egp: 950,
-      materials: 'Red Nile Terracotta Clay',
-      materials_en: 'Red Nile Terracotta Clay',
-      materials_ar: 'طين أحمر نيل طبيعي',
-      size_dimensions: 'Large: 25cm, Medium: 20cm, Small: 15cm',
-      weight_kg: 2.2,
-      packaging_details: 'Padded wooden crate.',
-      production_time_days: 4,
-      stock_quantity: 8,
-      pickup_available: 1,
-      status: 'PUBLISHED',
-      primary_image: 'https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=800&q=80'
-    },
-    {
-      id: 'prd-akhmim-throw-1',
-      seller_profile_id: 'sel-nile-looms',
-      category_id: 'cat-textiles',
-      name: 'Akhmim Handloomed 100% Egyptian Cotton Throw',
-      name_en: 'Akhmim Handloomed 100% Egyptian Cotton Throw',
-      name_ar: 'مفرش قطن مصري 100% غزل أخميم',
-      slug: 'akhmim-handloomed-100-percent-egyptian-cotton-throw',
-      description: 'Woven on historic wooden handlooms in Upper Egypt using long-staple Egyptian cotton.',
-      description_en: 'Woven on historic wooden handlooms in Upper Egypt using long-staple Egyptian cotton.',
-      description_ar: 'منسوج على الأنوال الخشبية التاريخية بصعيد مصر باستخدام القطن المصري طويل التيلة.',
-      price_egp: 1250,
-      materials: '100% Pure Egyptian Long-Staple Cotton',
-      materials_en: '100% Pure Egyptian Long-Staple Cotton',
-      materials_ar: 'قطن مصري طويل التيلة 100%',
-      size_dimensions: '220 cm × 160 cm',
-      weight_kg: 0.95,
-      packaging_details: 'Organic linen dust bag.',
-      production_time_days: 2,
-      stock_quantity: 15,
-      pickup_available: 1,
-      status: 'PUBLISHED',
-      primary_image: 'https://images.unsplash.com/photo-1606744824163-985d376605aa?auto=format&fit=crop&w=800&q=80'
-    },
-    {
-      id: 'prd-akhmim-cushions',
-      seller_profile_id: 'sel-nile-looms',
-      category_id: 'cat-textiles',
-      name: 'Geometric Handwoven Cushion Covers (Pair)',
-      name_en: 'Geometric Handwoven Cushion Covers (Pair)',
-      name_ar: 'أغطية وسائد هندسية نسيج يدوي (زوج)',
-      slug: 'geometric-handwoven-cushion-covers-pair',
-      description: 'Pair of decorative accent pillow covers featuring traditional Upper Egyptian jacquard weave patterns.',
-      description_en: 'Pair of decorative accent pillow covers featuring traditional Upper Egyptian jacquard weave patterns.',
-      description_ar: 'زوج أغطية وسائد ديكور بنقوش نسيج الصعيد التقليدية باللونين النيلي والكريمي.',
-      price_egp: 540,
-      materials: 'Handwoven Cotton & Linen Blend',
-      materials_en: 'Handwoven Cotton & Linen Blend',
-      materials_ar: 'نسيج قطن وكتان يدوي',
-      size_dimensions: '50 cm × 50 cm',
-      weight_kg: 0.4,
-      packaging_details: 'Cotton drawstring bag.',
-      production_time_days: 1,
-      stock_quantity: 20,
-      pickup_available: 1,
-      status: 'PUBLISHED',
-      primary_image: 'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=800&q=80'
-    },
-    {
-      id: 'prd-leather-pouf-1',
-      seller_profile_id: 'sel-khedive-leather',
-      category_id: 'cat-leather',
-      name: 'Hand-Embossed Full-Grain Leather Pouf',
-      name_en: 'Hand-Embossed Full-Grain Leather Pouf',
-      name_ar: 'بوف جاف جلد طبيعي مزخرف يدوياً',
-      slug: 'hand-embossed-full-grain-leather-pouf',
-      description: 'Stitched by hand in Khan El-Khalili using vegetable-tanned Egyptian cowhide leather.',
-      description_en: 'Stitched by hand in Khan El-Khalili using vegetable-tanned Egyptian cowhide leather.',
-      description_ar: 'مخيط يدوياً بخان الخليلي باستخدام الجلد البقري الطبيعي المدبوغ نباتياً.',
-      price_egp: 1850,
-      materials: 'Vegetable-Tanned Full-Grain Leather',
-      materials_en: 'Vegetable-Tanned Full-Grain Leather',
-      materials_ar: 'جلد طبيعي مدبوغ نباتياً',
-      size_dimensions: 'Diameter: 55 cm, Height: 35 cm',
-      weight_kg: 1.2,
-      packaging_details: 'Poly-sleeve inside carton.',
-      production_time_days: 5,
-      stock_quantity: 6,
-      pickup_available: 0,
-      status: 'PUBLISHED',
-      primary_image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80'
-    },
-    {
-      id: 'prd-leather-tote',
-      seller_profile_id: 'sel-khedive-leather',
-      category_id: 'cat-leather',
-      name: 'Hand-Carved Artisan Leather Tote Bag',
-      name_en: 'Hand-Carved Artisan Leather Tote Bag',
-      name_ar: 'حقيبة كتف جلدية مصنوعة يدوياً',
-      slug: 'hand-carved-artisan-leather-tote-bag',
-      description: 'Timeless everyday leather shoulder tote bag with magnetic snap closure and brass hardware.',
-      description_en: 'Timeless everyday leather shoulder tote bag with magnetic snap closure and brass hardware.',
-      description_ar: 'حقيبة جلد طبيعي يومية مع قفل مغناطيسي وجيب داخلي للهاتف وإكسسوارات نحاسية.',
-      price_egp: 2100,
-      materials: 'Egyptian Calfskin Leather',
-      materials_en: 'Egyptian Calfskin Leather',
-      materials_ar: 'جلد بقر طبيعي',
-      size_dimensions: '38 cm × 32 cm × 12 cm',
-      weight_kg: 0.85,
-      packaging_details: 'Canvas dust cover.',
-      production_time_days: 4,
-      stock_quantity: 5,
-      pickup_available: 0,
-      status: 'PUBLISHED',
-      primary_image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80'
-    }
-  ],
-  orders: [
-    {
-      id: 'FB-2026-1001',
-      buyer_id: 'usr-buyer-sarah',
-      status: 'CONFIRMED',
-      payment_method: 'CARD',
-      payment_status: 'PAID',
-      subtotal_egp: 1930,
-      total_shipping_egp: 105,
-      total_gateway_fee_egp: 51.25,
-      total_amount_egp: 2086.25,
-      total_platform_commission_egp: 38.60,
-      shipping_full_name: 'سارة منصور',
-      shipping_phone: '+201099887766',
-      shipping_address: '14 المعادي',
-      shipping_city: 'القاهرة',
-      shipping_governorate: 'القاهرة',
-      created_at: new Date().toISOString(),
-      shipments: [
-        {
-          id: 'shp-1001-amina',
-          seller_profile_id: 'sel-amina-ceramics',
-          store_name_en: 'Amina Fayoum Clay Studio',
-          store_name_ar: 'ورشة أمينة للفخار والخزف',
-          seller_city: 'الفايوم',
-          shipping_method: 'EGYPT_POST',
-          shipping_cost_egp: 40,
-          seller_subtotal_egp: 680,
-          seller_commission_egp: 13.60,
-          seller_net_amount_egp: 666.40,
-          fulfillment_status: 'CONFIRMED',
-          tracking_number: 'EGPOST-98231-FAY',
-          items: [{ id: 'itm-1', product_name_en: 'Fayoum Turquoise Glazed Clay Vase', product_name_ar: 'مزهرية طين الفايوم المطلية بالتركواز', unit_price_egp: 680, quantity: 1, total_price_egp: 680 }]
-        },
-        {
-          id: 'shp-1001-akhmim',
-          seller_profile_id: 'sel-nile-looms',
-          store_name_en: 'Nile Looms Handwoven Textiles',
-          store_name_ar: 'أنوال النيل للمنسوجات اليدوية',
-          seller_city: 'سوهاج',
-          shipping_method: 'PRIVATE_COURIER',
-          shipping_cost_egp: 65,
-          seller_subtotal_egp: 1250,
-          seller_commission_egp: 25.00,
-          seller_net_amount_egp: 1225.00,
-          fulfillment_status: 'IN_SHIPMENT',
-          tracking_number: 'BOSTA-EX-8832-SHG',
-          items: [{ id: 'itm-2', product_name_en: 'Akhmim Handloomed 100% Egyptian Cotton Throw', product_name_ar: 'مفرش قطن مصري 100% غزل أخميم', unit_price_egp: 1250, quantity: 1, total_price_egp: 1250 }]
-        }
-      ]
-    }
-  ],
-  whatsapp_logs: [
+  ];
+
+  const whatsapp_logs = [
     {
       id: 'log-1001',
       order_id: 'FB-2026-1001',
@@ -240,28 +264,46 @@ const INITIAL_DB = {
       status_message: 'Demo Mode: Notification logged.',
       created_at: new Date().toISOString()
     }
-  ],
-  database_backups: [
+  ];
+
+  const database_backups = [
     { id: 'bkp-1', filename: 'fi_byti_backup_2026-11-23.db', file_size: 18742, backup_type: 'AUTOMATED_DAILY', created_at: new Date().toISOString() }
-  ]
-};
+  ];
+
+  const seller_verification_docs = [
+    { id: 'doc-siwa-id', seller_profile_id: 'sel-4', original_filename: 'Fatima_Siwa_National_ID.pdf', file_type: 'application/pdf', file_size: 1572864, uploaded_at: new Date().toISOString() }
+  ];
+
+  return {
+    categories,
+    users,
+    seller_profiles,
+    seller_verification_docs,
+    products,
+    orders,
+    whatsapp_logs,
+    database_backups
+  };
+}
+
+const INITIAL_DB = generateDataset();
 
 function getDb() {
-  const saved = localStorage.getItem('fibyti_ghpages_db_v7');
+  const saved = localStorage.getItem('fibyti_ghpages_db_v8');
   if (!saved) {
-    localStorage.setItem('fibyti_ghpages_db_v7', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v8', JSON.stringify(INITIAL_DB));
     return INITIAL_DB;
   }
   try {
     return JSON.parse(saved);
   } catch (e) {
-    localStorage.setItem('fibyti_ghpages_db_v7', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v8', JSON.stringify(INITIAL_DB));
     return INITIAL_DB;
   }
 }
 
 function saveDb(db) {
-  localStorage.setItem('fibyti_ghpages_db_v7', JSON.stringify(db));
+  localStorage.setItem('fibyti_ghpages_db_v8', JSON.stringify(db));
 }
 
 // Intercept window.fetch for /api
@@ -330,7 +372,7 @@ function handleMockRequest(url, config = {}) {
 
   // Reset Demo Endpoint
   if (url.includes('/api/reset-demo')) {
-    localStorage.setItem('fibyti_ghpages_db_v7', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v8', JSON.stringify(INITIAL_DB));
     return { status: 200, body: { message: 'Demo data reset successfully.' } };
   }
 
@@ -476,7 +518,7 @@ function handleMockRequest(url, config = {}) {
       const newProd = {
         id: 'prd-' + Date.now(),
         seller_profile_id: profile.id,
-        category_id: body.categoryId || 'cat-pottery',
+        category_id: body.categoryId || 'cat-wood',
         name: body.name || 'Handmade Craft',
         name_en: body.name || 'Handmade Craft',
         name_ar: body.name || 'منتج حرفي جديد',
@@ -484,9 +526,9 @@ function handleMockRequest(url, config = {}) {
         description_en: body.description || '',
         description_ar: body.description || '',
         price_egp: parseFloat(body.priceEgp) || 500,
-        materials: body.materials || 'Clay',
-        materials_en: body.materials || 'Clay',
-        materials_ar: body.materials || 'طين طبيعي',
+        materials: body.materials || 'Wood', // Strictly Wood, Metal, or Leather
+        materials_en: body.materials || 'Wood',
+        materials_ar: body.materials === 'Metal' ? 'معدن' : (body.materials === 'Leather' ? 'جلد' : 'خشب'),
         size_dimensions: body.sizeDimensions || 'Standard',
         weight_kg: parseFloat(body.weightKg) || 0.5,
         packaging_details: body.packagingDetails || 'Craft box',
@@ -494,7 +536,7 @@ function handleMockRequest(url, config = {}) {
         stock_quantity: parseInt(body.stockQuantity) || 10,
         pickup_available: profile.pickup_available !== undefined ? profile.pickup_available : 1,
         status: body.status || 'PUBLISHED',
-        primary_image: body.existingPhotoUrls || 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80'
+        primary_image: body.existingPhotoUrls || 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80'
       };
       db.products.unshift(newProd);
       saveDb(db);
@@ -641,6 +683,8 @@ function handleMockRequest(url, config = {}) {
 
   // Admin Financials
   if (url.includes('/api/admin/financials')) {
+    let grandGmv = 0, platformComm = 0, totalShip = 0, totalGw = 0;
+
     const sellerBreakdown = db.seller_profiles.map(sp => {
       const u = db.users.find(usr => usr.id === sp.user_id) || {};
       let gross = 0, comm = 0, net = 0;
@@ -655,6 +699,8 @@ function handleMockRequest(url, config = {}) {
           });
         }
       });
+      grandGmv += gross;
+      platformComm += comm;
       return {
         store_name: isAr ? (sp.store_name_ar || sp.store_name_en || sp.store_name) : (sp.store_name_en || sp.store_name || sp.store_name_ar),
         email: u.email,
@@ -664,10 +710,22 @@ function handleMockRequest(url, config = {}) {
       };
     });
 
+    db.orders.forEach(ord => {
+      totalShip += (ord.total_shipping_egp || 0);
+      totalGw += (ord.total_gateway_fee_egp || 0);
+    });
+
     return {
       status: 200,
       body: {
-        summary: { grandTotalGmv: 2086.25, totalProductsSubtotal: 1930, totalPlatformCommission: 38.60, totalShippingCollected: 105, totalGatewayFees: 51.25, totalOrders: db.orders.length },
+        summary: {
+          grandTotalGmv: Math.round((grandGmv + totalShip + totalGw) * 100) / 100,
+          totalProductsSubtotal: Math.round(grandGmv * 100) / 100,
+          totalPlatformCommission: Math.round(platformComm * 100) / 100,
+          totalShippingCollected: Math.round(totalShip * 100) / 100,
+          totalGatewayFees: Math.round(totalGw * 100) / 100,
+          totalOrders: db.orders.length
+        },
         sellerBreakdown
       }
     };
@@ -714,7 +772,7 @@ function handleMockRequest(url, config = {}) {
       shipments: [
         {
           id: 'shp-' + Date.now(),
-          seller_profile_id: 'sel-amina-ceramics',
+          seller_profile_id: 'sel-1',
           store_name_en: 'Amina Fayoum Clay Studio',
           store_name_ar: 'ورشة أمينة للفخار والخزف',
           seller_city: 'الفايوم',
