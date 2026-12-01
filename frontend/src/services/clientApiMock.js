@@ -3,7 +3,7 @@
  * Synchronously handles all /api/ endpoints directly on client-side state
  * featuring standardized passwords (Admin@123, Seller@123, Buyer@123),
  * 32 Artisan Sellers, 187 UNIQUE Products (Wood, Metal, Leather),
- * 13 Buyer Accounts, and 35+ Purchased Orders with diverse payment & delivery methods.
+ * 13 Buyer Accounts, and 35+ Purchased Orders with approved sellers isolation.
  */
 
 const SELLER_PROFILES_DATA = [
@@ -203,7 +203,7 @@ function generateDataset() {
     }
   });
 
-  // Generate Orders for Sarah + All 12 New Buyers (~35 Purchased Orders Total)
+  // Generate Orders STRICTLY for APPROVED sellers (sel-4 Siwa is PENDING -> 0 orders!)
   const orders = [];
   const PAYMENT_METHODS = ['CARD', 'WALLET', 'COD'];
   const SHIPPING_METHODS = ['EGYPT_POST', 'PRIVATE_COURIER', 'DIRECT_PICKUP'];
@@ -220,9 +220,9 @@ function generateDataset() {
       const sMethod = SHIPPING_METHODS[(bIdx + o) % 3];
       const fStatus = FULFILLMENT_STATUSES[(bIdx + o) % 4];
 
-      // Ensure sel-1 (Amina Fayoum Clay Studio) has active sold shipments!
-      const seller1 = (orderCounter % 2 === 0) ? SELLER_PROFILES_DATA[0] : SELLER_PROFILES_DATA[(orderCounter * 3) % approvedSellersList.length];
-      const seller2 = SELLER_PROFILES_DATA[(orderCounter * 3 + 1) % approvedSellersList.length];
+      // PICK ONLY FROM APPROVED SELLERS LIST!
+      const seller1 = (orderCounter % 2 === 0) ? approvedSellersList[0] : approvedSellersList[(orderCounter * 3) % approvedSellersList.length];
+      const seller2 = approvedSellersList[(orderCounter * 3 + 1) % approvedSellersList.length];
 
       const prod1 = products.find(p => p.seller_profile_id === seller1.id) || products[0];
       const prod2 = products.find(p => p.seller_profile_id === seller2.id) || products[1];
@@ -342,21 +342,21 @@ function generateDataset() {
 const INITIAL_DB = generateDataset();
 
 function getDb() {
-  const saved = localStorage.getItem('fibyti_ghpages_db_v10');
+  const saved = localStorage.getItem('fibyti_ghpages_db_v11');
   if (!saved) {
-    localStorage.setItem('fibyti_ghpages_db_v10', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v11', JSON.stringify(INITIAL_DB));
     return INITIAL_DB;
   }
   try {
     return JSON.parse(saved);
   } catch (e) {
-    localStorage.setItem('fibyti_ghpages_db_v10', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v11', JSON.stringify(INITIAL_DB));
     return INITIAL_DB;
   }
 }
 
 function saveDb(db) {
-  localStorage.setItem('fibyti_ghpages_db_v10', JSON.stringify(db));
+  localStorage.setItem('fibyti_ghpages_db_v11', JSON.stringify(db));
 }
 
 // Intercept window.fetch for /api
@@ -425,7 +425,7 @@ function handleMockRequest(url, config = {}) {
 
   // Reset Demo Endpoint
   if (url.includes('/api/reset-demo')) {
-    localStorage.setItem('fibyti_ghpages_db_v10', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v11', JSON.stringify(INITIAL_DB));
     return { status: 200, body: { message: 'Demo data reset successfully.' } };
   }
 
