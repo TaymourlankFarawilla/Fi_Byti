@@ -122,6 +122,11 @@ export const strings = {
     noOrdersYetBuyer: "You haven't placed any craft orders yet.",
     noOrdersDesc: "Explore our Egyptian marketplace catalog to discover authentic handmade clay, leather, and woodcrafts.",
 
+    // ADMIN USERS TAB METRIC CARDS
+    totalSellersCount: "Total Sellers Count",
+    totalSuccessfulPurchases: "Total Successful Purchases",
+    totalBuyersCount: "Total Buyers Count",
+
     // DASHBOARD TAB KEYS
     tabVerifications: "Verification Queue",
     tabFinancials: "Platform 2% Commission & GMV",
@@ -209,7 +214,7 @@ export const strings = {
 
     verifiedSellers: "حرفيون موثقو الهوية",
     splitShipping: "شحن منفصل لكل بائع",
-    postAndPickup: "البريد المصري والاستلام المباشر",
+    postAndPickup: "البريد المصري واستلام المباشر",
 
     categoriesTitle: "استكشف التراث الحرفي المصري",
     categoriesSubtitle: "تسوق حسب المنطقة والتقنية التراثية",
@@ -309,6 +314,11 @@ export const strings = {
     noOrdersMatchFilter: "لا توجد طلبات تطابق خيارات التصفية المختارة.",
     noOrdersYetBuyer: "لم تقم بإجراء أي طلبات مشتريات بعد.",
     noOrdersDesc: "تصفح معروضات السوق المصري لتكتشف الفخار الملون والمنسوجات والمنتجات الجلدية والأخشاب.",
+
+    // ADMIN USERS TAB METRIC CARDS (ARABIC)
+    totalSellersCount: "إجمالي عدد الحرفيين البائعين",
+    totalSuccessfulPurchases: "إجمالي الشراء والطلبات الناجحة",
+    totalBuyersCount: "إجمالي عدد المشترين المسجلين",
 
     // DASHBOARD TAB KEYS (ARABIC)
     tabVerifications: "طلبات توثيق الهوية",
