@@ -126,6 +126,7 @@ export const strings = {
     totalSellersCount: "Total Sellers Count",
     totalSuccessfulPurchases: "Total Successful Purchases",
     totalBuyersCount: "Total Buyers Count",
+    totalProductsCount: "Total Products Count",
 
     // DASHBOARD TAB KEYS
     tabVerifications: "Verification Queue",
@@ -214,7 +215,7 @@ export const strings = {
 
     verifiedSellers: "حرفيون موثقو الهوية",
     splitShipping: "شحن منفصل لكل بائع",
-    postAndPickup: "البريد المصري واستلام المباشر",
+    postAndPickup: "البريد المصري والاستلام المباشر",
 
     categoriesTitle: "استكشف التراث الحرفي المصري",
     categoriesSubtitle: "تسوق حسب المنطقة والتقنية التراثية",
@@ -319,6 +320,7 @@ export const strings = {
     totalSellersCount: "إجمالي عدد الحرفيين البائعين",
     totalSuccessfulPurchases: "إجمالي الشراء والطلبات الناجحة",
     totalBuyersCount: "إجمالي عدد المشترين المسجلين",
+    totalProductsCount: "إجمالي عدد المنتجات الحرفية",
 
     // DASHBOARD TAB KEYS (ARABIC)
     tabVerifications: "طلبات توثيق الهوية",

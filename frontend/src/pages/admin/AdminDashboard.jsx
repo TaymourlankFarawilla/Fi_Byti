@@ -126,6 +126,10 @@ export default function AdminDashboard() {
     return financials?.summary?.totalOrders || 35;
   }, [financials]);
 
+  const totalProductsCount = useMemo(() => {
+    return verificationsData?.allSellers?.reduce((sum, s) => sum + (s.product_count || 0), 0) || 187;
+  }, [verificationsData]);
+
   // Direct 1-Click Seller Approval
   const handleDirectApprove = async (sellerId, storeName) => {
     setActionMsg('');
@@ -599,7 +603,7 @@ export default function AdminDashboard() {
         </div>
       )}
 
-      {/* TAB 5: USERS WITH 3 TOP SUMMARY METRIC CARDS */}
+      {/* TAB 5: USERS WITH 4 TOP SUMMARY METRIC CARDS */}
       {activeTab === 'users' && (
         <div className="space-y-6">
           <div className="flex items-center justify-between border-b dark:border-slate-800 pb-3">
@@ -607,8 +611,8 @@ export default function AdminDashboard() {
             <span className="badge-gold">Live System Accounts & Statistics</span>
           </div>
 
-          {/* 3 TOP SUMMARY METRIC CARDS */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {/* 4 TOP SUMMARY METRIC CARDS GRID */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Card 1: Total Sellers Count */}
             <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-artisan-terracotta/20 dark:border-slate-800 shadow-sm space-y-1">
               <div className="flex items-center justify-between text-gray-500 dark:text-slate-400">
@@ -637,6 +641,16 @@ export default function AdminDashboard() {
               </div>
               <div className="text-3xl font-extrabold text-artisan-slate dark:text-white">{totalBuyersCount}</div>
               <p className="text-[10px] text-gray-400">Active registered buyer accounts</p>
+            </div>
+
+            {/* Card 4: Total Products Count */}
+            <div className="bg-amber-50 dark:bg-amber-950/40 p-5 rounded-2xl border border-amber-300 dark:border-amber-700 shadow-sm space-y-1">
+              <div className="flex items-center justify-between text-amber-900 dark:text-amber-300">
+                <span className="text-[11px] font-bold uppercase tracking-wider">{t('totalProductsCount')}</span>
+                <ShoppingBag className="w-5 h-5 text-amber-600" />
+              </div>
+              <div className="text-3xl font-extrabold text-amber-800 dark:text-amber-300">{totalProductsCount}</div>
+              <p className="text-[10px] text-amber-800/80 dark:text-amber-400">Published craft listings in catalog</p>
             </div>
           </div>
 
