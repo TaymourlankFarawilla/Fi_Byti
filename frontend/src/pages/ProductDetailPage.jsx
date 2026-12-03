@@ -41,7 +41,9 @@ export default function ProductDetailPage() {
     return (
       <div className="max-w-7xl mx-auto px-4 py-20 text-center">
         <div className="animate-spin w-10 h-10 border-4 border-artisan-terracotta border-t-transparent rounded-full mx-auto mb-3"></div>
-        <p className="text-sm text-artisan-slate/70 dark:text-slate-400">Loading artisan product details...</p>
+        <p className="text-sm text-artisan-slate/70 dark:text-slate-400">
+          {isRtl ? 'جاري تحميل تفاصيل المنتج الحرفي...' : 'Loading artisan product details...'}
+        </p>
       </div>
     );
   }
@@ -50,8 +52,12 @@ export default function ProductDetailPage() {
     return (
       <div className="max-w-3xl mx-auto px-4 py-16 text-center">
         <AlertCircle className="w-12 h-12 text-artisan-terracotta mx-auto mb-4" />
-        <h2 className="text-2xl font-serif font-bold text-artisan-slate dark:text-white">Listing Not Found</h2>
-        <p className="text-sm text-artisan-slate/60 dark:text-slate-400 mt-2">{error || 'This product does not exist or has been removed.'}</p>
+        <h2 className="text-2xl font-serif font-bold text-artisan-slate dark:text-white">
+          {isRtl ? 'المنتج غير موجود' : 'Listing Not Found'}
+        </h2>
+        <p className="text-sm text-artisan-slate/60 dark:text-slate-400 mt-2">
+          {error || (isRtl ? 'هذا المنتج غير متاح حالياً أو تم حذفه.' : 'This product does not exist or has been removed.')}
+        </p>
         <Link to="/catalog" className="mt-6 inline-block bg-artisan-terracotta text-white px-6 py-2.5 rounded-lg text-sm font-bold">
           {t('browseMarketplace')}
         </Link>
@@ -60,18 +66,18 @@ export default function ProductDetailPage() {
   }
 
   const isOutOfStock = product.stock_quantity <= 0;
-  const productName = getProductName(product, isRtl);
-  const productDesc = getProductDesc(product, isRtl);
-  const productMaterials = getProductMaterials(product, isRtl);
-  const storeName = getStoreName(product, isRtl);
+  const productName = getProductName(product, lang);
+  const productDesc = getProductDesc(product, lang);
+  const productMaterials = getProductMaterials(product, lang);
+  const storeName = getStoreName(product, lang);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       {/* Breadcrumb */}
       <nav className="text-xs text-artisan-slate/60 dark:text-slate-400 mb-6 flex items-center space-x-2 rtl:space-x-reverse">
-        <Link to="/" className="hover:underline">Home</Link>
+        <Link to="/" className="hover:underline">{isRtl ? 'الرئيسية' : 'Home'}</Link>
         <span>/</span>
-        <Link to="/catalog" className="hover:underline">Catalog</Link>
+        <Link to="/catalog" className="hover:underline">{t('exploreCatalog')}</Link>
         <span>/</span>
         <span className="text-artisan-slate dark:text-white font-medium truncate max-w-xs">{productName}</span>
       </nav>
@@ -111,7 +117,7 @@ export default function ProductDetailPage() {
             <div className="flex items-center space-x-2 rtl:space-x-reverse mb-2">
               <span className="badge-terracotta font-semibold uppercase tracking-wider">{product.category_name}</span>
               {product.pickup_available === 1 && (
-                <span className="badge-olive">Direct Pickup Available</span>
+                <span className="badge-olive">{isRtl ? 'متاح الاستلام المباشر من الورشة' : 'Direct Pickup Available'}</span>
               )}
             </div>
 
@@ -125,41 +131,45 @@ export default function ProductDetailPage() {
 
           {/* Stock Status Indicator */}
           <div className="p-3 rounded-xl border dark:border-slate-800 flex items-center justify-between text-xs font-semibold">
-            <span>Listing Status & Stock:</span>
+            <span>{isRtl ? 'حالة المخزون والنشر:' : 'Listing Status & Stock:'}</span>
             {isOutOfStock ? (
               <span className="text-red-600 bg-red-50 dark:bg-red-950 px-2.5 py-1 rounded-full border border-red-200 dark:border-red-800">
                 {t('outOfStock')}
               </span>
             ) : product.stock_quantity <= 3 ? (
               <span className="text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950 px-2.5 py-1 rounded-full border border-amber-200 dark:border-amber-800">
-                ⚠️ {t('lowStock')}: Only {product.stock_quantity} left!
+                ⚠️ {isRtl ? `كمية محدودة: متبقي ${product.stock_quantity} قطع فقط!` : `Low Stock: Only ${product.stock_quantity} left!`}
               </span>
             ) : (
               <span className="text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-800">
-                ✓ {t('inStock')} ({product.stock_quantity} items in stock)
+                ✓ {isRtl ? `متوفر بالمخزون (${product.stock_quantity} قطعة متاحة)` : `In Stock (${product.stock_quantity} items in stock)`}
               </span>
             )}
           </div>
 
           {/* Description */}
           <div>
-            <h3 className="font-serif font-bold text-sm text-artisan-slate dark:text-white mb-2">Artisan Description</h3>
+            <h3 className="font-serif font-bold text-sm text-artisan-slate dark:text-white mb-2">
+              {isRtl ? 'وصف المنتج والتراث الحرفي' : 'Artisan Description'}
+            </h3>
             <p className="text-sm text-artisan-slate/80 dark:text-slate-300 leading-relaxed whitespace-pre-line">{productDesc}</p>
           </div>
 
           {/* Specifications Table */}
           <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-artisan-terracotta/15 dark:border-slate-800 space-y-3 text-xs">
-            <h3 className="font-serif font-bold text-sm text-artisan-slate dark:text-white border-b dark:border-slate-800 pb-2">Craft Specifications</h3>
+            <h3 className="font-serif font-bold text-sm text-artisan-slate dark:text-white border-b dark:border-slate-800 pb-2">
+              {isRtl ? 'مواصفات الخامات والتصنيع' : 'Craft Specifications'}
+            </h3>
 
             <div className="grid grid-cols-2 gap-2">
-              <div><strong className="text-gray-500 dark:text-slate-400">Materials:</strong> <p className="text-artisan-slate dark:text-slate-200 font-medium">{productMaterials}</p></div>
-              <div><strong className="text-gray-500 dark:text-slate-400">Dimensions:</strong> <p className="text-artisan-slate dark:text-slate-200 font-medium">{product.size_dimensions}</p></div>
-              <div><strong className="text-gray-500 dark:text-slate-400">Weight:</strong> <p className="text-artisan-slate dark:text-slate-200 font-medium">{product.weight_kg} kg</p></div>
-              <div><strong className="text-gray-500 dark:text-slate-400">Production Lead Time:</strong> <p className="text-artisan-slate dark:text-slate-200 font-medium">{product.production_time_days} business days</p></div>
+              <div><strong className="text-gray-500 dark:text-slate-400">{isRtl ? 'الخامات:' : 'Materials:'}</strong> <p className="text-artisan-slate dark:text-slate-200 font-medium">{productMaterials}</p></div>
+              <div><strong className="text-gray-500 dark:text-slate-400">{isRtl ? 'الأبعاد:' : 'Dimensions:'}</strong> <p className="text-artisan-slate dark:text-slate-200 font-medium">{product.size_dimensions}</p></div>
+              <div><strong className="text-gray-500 dark:text-slate-400">{isRtl ? 'الوزن:' : 'Weight:'}</strong> <p className="text-artisan-slate dark:text-slate-200 font-medium">{product.weight_kg} kg</p></div>
+              <div><strong className="text-gray-500 dark:text-slate-400">{isRtl ? 'مدة التصنيع:' : 'Production Lead Time:'}</strong> <p className="text-artisan-slate dark:text-slate-200 font-medium">{product.production_time_days} {isRtl ? 'أيام عمل' : 'business days'}</p></div>
             </div>
 
             <div className="border-t dark:border-slate-800 pt-2">
-              <strong className="text-gray-500 dark:text-slate-400">Packaging Details:</strong>
+              <strong className="text-gray-500 dark:text-slate-400">{isRtl ? 'تفاصيل التغليف:' : 'Packaging Details:'}</strong>
               <p className="text-artisan-slate dark:text-slate-200 mt-0.5">{product.packaging_details}</p>
             </div>
           </div>
@@ -168,7 +178,7 @@ export default function ProductDetailPage() {
           {!isOutOfStock && (
             <div className="space-y-4 pt-2">
               <div className="flex items-center space-x-4 rtl:space-x-reverse">
-                <label className="text-xs font-bold text-artisan-slate dark:text-slate-300 uppercase">Quantity:</label>
+                <label className="text-xs font-bold text-artisan-slate dark:text-slate-300 uppercase">{isRtl ? 'الكمية:' : 'Quantity:'}</label>
                 <div className="flex items-center border dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 overflow-hidden">
                   <button
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
@@ -184,7 +194,7 @@ export default function ProductDetailPage() {
                     +
                   </button>
                 </div>
-                <span className="text-xs text-gray-400">Max available: {product.stock_quantity}</span>
+                <span className="text-xs text-gray-400">{t('maxAvailable')}: {product.stock_quantity}</span>
               </div>
 
               <button
@@ -205,9 +215,9 @@ export default function ProductDetailPage() {
             <div className="space-y-1">
               <div className="flex items-center space-x-2 rtl:space-x-reverse">
                 <h4 className="font-serif font-bold text-sm text-artisan-slate dark:text-white">{storeName}</h4>
-                <span className="badge-olive text-[10px]">Verified Artisan</span>
+                <span className="badge-olive text-[10px]">{isRtl ? 'حرفي موثق الهوية' : 'Verified Artisan'}</span>
               </div>
-              <p className="text-xs text-artisan-slate/70 dark:text-slate-300 line-clamp-2">{product.store_bio || 'Independent Egyptian craft workshop.'}</p>
+              <p className="text-xs text-artisan-slate/70 dark:text-slate-300 line-clamp-2">{product.store_bio || (isRtl ? 'ورشة عمل مستقلة للحرف المصرية.' : 'Independent Egyptian craft workshop.')}</p>
               <div className="text-[11px] text-artisan-slate/60 dark:text-slate-400 flex items-center space-x-3 rtl:space-x-reverse pt-1">
                 <span className="flex items-center space-x-1 rtl:space-x-reverse"><MapPin className="w-3.5 h-3.5 text-artisan-terracotta" /><span>{product.seller_city}, {product.seller_governorate}</span></span>
               </div>
