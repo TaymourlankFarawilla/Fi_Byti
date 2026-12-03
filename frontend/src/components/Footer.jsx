@@ -3,23 +3,23 @@ import { Shield, Truck, CreditCard, Lock, Heart, RotateCcw } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext';
 
 export default function Footer() {
-  const { t, lang } = useLanguage();
+  const { t, lang, isRtl } = useLanguage();
   const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
   const [resetting, setResetting] = useState(false);
 
   const handleResetDemoData = async () => {
-    if (!window.confirm(lang === 'ar' ? 'هل أنت تأكد من إعادة ضبط كافة البيانات التجريبية إلى حالتها الأصلية؟' : 'Are you sure you want to reset all demo data back to pristine initial state?')) {
+    if (!window.confirm(isRtl ? 'هل أنت تأكد من إعادة ضبط كافة البيانات التجريبية إلى حالتها الأصلية؟' : 'Are you sure you want to reset all demo data back to pristine initial state?')) {
       return;
     }
 
     setResetting(true);
     try {
-      localStorage.removeItem('fibyti_ghpages_db_v2');
+      localStorage.removeItem('fibyti_ghpages_db_v9');
       await fetch('/api/reset-demo', { method: 'POST' });
       alert(t('resetDemoSuccess'));
       window.location.reload();
     } catch (e) {
-      localStorage.removeItem('fibyti_ghpages_db_v2');
+      localStorage.removeItem('fibyti_ghpages_db_v9');
       window.location.reload();
     }
   };
@@ -35,7 +35,9 @@ export default function Footer() {
             </div>
             <div>
               <h4 className="font-bold text-sm text-white">{t('footerHandmade')}</h4>
-              <p className="text-xs text-artisan-sand/70 dark:text-slate-400">Verified independent Egyptian artisans & craft masters.</p>
+              <p className="text-xs text-artisan-sand/70 dark:text-slate-400">
+                {isRtl ? 'حرفيون مصريون موثقو الهوية وصناع التراث.' : 'Verified independent Egyptian artisans & craft masters.'}
+              </p>
             </div>
           </div>
 
@@ -45,7 +47,9 @@ export default function Footer() {
             </div>
             <div>
               <h4 className="font-bold text-sm text-white">{t('footerSplitShipping')}</h4>
-              <p className="text-xs text-artisan-sand/70 dark:text-slate-400">Egypt Post, Express Couriers & Seller Direct Pickup.</p>
+              <p className="text-xs text-artisan-sand/70 dark:text-slate-400">
+                {isRtl ? 'البريد المصري، شركة الشحن، أو الاستلام المباشر.' : 'Egypt Post, Express Couriers & Seller Direct Pickup.'}
+              </p>
             </div>
           </div>
 
@@ -55,7 +59,9 @@ export default function Footer() {
             </div>
             <div>
               <h4 className="font-bold text-sm text-white">{t('footerSecurePayment')}</h4>
-              <p className="text-xs text-artisan-sand/70 dark:text-slate-400">Vodafone Cash, InstaPay, Visa/Mastercard & COD.</p>
+              <p className="text-xs text-artisan-sand/70 dark:text-slate-400">
+                {isRtl ? 'فودافون كاش، إنستا باي، الفيزا، والدفع عند الاستلام.' : 'Vodafone Cash, InstaPay, Visa/Mastercard & COD.'}
+              </p>
             </div>
           </div>
 
@@ -65,7 +71,9 @@ export default function Footer() {
             </div>
             <div>
               <h4 className="font-bold text-sm text-white">{t('footerLawCompliance')}</h4>
-              <p className="text-xs text-artisan-sand/70 dark:text-slate-400">Strict Egyptian personal data protection & encrypted storage.</p>
+              <p className="text-xs text-artisan-sand/70 dark:text-slate-400">
+                {isRtl ? 'حماية البيانات وفقاً للقانون المصري رقم 151 لسنة 2020.' : 'Strict Egyptian personal data protection & encrypted storage.'}
+              </p>
             </div>
           </div>
         </div>
@@ -88,10 +96,10 @@ export default function Footer() {
         <div>
           <h4 className="font-bold text-sm text-white mb-4 uppercase tracking-wider">{t('categoriesTitle')}</h4>
           <ul className="space-y-2 text-xs text-artisan-sand/80 dark:text-slate-300">
-            <li><a href="#/catalog?category=pottery-ceramics" className="hover:text-artisan-terracotta transition">{t('lang') === 'ar' ? 'فخار وخزف الفايوم' : 'Fayoum Pottery & Ceramics'}</a></li>
-            <li><a href="#/catalog?category=handwoven-textiles" className="hover:text-artisan-terracotta transition">{t('lang') === 'ar' ? 'منسوجات قطن أخميم' : 'Akhmim Handwoven Cotton Textiles'}</a></li>
-            <li><a href="#/catalog?category=artisan-leathercraft" className="hover:text-artisan-terracotta transition">{t('lang') === 'ar' ? 'صناعات جلدية خان الخليلي' : 'Khan El-Khalili Leathercraft'}</a></li>
-            <li><a href="#/catalog?category=fine-egyptian-jewelry" className="hover:text-artisan-terracotta transition">{t('lang') === 'ar' ? 'مجوهرات وفضيات سيوة' : 'Amazigh & Silver Filigree Jewelry'}</a></li>
+            <li><a href="#/catalog?category=pottery-ceramics" className="hover:text-artisan-terracotta transition">{isRtl ? 'فخار وخزف الفايوم' : 'Fayoum Pottery & Ceramics'}</a></li>
+            <li><a href="#/catalog?category=handwoven-textiles" className="hover:text-artisan-terracotta transition">{isRtl ? 'منسوجات قطن أخميم' : 'Akhmim Handwoven Cotton Textiles'}</a></li>
+            <li><a href="#/catalog?category=artisan-leathercraft" className="hover:text-artisan-terracotta transition">{isRtl ? 'صناعات جلدية خان الخليلي' : 'Khan El-Khalili Leathercraft'}</a></li>
+            <li><a href="#/catalog?category=fine-egyptian-jewelry" className="hover:text-artisan-terracotta transition">{isRtl ? 'مجوهرات وفضيات سيوة' : 'Amazigh & Silver Filigree Jewelry'}</a></li>
           </ul>
         </div>
 
@@ -101,18 +109,18 @@ export default function Footer() {
             {t('commissionDesc')}
           </p>
           <p className="text-[11px] text-artisan-sand/60">
-            Gateway processing fees are listed separately per checkout policy.
+            {isRtl ? 'تحسب رسوم معالجة الدفع منفصلة لكل طريقة دفع.' : 'Gateway processing fees are listed separately per checkout policy.'}
           </p>
         </div>
 
         <div className="space-y-4">
-          <h4 className="font-bold text-sm text-white uppercase tracking-wider">Privacy & Demo Reset</h4>
+          <h4 className="font-bold text-sm text-white uppercase tracking-wider">{isRtl ? 'الخصوصية وإعادة الضبط' : 'Privacy & Demo Reset'}</h4>
           <button
             onClick={() => setPrivacyModalOpen(true)}
             className="text-xs text-artisan-gold hover:underline flex items-center space-x-1.5 rtl:space-x-reverse"
           >
             <Shield className="w-3.5 h-3.5" />
-            <span>Read Law 151/2020 Privacy Policy</span>
+            <span>{isRtl ? 'قراءة سياسة الخصوصية قانون 151 لسنة 2020' : 'Read Law 151/2020 Privacy Policy'}</span>
           </button>
 
           {/* Reset Demo Data Button */}
@@ -138,22 +146,22 @@ export default function Footer() {
             <div className="flex items-center justify-between border-b dark:border-slate-800 pb-4 mb-4">
               <h3 className="font-serif font-bold text-lg text-artisan-slate dark:text-white flex items-center space-x-2 rtl:space-x-reverse">
                 <Shield className="w-5 h-5 text-artisan-terracotta" />
-                <span>Egypt Law No. 151 of 2020 Compliance & Privacy Policy</span>
+                <span>{isRtl ? 'سياسة حماية البيانات الشخصية وفقاً للقانون رقم 151 لسنة 2020' : 'Egypt Law No. 151 of 2020 Compliance & Privacy Policy'}</span>
               </h3>
               <button onClick={() => setPrivacyModalOpen(false)} className="text-gray-400 hover:text-gray-600 font-bold">✕</button>
             </div>
 
             <div className="space-y-4 text-xs leading-relaxed">
               <p>
-                <strong>Personal Data Protection Notice:</strong> In compliance with Egyptian Law No. 151 of 2020 regarding Personal Data Protection, Fi Byti guarantees the confidentiality and security of all user data processed on this platform.
+                <strong>{isRtl ? 'إشعار حماية البيانات الشخصية:' : 'Personal Data Protection Notice:'}</strong> {isRtl ? 'امتثالاً للقانون المصري رقم 151 لسنة 2020 بشأن حماية البيانات الشخصية، تضمن منصة في بيتي سرية وأمان كافة البيانات المعالجة على المنصة.' : 'In compliance with Egyptian Law No. 151 of 2020 regarding Personal Data Protection, Fi Byti guarantees the confidentiality and security of all user data processed on this platform.'}
               </p>
               <div>
-                <h4 className="font-bold mb-1">1. Data Minimization & Purpose</h4>
-                <p>We collect personal information solely to verify artisan identities, facilitate marketplace orders, and comply with tax requirements.</p>
+                <h4 className="font-bold mb-1">{isRtl ? '1. الغرض من جمع البيانات' : '1. Data Minimization & Purpose'}</h4>
+                <p>{isRtl ? 'نجمع البيانات الشخصية فقط بغرض توثيق هوية الحرفيين وتسهيل تنفيذ الطلبات بين المشتري والورش الحرفية.' : 'We collect personal information solely to verify artisan identities, facilitate marketplace orders, and comply with tax requirements.'}</p>
               </div>
               <div>
-                <h4 className="font-bold mb-1">2. Identity Document Protection</h4>
-                <p>Seller identity verification documents (PDF/JPG/PNG up to 5 MB) are stored in encrypted, isolated file storage. Access is strictly restricted to authorized administrators.</p>
+                <h4 className="font-bold mb-1">{isRtl ? '2. حماية مستندات الهوية' : '2. Identity Document Protection'}</h4>
+                <p>{isRtl ? 'تحفظ مستندات توثيق هوية البائعين (PDF/JPG/PNG حتى 5 ميجابايت) في وحدة تخزين مشفرة ومنفصلة. الوصول إليها مقصور حصرياً على مديري المنصة المصرح لهم.' : 'Seller identity verification documents (PDF/JPG/PNG up to 5 MB) are stored in encrypted, isolated file storage. Access is strictly restricted to authorized administrators.'}</p>
               </div>
             </div>
 
@@ -162,7 +170,7 @@ export default function Footer() {
                 onClick={() => setPrivacyModalOpen(false)}
                 className="bg-artisan-terracotta text-white px-4 py-2 rounded-lg font-medium text-xs hover:bg-artisan-terracotta-dark"
               >
-                Close Disclosure
+                {isRtl ? 'إغلاق الإشعار' : 'Close Disclosure'}
               </button>
             </div>
           </div>
