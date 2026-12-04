@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Shield, Truck, CreditCard, Lock, Heart, RotateCcw } from 'lucide-react';
+import { Shield, Truck, CreditCard, Lock, Heart, RotateCcw, Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function Footer() {
@@ -14,12 +14,12 @@ export default function Footer() {
 
     setResetting(true);
     try {
-      localStorage.removeItem('fibyti_ghpages_db_v9');
+      localStorage.removeItem('fibyti_ghpages_db_v11');
       await fetch('/api/reset-demo', { method: 'POST' });
       alert(t('resetDemoSuccess'));
       window.location.reload();
     } catch (e) {
-      localStorage.removeItem('fibyti_ghpages_db_v9');
+      localStorage.removeItem('fibyti_ghpages_db_v11');
       window.location.reload();
     }
   };
@@ -82,12 +82,20 @@ export default function Footer() {
       {/* Main Footer Info */}
       <div className="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
         <div>
+          {/* Logo Badge matching Header exactly */}
           <div className="flex items-center space-x-3 rtl:space-x-reverse mb-4">
-            <div className="w-9 h-9 rounded-lg bg-artisan-terracotta flex items-center justify-center text-white font-serif font-bold text-xl">
-              في
+            <div className="px-3.5 py-1.5 rounded-xl bg-artisan-terracotta flex items-center space-x-1.5 rtl:space-x-reverse text-white shadow-md">
+              <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
+              <span className="font-serif font-extrabold text-lg tracking-tight whitespace-nowrap">Fi Byti</span>
             </div>
-            <span className="font-serif text-xl font-bold text-white">{t('appName')}</span>
+            <div>
+              <span className="font-serif font-bold text-xl tracking-tight text-white block">
+                في بيتي
+              </span>
+              <p className="text-[10px] text-artisan-sand/60 font-medium tracking-wide">{t('tagline')}</p>
+            </div>
           </div>
+
           <p className="text-xs text-artisan-sand/70 dark:text-slate-400 leading-relaxed">
             {t('heroSubtitle')}
           </p>
