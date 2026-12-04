@@ -405,22 +405,22 @@ export default function BuyerOrdersPage() {
                 <span className="text-gray-500 dark:text-slate-400 text-[11px]">Artisan Studio: {getStoreName(reviewingItem.shipment, lang)}</span>
               </div>
 
-              {/* Star Rating Options (4 to 5 Stars) */}
+              {/* Star Rating Options (1.0 to 5.0 Stars in 0.5 increments) */}
               <div>
                 <label className="block font-bold mb-2">{t('starRatingLabel')}</label>
-                <div className="flex items-center space-x-3 rtl:space-x-reverse">
-                  {[5, 4.5, 4].map((starVal) => (
+                <div className="flex flex-wrap items-center gap-2">
+                  {[5, 4.5, 4, 3.5, 3, 2.5, 2, 1.5, 1].map((starVal) => (
                     <button
                       type="button"
                       key={starVal}
                       onClick={() => setReviewRating(starVal)}
-                      className={`px-3 py-2 rounded-xl border font-bold flex items-center space-x-1 rtl:space-x-reverse transition ${
+                      className={`px-2.5 py-1.5 rounded-xl border text-xs font-bold flex items-center space-x-1 rtl:space-x-reverse transition ${
                         reviewRating === starVal
                           ? 'bg-amber-500 text-slate-950 border-amber-500 shadow-sm'
-                          : 'bg-artisan-sand dark:bg-slate-800 text-gray-700 dark:text-slate-300'
+                          : 'bg-artisan-sand dark:bg-slate-800 text-gray-700 dark:text-slate-300 hover:bg-amber-200'
                       }`}
                     >
-                      <Star className="w-4 h-4 fill-slate-950" />
+                      <Star className="w-3.5 h-3.5 fill-slate-950" />
                       <span>{starVal} ⭐</span>
                     </button>
                   ))}
