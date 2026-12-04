@@ -2,7 +2,7 @@
  * Client-Side API Mock Interceptor for GitHub Pages Deployment
  * Synchronously handles all /api/ endpoints directly on client-side state
  * featuring standardized passwords (Admin@123, Seller@123, Buyer@123),
- * 32 Artisan Sellers, 187 UNIQUE Products (Wood, Metal, Leather),
+ * 32 Artisan Sellers, EXACTLY 187 UNIQUE Products (Wood, Metal, Leather),
  * 13 Buyer Accounts, 35+ Purchased Orders with approved sellers isolation,
  * and 4.0 - 5.0 Star Product Reviews.
  */
@@ -121,7 +121,11 @@ function generateDataset() {
 
   let prodCounter = 1;
   approvedSellersList.forEach((sp, sIdx) => {
-    for (let p = 0; p < 6; p++) {
+    // 27 approved sellers get 6 products (27 x 6 = 162)
+    // 1 approved seller gets 25 products (162 + 25 = EXACTLY 187 PRODUCTS!)
+    const productsToCreate = (sIdx === approvedSellersList.length - 1) ? 25 : 6;
+
+    for (let p = 0; p < productsToCreate; p++) {
       const matObj = MATERIAL_TYPES[(sIdx + p) % MATERIAL_TYPES.length];
       const name_en = `Egyptian ${matObj.en} Handcrafted ${p % 2 === 0 ? 'Decor Vessel' : 'Heritage Craft'} #${prodCounter}`;
       const name_ar = `حرفة ${matObj.ar} مصرية يدوية #${prodCounter}`;
@@ -290,21 +294,21 @@ function generateDataset() {
 const INITIAL_DB = generateDataset();
 
 function getDb() {
-  const saved = localStorage.getItem('fibyti_ghpages_db_v12');
+  const saved = localStorage.getItem('fibyti_ghpages_db_v13');
   if (!saved) {
-    localStorage.setItem('fibyti_ghpages_db_v12', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v13', JSON.stringify(INITIAL_DB));
     return INITIAL_DB;
   }
   try {
     return JSON.parse(saved);
   } catch (e) {
-    localStorage.setItem('fibyti_ghpages_db_v12', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v13', JSON.stringify(INITIAL_DB));
     return INITIAL_DB;
   }
 }
 
 function saveDb(db) {
-  localStorage.setItem('fibyti_ghpages_db_v12', JSON.stringify(db));
+  localStorage.setItem('fibyti_ghpages_db_v13', JSON.stringify(db));
 }
 
 // Intercept window.fetch for /api
@@ -373,7 +377,7 @@ function handleMockRequest(url, config = {}) {
 
   // Reset Demo Endpoint
   if (url.includes('/api/reset-demo')) {
-    localStorage.setItem('fibyti_ghpages_db_v12', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v13', JSON.stringify(INITIAL_DB));
     return { status: 200, body: { message: 'Demo data reset successfully.' } };
   }
 
