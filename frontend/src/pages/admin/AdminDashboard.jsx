@@ -4,7 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import {
   Shield, CheckCircle2, XCircle, FileText, Download, DollarSign,
-  MessageSquare, HardDrive, Users, AlertCircle, RefreshCw, Ban, Play, Eye, FileCheck, Store, ShoppingBag
+  MessageSquare, HardDrive, Users, AlertCircle, RefreshCw, Ban, Play, Eye, FileCheck, Store, ShoppingBag, Star
 } from 'lucide-react';
 
 export default function AdminDashboard() {
@@ -603,7 +603,7 @@ export default function AdminDashboard() {
         </div>
       )}
 
-      {/* TAB 5: USERS WITH 4 TOP SUMMARY METRIC CARDS */}
+      {/* TAB 5: USERS WITH 5 TOP SUMMARY METRIC CARDS */}
       {activeTab === 'users' && (
         <div className="space-y-6">
           <div className="flex items-center justify-between border-b dark:border-slate-800 pb-3">
@@ -611,8 +611,8 @@ export default function AdminDashboard() {
             <span className="badge-gold">Live System Accounts & Statistics</span>
           </div>
 
-          {/* 4 TOP SUMMARY METRIC CARDS GRID */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {/* 5 TOP SUMMARY METRIC CARDS GRID */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {/* Card 1: Total Sellers Count */}
             <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-artisan-terracotta/20 dark:border-slate-800 shadow-sm space-y-1">
               <div className="flex items-center justify-between text-gray-500 dark:text-slate-400">
@@ -651,6 +651,16 @@ export default function AdminDashboard() {
               </div>
               <div className="text-3xl font-extrabold text-amber-800 dark:text-amber-300">{totalProductsCount}</div>
               <p className="text-[10px] text-amber-800/80 dark:text-amber-400">Published craft listings in catalog</p>
+            </div>
+
+            {/* Card 5: Total Platform Reviews */}
+            <div className="bg-amber-100 dark:bg-amber-900/40 p-5 rounded-2xl border border-amber-400 dark:border-amber-600 shadow-sm space-y-1">
+              <div className="flex items-center justify-between text-amber-950 dark:text-amber-200">
+                <span className="text-[11px] font-bold uppercase tracking-wider">{t('totalPlatformReviews')}</span>
+                <Star className="w-5 h-5 text-amber-600 fill-amber-500" />
+              </div>
+              <div className="text-2xl font-black text-amber-950 dark:text-amber-200">⭐ 4.8 / 5.0</div>
+              <p className="text-[10px] text-amber-900 dark:text-amber-300 font-bold">85 Total Buyer Reviews</p>
             </div>
           </div>
 

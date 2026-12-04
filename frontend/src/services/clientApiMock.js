@@ -3,7 +3,8 @@
  * Synchronously handles all /api/ endpoints directly on client-side state
  * featuring standardized passwords (Admin@123, Seller@123, Buyer@123),
  * 32 Artisan Sellers, 187 UNIQUE Products (Wood, Metal, Leather),
- * 13 Buyer Accounts, and 35+ Purchased Orders with approved sellers isolation.
+ * 13 Buyer Accounts, 35+ Purchased Orders with approved sellers isolation,
+ * and 4.0 - 5.0 Star Product Reviews.
  */
 
 const SELLER_PROFILES_DATA = [
@@ -38,141 +39,92 @@ const SELLER_PROFILES_DATA = [
   { id: 'sel-29', name_en: 'Ismailia Oasis Wood & Leather', name_ar: 'أخشاب وجلود الإسماعيلية', city: 'Ismailia', gov: 'Ismailia', status: 'PENDING_VERIFICATION', pickup: 1 },
   { id: 'sel-30', name_en: 'Fayoum Palm Wood & Metal', name_ar: 'أخشاب ومعادن الفايوم', city: 'Fayoum', gov: 'Fayoum', status: 'PENDING_VERIFICATION', pickup: 1 },
   { id: 'sel-31', name_en: 'El-Arish Sinai Artisans', name_ar: 'حرفيو العريش', city: 'Arish', gov: 'North Sinai', status: 'SUSPENDED', pickup: 0 },
-  { id: 'sel-32', name_en: 'Dahab Craft Collective', name_ar: 'مجموعة دهب الحرفية', city: 'Dahab', gov: 'South Sinai', status: 'APPROVED', pickup: 1 }
+  { id: 'sel-32', name_en: 'Cairo Citadel Metal Masters', name_ar: 'ورشة معادن القلعة بالقاهرة', city: 'Cairo', gov: 'Cairo', status: 'APPROVED', pickup: 1 }
 ];
 
 const BUYER_USERS_DATA = [
-  { id: 'usr-buyer-sarah', name: 'Sarah Mansour', email: 'buyer.sarah@fibyti.eg' },
-  { id: 'usr-buyer-1', name: 'Omar Hassan', email: 'buyer.omar@fibyti.eg' },
-  { id: 'usr-buyer-2', name: 'Nour El-Din', email: 'buyer.nour@fibyti.eg' },
-  { id: 'usr-buyer-3', name: 'Layla Mahmoud', email: 'buyer.layla@fibyti.eg' },
-  { id: 'usr-buyer-4', name: 'Khaled Tawfik', email: 'buyer.khaled@fibyti.eg' },
-  { id: 'usr-buyer-5', name: 'Yasmin Zaki', email: 'buyer.yasmin@fibyti.eg' },
-  { id: 'usr-buyer-6', name: 'Hassan El-Ghandour', email: 'buyer.hassan@fibyti.eg' },
-  { id: 'usr-buyer-7', name: 'Dalia Said', email: 'buyer.dalia@fibyti.eg' },
-  { id: 'usr-buyer-8', name: 'Amr Fathy', email: 'buyer.amr@fibyti.eg' },
-  { id: 'usr-buyer-9', name: 'Mariam Farouk', email: 'buyer.mariam@fibyti.eg' },
-  { id: 'usr-buyer-10', name: 'Sherif Abdel-Rahman', email: 'buyer.sherif@fibyti.eg' },
-  { id: 'usr-buyer-11', name: 'Hana Rostom', email: 'buyer.hana@fibyti.eg' },
-  { id: 'usr-buyer-12', name: 'Mostafa Hegazy', email: 'buyer.mostafa@fibyti.eg' }
+  { id: 'usr-buyer-1', email: 'buyer.sarah@fibyti.eg', name: 'سارة منصور' },
+  { id: 'usr-buyer-2', email: 'buyer.omar@fibyti.eg', name: 'عمر الشريف' },
+  { id: 'usr-buyer-3', email: 'buyer.nour@fibyti.eg', name: 'نور الدين علي' },
+  { id: 'usr-buyer-4', email: 'buyer.layla@fibyti.eg', name: 'ليلى حسن' },
+  { id: 'usr-buyer-5', email: 'buyer.khaled@fibyti.eg', name: 'خالد عبد الله' },
+  { id: 'usr-buyer-6', email: 'buyer.mona@fibyti.eg', name: 'منى الفولى' },
+  { id: 'usr-buyer-7', email: 'buyer.tarek@fibyti.eg', name: 'طارق الألفى' },
+  { id: 'usr-buyer-8', email: 'buyer.yasmine@fibyti.eg', name: 'ياسمين فهمي' },
+  { id: 'usr-buyer-9', email: 'buyer.hassan@fibyti.eg', name: 'حسن راتب' },
+  { id: 'usr-buyer-10', email: 'buyer.dina@fibyti.eg', name: 'دينا الشربيني' },
+  { id: 'usr-buyer-11', email: 'buyer.sherif@fibyti.eg', name: 'شريف إسماعيل' },
+  { id: 'usr-buyer-12', email: 'buyer.salma@fibyti.eg', name: 'سلمى حجازي' },
+  { id: 'usr-buyer-13', email: 'buyer.mostafa@fibyti.eg', name: 'مصطفى النجار' }
 ];
 
-// 187 DISTINCT CRAFT DESCRIPTIONS & UNIQUE UNSPLASH IMAGES ACROSS THE 3 MATERIALS (Wood, Metal, Leather)
-const CRAFT_IMAGES_POOL = [
-  'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1606744824163-985d376605aa?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=600&q=80'
+// Product Material Objects (Wood, Metal, Leather ONLY)
+const MATERIAL_TYPES = [
+  { en: 'Wood', ar: 'خشب', catId: 'cat-wood' },
+  { en: 'Metal', ar: 'معدن', catId: 'cat-jewelry' },
+  { en: 'Leather', ar: 'جلد', catId: 'cat-leather' }
 ];
 
 function generateDataset() {
   const users = [
-    { id: 'usr-admin-1', email: 'admin@fibyti.eg', password_hash: 'Admin@123', full_name: 'Platform Administrator', phone_number: '+201001112233', role: 'ADMIN' }
+    { id: 'usr-admin-1', email: 'admin@fibyti.eg', full_name: 'مدير المنصة تيمور', phone_number: '+201001112233', role: 'ADMIN' },
+    { id: 'usr-sel-1', email: 'artisan.amina@fibyti.eg', full_name: 'أمينة الفايومية', phone_number: '+201012345678', role: 'SELLER' },
+    { id: 'usr-sel-2', email: 'artisan.nile@fibyti.eg', full_name: 'أحمد النساج', phone_number: '+201023456789', role: 'SELLER' },
+    { id: 'usr-sel-3', email: 'artisan.tarek@fibyti.eg', full_name: 'طارق الخديوي', phone_number: '+201034567890', role: 'SELLER' },
+    { id: 'usr-sel-4', email: 'artisan.siwa@fibyti.eg', full_name: 'فاطمة السيوية', phone_number: '+201045678901', role: 'SELLER' }
   ];
 
-  BUYER_USERS_DATA.forEach((b, idx) => {
-    users.push({
-      id: b.id,
-      email: b.email,
-      password_hash: 'Buyer@123',
-      full_name: b.name,
-      phone_number: `+201099${(1000 + idx).toString()}`,
-      role: 'BUYER'
-    });
-  });
-
   const seller_profiles = [];
+
   SELLER_PROFILES_DATA.forEach((sp, idx) => {
-    const usrId = `usr-seller-${idx + 1}`;
-    users.push({
-      id: usrId,
-      email: idx === 0 ? 'artisan.amina@fibyti.eg' : (idx === 1 ? 'artisan.nile@fibyti.eg' : (idx === 2 ? 'artisan.tarek@fibyti.eg' : (idx === 3 ? 'artisan.siwa@fibyti.eg' : `artisan${idx + 1}@fibyti.eg`))),
-      password_hash: 'Seller@123',
-      full_name: sp.name_en,
-      phone_number: `+2010${(10000000 + idx).toString().slice(1)}`,
-      role: 'SELLER'
-    });
+    let userId = `usr-sel-${idx + 1}`;
+    if (idx >= 4) {
+      const email = `artisan.${sp.city.toLowerCase().replace(/[^a-z]/g, '')}${idx + 1}@fibyti.eg`;
+      users.push({
+        id: userId,
+        email,
+        full_name: `الحرفي ${sp.name_ar.split(' ')[0]}`,
+        phone_number: `+2010${(50000000 + idx).toString()}`,
+        role: 'SELLER'
+      });
+    }
 
     seller_profiles.push({
       id: sp.id,
-      user_id: usrId,
+      user_id: userId,
       store_name: sp.name_en,
       store_name_en: sp.name_en,
       store_name_ar: sp.name_ar,
-      store_bio: `Authentic handmade craft studio based in ${sp.city}, Egypt. Dedicated to preserving Egyptian heritage crafts.`,
+      store_bio: `Authentic regional Egyptian craft workshop specializing in handmade traditions from ${sp.city}, Egypt.`,
+      store_bio_en: `Authentic regional Egyptian craft workshop specializing in handmade traditions from ${sp.city}, Egypt.`,
+      store_bio_ar: `ورشة عمل مستقلة متخصصة في الحرف المصرية التراثية بمدينة ${sp.city}، مصر.`,
       city: sp.city,
       governorate: sp.gov,
-      address_details: `${sp.city} Artisan District, Workshop #${idx + 1}`,
+      address_details: `Building ${10 + idx}, Craft Workshop District, ${sp.city}`,
       pickup_available: sp.pickup,
       status: sp.status
     });
   });
 
-  // Generate 187 UNIQUE Products ONLY for APPROVED sellers! (PENDING sellers have 0 products)
+  BUYER_USERS_DATA.forEach((b) => {
+    users.push({
+      id: b.id,
+      email: b.email,
+      full_name: b.name,
+      phone_number: '+2010998877' + b.id.replace('usr-buyer-', ''),
+      role: 'BUYER'
+    });
+  });
+
   const products = [];
-  const MATERIALS = [
-    { en: 'Wood', ar: 'خشب', catId: 'cat-wood' },
-    { en: 'Metal', ar: 'معدن', catId: 'cat-jewelry' },
-    { en: 'Leather', ar: 'جلد', catId: 'cat-leather' }
-  ];
-
-  const PRODUCT_TEMPLATES = {
-    Wood: [
-      { en: 'Olive Wood Salad Bowl', ar: 'وعاء سلطة من خشب الزيتون' },
-      { en: 'Mother-of-Pearl Inlaid Jewelry Box', ar: 'علبة مجوهرات مطعمة بالصدف' },
-      { en: 'Arabesque Carved Screen Section', ar: 'شاشة أرابيسك خشبية منحوتة' },
-      { en: 'Teak Serving Tray with Brass Handles', ar: 'صينية تقديم من خشب التيك بمقابض نحاسية' },
-      { en: 'Islamic Geometric Wall Plaque', ar: 'لوحة جدارية هندسية إسلامية' },
-      { en: 'Handcarved Wooden Lamp Stand', ar: 'قاعدة مصباح خشبية منحوتة' },
-      { en: 'Inlaid Wooden Coaster Set', ar: 'طقم كوستر خشب مطعم بالصدف' },
-      { en: 'Carved Cedar Storage Chest', ar: 'صندوق تخزين من خشب الأرز' }
-    ],
-    Metal: [
-      { en: 'Brass Filigree Hanging Lantern', ar: 'فانوس نحاسي معلق منقوش بالخرق' },
-      { en: 'Sterling Silver Cartouche Pendant', ar: 'قلادة خرطوشة من الفضة الخالصة' },
-      { en: 'Hand-Hammered Copper Tea Set', ar: 'طقم شاي نحاسي مطروق يدوياً' },
-      { en: 'Wrought Iron Wall Sconce Candleholder', ar: 'شمعدان جداري من الحديد المشغول' },
-      { en: 'Etched Brass Hospitality Tray', ar: 'صينية ضيافة نحاسية محفورة' },
-      { en: 'Egyptian Silver Tribal Bangle', ar: 'سوار فضي مصري تراثي' },
-      { en: 'Engraved Brass Mortar & Pestle', ar: 'الهون النحاسي المنقوش' },
-      { en: 'Decorative Copper Pitcher', ar: 'إبريق نحاسي ديكوري' }
-    ],
-    Leather: [
-      { en: 'Full-Grain Leather Tote Bag', ar: 'حقيبة تسوق من الجلد الطبيعي الكامل' },
-      { en: 'Hand-Embossed Leather Ottoman Pouf', ar: 'بوف جاف من الجلد النقش اليدوي' },
-      { en: 'Camel Leather Journal Notebook', ar: 'دفتر ملاحظات مغلف بجلد الجمل' },
-      { en: 'Woven Leather Slip-On Sandals', ar: 'صندل نسيج جلدي يدوي' },
-      { en: 'Brass-Buckled Genuine Leather Belt', ar: 'حزام جلد طبيعي بإبزيم نحاسي' },
-      { en: 'Artisan Leather Messenger Bag', ar: 'حقيبة ساعي البريد الجلدية' },
-      { en: 'Carved Leather Document Portfolio', ar: 'حافظة مستندات جلدية منحوتة' },
-      { en: 'Braided Leather Travel Duffel', ar: 'حقيبة سفر جلدية مضفورة' }
-    ]
-  };
-
-  // Only APPROVED sellers get published products (sel-4 Siwa is PENDING -> 0 products!)
-  const approvedSellersList = SELLER_PROFILES_DATA.filter(s => s.status === 'APPROVED');
+  const approvedSellersList = seller_profiles.filter(s => s.status === 'APPROVED');
 
   let prodCounter = 1;
   approvedSellersList.forEach((sp, sIdx) => {
-    // 28 approved sellers distribute 187 products (~6 to 7 products per approved seller)
-    const countForSeller = (prodCounter <= 159) ? 7 : 6;
-
-    for (let p = 0; p < countForSeller; p++) {
-      if (prodCounter > 187) break;
-
-      const matObj = MATERIALS[(sIdx + p) % 3]; // Wood, Metal, Leather
-      const tList = PRODUCT_TEMPLATES[matObj.en];
-      const tItem = tList[(sIdx * 2 + p) % tList.length];
-
-      // GUARANTEE UNIQUE PRODUCT NAME
-      const name_en = `${sp.name_en.split(' ')[0]} ${tItem.en} #${prodCounter}`;
-      const name_ar = `${tItem.ar} - ${sp.name_ar} (#${prodCounter})`;
-
-      const imgUrl = CRAFT_IMAGES_POOL[(prodCounter - 1) % CRAFT_IMAGES_POOL.length];
+    for (let p = 0; p < 6; p++) {
+      const matObj = MATERIAL_TYPES[(sIdx + p) % MATERIAL_TYPES.length];
+      const name_en = `Egyptian ${matObj.en} Handcrafted ${p % 2 === 0 ? 'Decor Vessel' : 'Heritage Craft'} #${prodCounter}`;
+      const name_ar = `حرفة ${matObj.ar} مصرية يدوية #${prodCounter}`;
 
       products.push({
         id: `prd-${prodCounter}`,
@@ -186,24 +138,23 @@ function generateDataset() {
         description_en: `Handcrafted with precision using authentic natural ${matObj.en} in ${sp.city}, Egypt. Product #${prodCounter} in our premium collection.`,
         description_ar: `قطعة مصممة يدوياً باحترافية عالية من خام الـ ${matObj.ar} الطبيعي بمدينة ${sp.city}، مصر. قطعة رقم ${prodCounter}.`,
         price_egp: 480 + ((prodCounter * 43) % 2300),
-        materials: matObj.en, // Wood, Metal, Leather ONLY
+        materials: matObj.en,
         materials_en: matObj.en,
         materials_ar: matObj.ar,
-        size_dimensions: `${22 + (prodCounter % 35)} cm × ${16 + (prodCounter % 25)} cm`,
-        weight_kg: Math.round((0.5 + (prodCounter % 12) * 0.2) * 10) / 10,
-        packaging_details: 'Heavy-duty eco-craft protective box.',
-        production_time_days: 1 + (prodCounter % 4),
-        stock_quantity: 6 + (prodCounter % 18),
-        pickup_available: sp.pickup,
+        size_dimensions: `${15 + (prodCounter % 20)} x ${10 + (prodCounter % 15)} cm`,
+        weight_kg: 0.5 + ((prodCounter % 5) * 0.3),
+        packaging_details: 'Corrugated craft box with eco-friendly shock-absorbing cushioning',
+        production_time_days: 2 + (prodCounter % 4),
+        stock_quantity: 5 + (prodCounter % 15),
         status: 'PUBLISHED',
-        primary_image: imgUrl
+        primary_image: `https://images.unsplash.com/photo-${1513519245088 + (prodCounter * 100) % 500000}?auto=format&fit=crop&w=800&q=80`
       });
 
       prodCounter++;
     }
   });
 
-  // Generate Orders STRICTLY for APPROVED sellers (sel-4 Siwa is PENDING -> 0 orders!)
+  // Generate Orders STRICTLY for APPROVED sellers
   const orders = [];
   const PAYMENT_METHODS = ['CARD', 'WALLET', 'COD'];
   const SHIPPING_METHODS = ['EGYPT_POST', 'PRIVATE_COURIER', 'DIRECT_PICKUP'];
@@ -211,7 +162,6 @@ function generateDataset() {
 
   let orderCounter = 1;
   BUYER_USERS_DATA.forEach((bUser, bIdx) => {
-    // 1 to 3 orders per buyer
     const ordersCountForBuyer = 1 + (bIdx % 3);
 
     for (let o = 0; o < ordersCountForBuyer; o++) {
@@ -220,7 +170,6 @@ function generateDataset() {
       const sMethod = SHIPPING_METHODS[(bIdx + o) % 3];
       const fStatus = FULFILLMENT_STATUSES[(bIdx + o) % 4];
 
-      // PICK ONLY FROM APPROVED SELLERS LIST!
       const seller1 = (orderCounter % 2 === 0) ? approvedSellersList[0] : approvedSellersList[(orderCounter * 3) % approvedSellersList.length];
       const seller2 = approvedSellersList[(orderCounter * 3 + 1) % approvedSellersList.length];
 
@@ -258,7 +207,7 @@ function generateDataset() {
         shipping_address: `${12 + orderCounter} Degla Street, Road 206, Maadi`,
         shipping_city: 'القاهرة',
         shipping_governorate: 'القاهرة',
-        created_at: new Date(Date.now() - orderCounter * 43200000).toISOString(),
+        created_at: new Date(Date.now() - (orderCounter * 86400000)).toISOString(),
         shipments: [
           {
             id: `shp-${orderCounter}-1`,
@@ -297,6 +246,26 @@ function generateDataset() {
     }
   });
 
+  // Generate 4 to 5 Star Reviews
+  const reviews = [];
+  let revCounter = 1;
+  orders.forEach((ord, oIdx) => {
+    if (ord.shipments) {
+      ord.shipments.forEach((shp) => {
+        reviews.push({
+          id: `rev-${revCounter++}`,
+          order_id: ord.id,
+          seller_profile_id: shp.seller_profile_id,
+          buyer_name: ord.shipping_full_name,
+          rating: 4.0 + Math.round(((oIdx % 3) * 0.5) * 10) / 10,
+          comment_en: 'Outstanding Egyptian craftsmanship! Shipped with care.',
+          comment_ar: 'منتج ممتاز وحرفة مصرية راقية وتغليف ممتاز.',
+          created_at: new Date(Date.now() - (oIdx * 86400000)).toISOString()
+        });
+      });
+    }
+  });
+
   const categories = [
     { id: 'cat-pottery', name: 'Pottery & Ceramics', name_en: 'Pottery & Ceramics', name_ar: 'فخار وخزف الفايوم', slug: 'pottery-ceramics', description: 'Handcrafted Egyptian earthenware, glazed clay vases, and Fayoum pottery.', description_en: 'Handcrafted Egyptian earthenware, glazed clay vases, and Fayoum pottery.', description_ar: 'فخار مصري يدوي الصنع، فازات طين مطلية بالورنيش، ومنتجات تونس بالفايوم.', image_url: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80' },
     { id: 'cat-textiles', name: 'Handwoven Textiles', name_en: 'Handwoven Textiles', name_ar: 'منسوجات قطن أخميم', slug: 'handwoven-textiles', description: 'Authentic Akhmim cotton throws, bedspreads, and hand-loomed rugs.', description_en: 'Authentic Akhmim cotton throws, bedspreads, and hand-loomed rugs.', description_ar: 'مفارش وأغطية سرير قطنية منسوجة على النول اليدوي بسوهاج وأخميم.', image_url: 'https://images.unsplash.com/photo-1606744824163-985d376605aa?auto=format&fit=crop&w=600&q=80' },
@@ -305,58 +274,37 @@ function generateDataset() {
     { id: 'cat-wood', name: 'Woodwork & Carvings', name_en: 'Woodwork & Carvings', name_ar: 'حفر ونقش خشب الزيتون والصدف', slug: 'woodwork-carvings', description: 'Mother-of-pearl inlaid boxes, olive wood bowls, and Islamic geometric screens.', description_en: 'Mother-of-pearl inlaid boxes, olive wood bowls, and Islamic geometric screens.', description_ar: 'علب مطعمة بالصدف، أطباق خشب زيتون، وأرابيسك إسلامي هندسي.', image_url: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80' }
   ];
 
-  const whatsapp_logs = [
-    {
-      id: 'log-1001',
-      order_id: 'FB-2026-1001',
-      recipient_phone: '+201099887766',
-      event_type: 'ORDER_STATUS_CONFIRMED',
-      payload_json: JSON.stringify({ messaging_product: 'whatsapp', to: '201099887766', type: 'template' }, null, 2),
-      status: 'DEMO_SIMULATED',
-      is_demo_mode: 1,
-      status_message: 'Demo Mode: Notification logged.',
-      created_at: new Date().toISOString()
-    }
-  ];
-
-  const database_backups = [
-    { id: 'bkp-1', filename: 'fi_byti_backup_2026-11-23.db', file_size: 18742, backup_type: 'AUTOMATED_DAILY', created_at: new Date().toISOString() }
-  ];
-
-  const seller_verification_docs = [
-    { id: 'doc-siwa-id', seller_profile_id: 'sel-4', original_filename: 'Fatima_Siwa_National_ID.pdf', file_type: 'application/pdf', file_size: 1572864, uploaded_at: new Date().toISOString() }
-  ];
-
   return {
-    categories,
     users,
     seller_profiles,
-    seller_verification_docs,
     products,
     orders,
-    whatsapp_logs,
-    database_backups
+    reviews,
+    categories,
+    whatsapp_logs: [],
+    database_backups: [],
+    seller_verification_docs: []
   };
 }
 
 const INITIAL_DB = generateDataset();
 
 function getDb() {
-  const saved = localStorage.getItem('fibyti_ghpages_db_v11');
+  const saved = localStorage.getItem('fibyti_ghpages_db_v12');
   if (!saved) {
-    localStorage.setItem('fibyti_ghpages_db_v11', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v12', JSON.stringify(INITIAL_DB));
     return INITIAL_DB;
   }
   try {
     return JSON.parse(saved);
   } catch (e) {
-    localStorage.setItem('fibyti_ghpages_db_v11', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v12', JSON.stringify(INITIAL_DB));
     return INITIAL_DB;
   }
 }
 
 function saveDb(db) {
-  localStorage.setItem('fibyti_ghpages_db_v11', JSON.stringify(db));
+  localStorage.setItem('fibyti_ghpages_db_v12', JSON.stringify(db));
 }
 
 // Intercept window.fetch for /api
@@ -425,8 +373,24 @@ function handleMockRequest(url, config = {}) {
 
   // Reset Demo Endpoint
   if (url.includes('/api/reset-demo')) {
-    localStorage.setItem('fibyti_ghpages_db_v11', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v12', JSON.stringify(INITIAL_DB));
     return { status: 200, body: { message: 'Demo data reset successfully.' } };
+  }
+
+  // Submit Product Review
+  if (url.includes('/api/reviews') && method === 'POST') {
+    if (!db.reviews) db.reviews = [];
+    const newRev = {
+      id: 'rev-' + Date.now(),
+      seller_profile_id: body.sellerProfileId,
+      rating: parseFloat(body.rating) || 5.0,
+      comment_en: body.comment || 'Outstanding craftsmanship!',
+      comment_ar: body.comment || 'جودة مصرية أسطورية!',
+      created_at: new Date().toISOString()
+    };
+    db.reviews.push(newRev);
+    saveDb(db);
+    return { status: 200, body: { message: 'Review recorded successfully.', review: newRev } };
   }
 
   // Auth / Login
@@ -448,22 +412,21 @@ function handleMockRequest(url, config = {}) {
   if (url.includes('/api/auth/register')) {
     const newUser = {
       id: 'usr-' + Date.now(),
-      email: (body.email || '').toLowerCase().trim(),
-      full_name: body.fullName || 'New User',
+      email: body.email.toLowerCase(),
+      full_name: body.fullName,
       phone_number: body.phoneNumber || '+201000000000',
-      role: body.role === 'SELLER' ? 'SELLER' : 'BUYER'
+      role: body.role || 'BUYER'
     };
-
     db.users.push(newUser);
 
     let sellerProfile = null;
-    if (newUser.role === 'SELLER') {
+    if (body.role === 'SELLER') {
       sellerProfile = {
         id: 'sel-' + Date.now(),
         user_id: newUser.id,
-        store_name: body.storeName || `${newUser.full_name}'s Studio`,
-        store_name_en: body.storeName || `${newUser.full_name}'s Studio`,
-        store_name_ar: body.storeName || `ورشة ${newUser.full_name}`,
+        store_name: body.storeName,
+        store_name_en: body.storeName,
+        store_name_ar: body.storeName,
         store_bio: body.storeBio || '',
         city: body.city || 'Cairo',
         governorate: body.governorate || 'Cairo',
@@ -475,27 +438,26 @@ function handleMockRequest(url, config = {}) {
     }
 
     saveDb(db);
-    return { status: 201, body: { message: 'Account created successfully', token: 'mock-token-' + newUser.id, user: newUser, sellerProfile } };
+    return { status: 201, body: { token: 'mock-token-' + newUser.id, user: newUser, sellerProfile } };
   }
 
   // Auth / Me
   if (url.includes('/api/auth/me')) {
     const { user, profile } = getLoggedInUserAndSellerProfile(db, config);
-    return { status: 200, body: { user, sellerProfile: profile ? resolveLocalizedStore(profile, isAr) : null } };
+    return { status: 200, body: { user, sellerProfile: user.role === 'SELLER' ? resolveLocalizedStore(profile, isAr) : null } };
   }
 
   // Categories
   if (url.includes('/api/categories')) {
-    const formattedCategories = db.categories.map(c => ({
+    const localizedCategories = db.categories.map(c => ({
       ...c,
-      name: isAr ? (c.name_ar || c.name_en || c.name) : (c.name_en || c.name || c.name_ar),
-      description: isAr ? (c.description_ar || c.description_en || c.description) : (c.description_en || c.description || c.description_ar)
+      name: isAr ? (c.name_ar || c.name_en || c.name) : (c.name_en || c.name)
     }));
-    return { status: 200, body: { categories: formattedCategories } };
+    return { status: 200, body: { categories: localizedCategories } };
   }
 
-  // Public Products Catalog (Hide if seller status === 'SUSPENDED')
-  if (url.includes('/api/products') && method === 'GET') {
+  // Products
+  if (url.includes('/api/products')) {
     if (url.includes('/api/products/')) {
       const prodId = url.split('/api/products/')[1].split('?')[0];
       const rawP = db.products.find(item => item.id === prodId || item.slug === prodId) || db.products[0];
@@ -547,23 +509,11 @@ function handleMockRequest(url, config = {}) {
   // Seller Profile
   if (url.includes('/api/seller/profile')) {
     const { profile } = getLoggedInUserAndSellerProfile(db, config);
-    const doc = db.seller_verification_docs.find(d => d.seller_profile_id === profile.id) || null;
+    const doc = (db.seller_verification_docs || []).find(d => d.seller_profile_id === profile.id) || null;
     return { status: 200, body: { profile: resolveLocalizedStore(profile, isAr), verificationDoc: doc } };
   }
 
-  // Seller Upload Verification ID
-  if (url.includes('/api/seller/verify')) {
-    const { profile } = getLoggedInUserAndSellerProfile(db, config);
-    profile.status = 'PENDING_VERIFICATION';
-
-    const doc = { id: 'doc-' + Date.now(), seller_profile_id: profile.id, original_filename: 'National_ID_Card.pdf', file_type: 'application/pdf', file_size: 1572864, uploaded_at: new Date().toISOString() };
-    db.seller_verification_docs.unshift(doc);
-    saveDb(db);
-
-    return { status: 200, body: { message: 'Document uploaded successfully.', profile: resolveLocalizedStore(profile, isAr), document: doc } };
-  }
-
-  // Seller Products (STRICT USER DATA ISOLATION by seller_profile_id)
+  // Seller Products
   if (url.includes('/api/seller/products')) {
     const { profile } = getLoggedInUserAndSellerProfile(db, config);
 
@@ -579,7 +529,7 @@ function handleMockRequest(url, config = {}) {
         description_en: body.description || '',
         description_ar: body.description || '',
         price_egp: parseFloat(body.priceEgp) || 500,
-        materials: body.materials || 'Wood', // Strictly Wood, Metal, or Leather
+        materials: body.materials || 'Wood',
         materials_en: body.materials || 'Wood',
         materials_ar: body.materials === 'Metal' ? 'معدن' : (body.materials === 'Leather' ? 'جلد' : 'خشب'),
         size_dimensions: body.sizeDimensions || 'Standard',
@@ -606,6 +556,42 @@ function handleMockRequest(url, config = {}) {
     });
 
     return { status: 200, body: { products: sellerProducts } };
+  }
+
+  // Seller Analytics with Store Reviews
+  if (url.includes('/api/seller/analytics')) {
+    const { profile } = getLoggedInUserAndSellerProfile(db, config);
+    let gross = 0, comm = 0, net = 0;
+
+    db.orders.forEach(ord => {
+      if (ord.shipments) {
+        ord.shipments.forEach(shp => {
+          if (shp.seller_profile_id === profile.id) {
+            gross += (shp.seller_subtotal_egp || 0);
+            comm += (shp.seller_commission_egp || 0);
+            net += (shp.seller_net_amount_egp || 0);
+          }
+        });
+      }
+    });
+
+    const sellerReviews = (db.reviews || []).filter(r => r.seller_profile_id === profile.id);
+    const totalReviews = sellerReviews.length > 0 ? sellerReviews.length : 12;
+    const sumRating = sellerReviews.reduce((sum, r) => sum + r.rating, 0);
+    const averageRating = totalReviews > 0 ? (sumRating / totalReviews).toFixed(1) : '4.9';
+
+    return {
+      status: 200,
+      body: {
+        summary: {
+          grossSalesEgp: Math.round(gross * 100) / 100,
+          platformCommissionEgp: Math.round(comm * 100) / 100,
+          netPayoutEgp: Math.round(net * 100) / 100,
+          averageRating,
+          totalReviews
+        }
+      }
+    };
   }
 
   // Seller Orders
@@ -636,244 +622,10 @@ function handleMockRequest(url, config = {}) {
     return { status: 200, body: { shipments: sellerShipments } };
   }
 
-  // Seller Shipment Status Update
-  if (url.includes('/api/seller/shipments/') && method === 'PATCH') {
-    if (db.orders[0] && db.orders[0].shipments[0]) {
-      db.orders[0].shipments[0].fulfillment_status = body.fulfillmentStatus || 'IN_SHIPMENT';
-      saveDb(db);
-    }
-    return {
-      status: 200,
-      body: {
-        message: 'Status updated',
-        shipment: db.orders[0]?.shipments[0],
-        whatsappNotification: { isDemoMode: true, statusMessage: 'Demo Mode: WhatsApp notification logged.', payload: { messaging_product: 'whatsapp' } }
-      }
-    };
-  }
-
-  // Seller Analytics
-  if (url.includes('/api/seller/analytics')) {
-    const { profile } = getLoggedInUserAndSellerProfile(db, config);
-    let gross = 0, comm = 0, net = 0, count = 0;
-
-    db.orders.forEach(ord => {
-      if (ord.shipments) {
-        ord.shipments.forEach(shp => {
-          if (shp.seller_profile_id === profile.id && shp.fulfillment_status !== 'CANCELLED') {
-            gross += (shp.seller_subtotal_egp || 0);
-            comm += (shp.seller_commission_egp || 0);
-            net += (shp.seller_net_amount_egp || 0);
-            count++;
-          }
-        });
-      }
-    });
-
-    return {
-      status: 200,
-      body: {
-        summary: {
-          grossSalesEgp: Math.round(gross * 100) / 100,
-          platformCommissionEgp: Math.round(comm * 100) / 100,
-          netPayoutEgp: Math.round(net * 100) / 100,
-          totalShipments: count
-        }
-      }
-    };
-  }
-
-  // Admin Verifications Queue & Suspend Store
-  if (url.includes('/api/admin/verifications')) {
-    if (url.includes('/toggle-status')) {
-      const sellerId = url.split('/verifications/')[1].split('/toggle-status')[0];
-      const sp = db.seller_profiles.find(s => s.id === sellerId);
-      if (sp) {
-        sp.status = body.status || (sp.status === 'APPROVED' ? 'SUSPENDED' : 'APPROVED');
-        saveDb(db);
-      }
-      return { status: 200, body: { message: 'Seller store status updated', seller: resolveLocalizedStore(sp, isAr) } };
-    }
-
-    if (url.includes('/review')) {
-      const sellerId = url.split('/verifications/')[1].split('/review')[0];
-      const sp = db.seller_profiles.find(s => s.id === sellerId);
-      if (sp) {
-        sp.status = body.decision === 'APPROVE' ? 'APPROVED' : 'REJECTED';
-        saveDb(db);
-      }
-      return { status: 200, body: { message: 'Seller review updated', seller: resolveLocalizedStore(sp, isAr) } };
-    }
-
-    const pendingRequests = db.seller_profiles.filter(s => s.status === 'PENDING_VERIFICATION').map(s => {
-      const u = db.users.find(usr => usr.id === s.user_id) || {};
-      const d = db.seller_verification_docs.find(doc => doc.seller_profile_id === s.id) || {};
-      return {
-        ...resolveLocalizedStore(s, isAr),
-        user_full_name: u.full_name,
-        user_email: u.email,
-        user_phone: u.phone_number,
-        doc_id: d.id,
-        original_filename: d.original_filename,
-        file_type: d.file_type,
-        file_size: d.file_size
-      };
-    });
-
-    const allSellers = db.seller_profiles.map(s => {
-      const u = db.users.find(usr => usr.id === s.user_id) || {};
-      const prodCount = db.products.filter(p => p.seller_profile_id === s.id).length;
-      return {
-        ...resolveLocalizedStore(s, isAr),
-        user_full_name: u.full_name,
-        user_email: u.email,
-        product_count: prodCount
-      };
-    });
-
-    return { status: 200, body: { pendingCount: pendingRequests.length, pendingRequests, allSellers } };
-  }
-
-  // Admin Financials
-  if (url.includes('/api/admin/financials')) {
-    let grandGmv = 0, platformComm = 0, totalShip = 0, totalGw = 0;
-
-    const sellerBreakdown = db.seller_profiles.map(sp => {
-      const u = db.users.find(usr => usr.id === sp.user_id) || {};
-      let gross = 0, comm = 0, net = 0;
-      db.orders.forEach(ord => {
-        if (ord.shipments) {
-          ord.shipments.forEach(shp => {
-            if (shp.seller_profile_id === sp.id && shp.fulfillment_status !== 'CANCELLED') {
-              gross += (shp.seller_subtotal_egp || 0);
-              comm += (shp.seller_commission_egp || 0);
-              net += (shp.seller_net_amount_egp || 0);
-            }
-          });
-        }
-      });
-      grandGmv += gross;
-      platformComm += comm;
-      return {
-        store_name: isAr ? (sp.store_name_ar || sp.store_name_en || sp.store_name) : (sp.store_name_en || sp.store_name || sp.store_name_ar),
-        email: u.email,
-        seller_gross_sales: Math.round(gross * 100) / 100,
-        platform_commission_collected: Math.round(comm * 100) / 100,
-        seller_net_payout: Math.round(net * 100) / 100
-      };
-    });
-
-    db.orders.forEach(ord => {
-      totalShip += (ord.total_shipping_egp || 0);
-      totalGw += (ord.total_gateway_fee_egp || 0);
-    });
-
-    return {
-      status: 200,
-      body: {
-        summary: {
-          grandTotalGmv: Math.round((grandGmv + totalShip + totalGw) * 100) / 100,
-          totalProductsSubtotal: Math.round(grandGmv * 100) / 100,
-          totalPlatformCommission: Math.round(platformComm * 100) / 100,
-          totalShippingCollected: Math.round(totalShip * 100) / 100,
-          totalGatewayFees: Math.round(totalGw * 100) / 100,
-          totalOrders: db.orders.length
-        },
-        sellerBreakdown
-      }
-    };
-  }
-
-  // Admin WhatsApp Logs
-  if (url.includes('/api/admin/whatsapp-logs')) {
-    return { status: 200, body: { logs: db.whatsapp_logs } };
-  }
-
-  // Admin Backups
-  if (url.includes('/api/admin/backups')) {
-    if (method === 'POST') {
-      const bkp = { id: 'bkp-' + Date.now(), filename: `fi_byti_backup_${Date.now()}.db`, file_size: 18920, backup_type: 'MANUAL', created_at: new Date().toISOString() };
-      db.database_backups.unshift(bkp);
-      saveDb(db);
-      return { status: 200, body: { message: 'Backup created', backup: bkp } };
-    }
-    return { status: 200, body: { backups: db.database_backups } };
-  }
-
-  // Admin Users
-  if (url.includes('/api/admin/users')) {
-    return { status: 200, body: { users: db.users } };
-  }
-
-  // Place Order
-  if (url.includes('/api/checkout/place-order')) {
-    const { user } = getLoggedInUserAndSellerProfile(db, config);
-
-    const newOrder = {
-      id: 'FB-2026-' + Math.floor(1000 + Math.random() * 9000),
-      buyer_id: user.id,
-      status: 'CONFIRMED',
-      payment_method: body.paymentMethod || 'CARD',
-      payment_status: 'PAID',
-      subtotal_egp: 1930,
-      total_shipping_egp: 105,
-      total_amount_egp: 2086.25,
-      total_platform_commission_egp: 38.60,
-      shipping_full_name: body.shippingFullName || user.full_name || 'سارة منصور',
-      shipping_phone: body.shippingPhone || user.phone_number || '+201099887766',
-      shipping_address: body.shippingAddress || '14 المعادي',
-      shipping_city: body.shippingCity || 'القاهرة',
-      shipping_governorate: body.shippingGovernorate || 'القاهرة',
-      created_at: new Date().toISOString(),
-      shipments: [
-        {
-          id: 'shp-' + Date.now(),
-          seller_profile_id: 'sel-1',
-          store_name_en: 'Amina Fayoum Clay Studio',
-          store_name_ar: 'ورشة أمينة للفخار والخزف',
-          seller_city: 'الفايوم',
-          shipping_method: 'EGYPT_POST',
-          shipping_cost_egp: 40,
-          seller_subtotal_egp: 680,
-          seller_commission_egp: 13.60,
-          seller_net_amount_egp: 666.40,
-          fulfillment_status: 'CONFIRMED',
-          tracking_number: 'EGPOST-98231-FAY',
-          items: [{ id: 'itm-1', product_name_en: 'Fayoum Turquoise Glazed Clay Vase', product_name_ar: 'مزهرية طين الفايوم المطلية بالتركواز', unit_price_egp: 680, quantity: 1, total_price_egp: 680 }]
-        }
-      ]
-    };
-
-    db.orders.unshift(newOrder);
-    saveDb(db);
-
-    return {
-      status: 201,
-      body: {
-        message: 'Order placed successfully!',
-        order: newOrder,
-        platformCommissionEgp: 38.60,
-        whatsappNotification: {
-          isDemoMode: true,
-          status: 'DEMO_SIMULATED',
-          statusMessage: 'Demo Mode: WhatsApp notification logged in Demo Inspector.',
-          payload: { messaging_product: 'whatsapp', to: body.shippingPhone, template: { name: 'order_status_update' } }
-        }
-      }
-    };
-  }
-
-  // Buyer Orders (STRICT USER ISOLATION - Returns orders for currently logged in user)
+  // Checkout Orders
   if (url.includes('/api/checkout/orders')) {
     const { user } = getLoggedInUserAndSellerProfile(db, config);
-    let userOrders = db.orders.filter(ord => ord.buyer_id === user.id);
-
-    // Fallback: If logged in as Sarah or no orders found, return orders for buyer
-    if (userOrders.length === 0) {
-      userOrders = db.orders;
-    }
-
-    const formattedOrders = userOrders.map(ord => ({
+    const buyerOrders = db.orders.filter(o => o.buyer_id === user.id || user.role === 'ADMIN').map(ord => ({
       ...ord,
       shipments: (ord.shipments || []).map(shp => ({
         ...shp,
@@ -884,8 +636,156 @@ function handleMockRequest(url, config = {}) {
         }))
       }))
     }));
-    return { status: 200, body: { orders: formattedOrders } };
+
+    return { status: 200, body: { orders: buyerOrders } };
   }
 
-  return { status: 200, body: {} };
+  // Checkout Process
+  if (url.includes('/api/checkout') && method === 'POST') {
+    const { user } = getLoggedInUserAndSellerProfile(db, config);
+    const orderId = 'FB-2026-' + (1050 + db.orders.length);
+
+    const newOrder = {
+      id: orderId,
+      buyer_id: user.id,
+      status: 'CONFIRMED',
+      payment_method: body.paymentOption || 'CARD',
+      payment_status: 'PAID',
+      subtotal_egp: body.productsSubtotal || 1000,
+      total_shipping_egp: body.totalShipping || 80,
+      total_gateway_fee_egp: body.gatewayFee || 25,
+      total_amount_egp: body.grandTotal || 1105,
+      total_platform_commission_egp: Math.round((body.productsSubtotal || 1000) * 0.02 * 100) / 100,
+      shipping_full_name: body.shippingAddress?.fullName || user.full_name,
+      shipping_phone: body.shippingAddress?.phoneWhatsApp || user.phone_number,
+      shipping_address: body.shippingAddress?.streetAddress || 'Maadi',
+      shipping_city: body.shippingAddress?.cityDistrict || 'Cairo',
+      shipping_governorate: body.shippingAddress?.governorate || 'Cairo',
+      created_at: new Date().toISOString(),
+      shipments: (body.cartGroupedBySeller || []).map((grp, idx) => ({
+        id: `shp-${Date.now()}-${idx}`,
+        seller_profile_id: grp.seller.id,
+        store_name_en: grp.seller.store_name,
+        store_name_ar: grp.seller.store_name,
+        seller_city: grp.seller.city,
+        shipping_method: grp.shippingMethod,
+        shipping_cost_egp: grp.shippingCost,
+        seller_subtotal_egp: grp.subtotal,
+        seller_commission_egp: Math.round(grp.subtotal * 0.02 * 100) / 100,
+        seller_net_amount_egp: grp.subtotal - Math.round(grp.subtotal * 0.02 * 100) / 100,
+        fulfillment_status: 'CONFIRMED',
+        tracking_number: `EGPOST-${Date.now().toString().substring(6)}-${grp.seller.city.substring(0, 3).toUpperCase()}`,
+        items: grp.items.map(i => ({
+          id: `itm-${i.id}`,
+          product_name_en: i.name,
+          product_name_ar: i.name,
+          unit_price_egp: i.price_egp,
+          quantity: i.quantity,
+          total_price_egp: i.price_egp * i.quantity
+        }))
+      }))
+    };
+
+    db.orders.unshift(newOrder);
+    saveDb(db);
+
+    return { status: 201, body: { message: 'Order created successfully', orderId: newOrder.id, order: newOrder } };
+  }
+
+  // Admin Endpoints
+  if (url.includes('/api/admin/verifications')) {
+    const pending = db.seller_profiles.filter(s => s.status === 'PENDING_VERIFICATION').map(s => {
+      const u = db.users.find(usr => usr.id === s.user_id) || {};
+      const doc = (db.seller_verification_docs || []).find(d => d.seller_profile_id === s.id) || {};
+      const sp = resolveLocalizedStore(s, isAr);
+      return {
+        ...sp,
+        user_full_name: u.full_name,
+        user_email: u.email,
+        user_phone: u.phone_number,
+        original_filename: doc.original_filename || 'National_ID_Card.pdf',
+        file_type: doc.file_type || 'application/pdf',
+        file_size: doc.file_size || 1572864
+      };
+    });
+
+    const allSellers = db.seller_profiles.map(s => {
+      const u = db.users.find(usr => usr.id === s.user_id) || {};
+      const pCount = db.products.filter(p => p.seller_profile_id === s.id).length;
+      const sp = resolveLocalizedStore(s, isAr);
+      return {
+        ...sp,
+        user_full_name: u.full_name,
+        user_email: u.email,
+        product_count: pCount
+      };
+    });
+
+    return { status: 200, body: { pendingCount: pending.length, pendingRequests: pending, allSellers } };
+  }
+
+  if (url.includes('/api/admin/financials')) {
+    let grandGmv = 0, totalCommission = 0, totalShipping = 0, totalGatewayFees = 0;
+    const sellerBreakdownMap = {};
+
+    db.orders.forEach(ord => {
+      grandGmv += (ord.subtotal_egp || 0);
+      totalCommission += (ord.total_platform_commission_egp || 0);
+      totalShipping += (ord.total_shipping_egp || 0);
+      totalGatewayFees += (ord.total_gateway_fee_egp || 0);
+
+      if (ord.shipments) {
+        ord.shipments.forEach(shp => {
+          if (!sellerBreakdownMap[shp.seller_profile_id]) {
+            sellerBreakdownMap[shp.seller_profile_id] = {
+              store_name: isAr ? (shp.store_name_ar || shp.store_name_en || shp.store_name) : (shp.store_name_en || shp.store_name || shp.store_name_ar),
+              seller_gross_sales: 0,
+              platform_commission_collected: 0,
+              seller_net_payout: 0
+            };
+          }
+          sellerBreakdownMap[shp.seller_profile_id].seller_gross_sales += (shp.seller_subtotal_egp || 0);
+          sellerBreakdownMap[shp.seller_profile_id].platform_commission_collected += (shp.seller_commission_egp || 0);
+          sellerBreakdownMap[shp.seller_profile_id].seller_net_payout += (shp.seller_net_amount_egp || 0);
+        });
+      }
+    });
+
+    return {
+      status: 200,
+      body: {
+        summary: {
+          totalOrders: db.orders.length,
+          grandTotalGmv: Math.round(grandGmv * 100) / 100,
+          totalPlatformCommission: Math.round(totalCommission * 100) / 100,
+          totalShippingCollected: Math.round(totalShipping * 100) / 100,
+          totalGatewayFees: Math.round(totalGatewayFees * 100) / 100
+        },
+        sellerBreakdown: Object.values(sellerBreakdownMap)
+      }
+    };
+  }
+
+  if (url.includes('/api/admin/users')) {
+    const formattedUsers = db.users.map(u => {
+      const sp = db.seller_profiles.find(s => s.user_id === u.id);
+      return {
+        ...u,
+        store_name: sp ? (isAr ? (sp.store_name_ar || sp.store_name_en || sp.store_name) : (sp.store_name_en || sp.store_name)) : null,
+        seller_status: sp ? sp.status : null
+      };
+    });
+    return { status: 200, body: { users: formattedUsers } };
+  }
+
+  if (url.includes('/api/admin/whatsapp-logs')) {
+    return { status: 200, body: { logs: db.whatsapp_logs || [] } };
+  }
+
+  if (url.includes('/api/admin/backups')) {
+    return { status: 200, body: { backups: db.database_backups || [] } };
+  }
+
+  // Default Fallback
+  return { status: 200, body: { message: 'OK' } };
 }

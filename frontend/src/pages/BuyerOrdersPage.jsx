@@ -3,7 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import {
   ShoppingBag, Truck, CheckCircle2, Clock, MapPin, DollarSign,
-  Filter, ArrowUpDown, CreditCard, Wallet, Banknote, Shield
+  Filter, ArrowUpDown, CreditCard, Wallet, Banknote, Shield, Star, MessageSquare
 } from 'lucide-react';
 import { getProductName, getStoreName } from '../utils/productUtils';
 
@@ -18,6 +18,13 @@ export default function BuyerOrdersPage() {
   const [selectedStatus, setSelectedStatus] = useState('ALL');
   const [selectedPayment, setSelectedPayment] = useState('ALL');
   const [sortBy, setSortBy] = useState('newest'); // 'newest' | 'oldest' | 'price_desc' | 'price_asc'
+
+  // Leave Review Modal state
+  const [reviewingItem, setReviewingItem] = useState(null);
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewComment, setReviewComment] = useState('');
+  const [submittingReview, setSubmittingReview] = useState(false);
+  const [reviewSuccessMsg, setReviewSuccessMsg] = useState('');
 
   useEffect(() => {
     if (token) {
@@ -37,6 +44,50 @@ export default function BuyerOrdersPage() {
     } catch (e) {
       console.error(e);
       setLoading(false);
+    }
+  };
+
+  const handleOpenReviewModal = (item, shipment) => {
+    setReviewingItem({ item, shipment });
+    setReviewRating(5);
+    setReviewComment(isRtl ? 'منتج رائع وجودة ممتازة وتسليم سريع!' : 'Excellent handmade quality and fast delivery!');
+    setReviewSuccessMsg('');
+  };
+
+  const handleSubmitReview = async (e) => {
+    e.preventDefault();
+    if (!reviewingItem) return;
+
+    setSubmittingReview(true);
+    setReviewSuccessMsg('');
+
+    try {
+      const res = await fetch('/api/reviews', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          sellerProfileId: reviewingItem.shipment.seller_profile_id,
+          rating: reviewRating,
+          comment: reviewComment
+        })
+      });
+
+      const data = await res.json();
+      setSubmittingReview(false);
+
+      if (!res.ok) throw new Error(data.error || 'Failed to submit review.');
+
+      setReviewSuccessMsg(t('reviewSubmittedSuccess'));
+      setTimeout(() => {
+        setReviewingItem(null);
+        setReviewSuccessMsg('');
+      }, 1500);
+    } catch (err) {
+      setSubmittingReview(false);
+      alert(err.message);
     }
   };
 
@@ -278,15 +329,26 @@ export default function BuyerOrdersPage() {
                         </div>
                       </div>
 
-                      {/* Items list */}
+                      {/* Items list with Write Review Button */}
                       <div className="divide-y dark:divide-slate-800">
                         {shp.items && shp.items.map((itm) => (
-                          <div key={itm.id} className="py-2 flex justify-between items-center text-gray-700 dark:text-slate-300">
+                          <div key={itm.id} className="py-2.5 flex flex-wrap items-center justify-between gap-2 text-gray-700 dark:text-slate-300">
                             <div>
                               <strong className="text-artisan-slate dark:text-white">{itm.product_name}</strong>
                               <span className="text-gray-400 ml-2">x {itm.quantity}</span>
                             </div>
-                            <span className="font-bold text-artisan-slate dark:text-amber-100">{itm.total_price_egp} {t('egp')}</span>
+
+                            <div className="flex items-center space-x-3 rtl:space-x-reverse">
+                              <span className="font-bold text-artisan-slate dark:text-amber-100">{itm.total_price_egp} {t('egp')}</span>
+
+                              <button
+                                onClick={() => handleOpenReviewModal(itm, shp)}
+                                className="bg-amber-500 text-slate-950 hover:bg-amber-600 px-3 py-1 rounded-lg font-bold text-[11px] flex items-center space-x-1 rtl:space-x-reverse shadow-sm transition"
+                              >
+                                <Star className="w-3.5 h-3.5 fill-slate-950" />
+                                <span>{t('leaveReviewBtn')}</span>
+                              </button>
+                            </div>
                           </div>
                         ))}
                       </div>
@@ -315,6 +377,85 @@ export default function BuyerOrdersPage() {
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {/* LEAVE PRODUCT REVIEW MODAL */}
+      {reviewingItem && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 text-artisan-slate dark:text-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 text-xs">
+            <div className="flex items-center justify-between border-b dark:border-slate-800 pb-3">
+              <h3 className="font-serif font-bold text-base text-artisan-slate dark:text-white flex items-center space-x-2 rtl:space-x-reverse">
+                <Star className="w-5 h-5 text-amber-500 fill-amber-500" />
+                <span>{t('reviewModalTitle')}</span>
+              </h3>
+              <button onClick={() => setReviewingItem(null)} className="text-gray-400 font-bold">✕</button>
+            </div>
+
+            {reviewSuccessMsg && (
+              <div className="p-3 bg-emerald-50 dark:bg-emerald-950 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 rounded-xl font-bold flex items-center space-x-2 rtl:space-x-reverse">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                <span>{reviewSuccessMsg}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleSubmitReview} className="space-y-4">
+              <div>
+                <strong className="block text-sm font-bold text-artisan-slate dark:text-white">{reviewingItem.item.product_name}</strong>
+                <span className="text-gray-500 dark:text-slate-400 text-[11px]">Artisan Studio: {getStoreName(reviewingItem.shipment, lang)}</span>
+              </div>
+
+              {/* Star Rating Options (4 to 5 Stars) */}
+              <div>
+                <label className="block font-bold mb-2">{t('starRatingLabel')}</label>
+                <div className="flex items-center space-x-3 rtl:space-x-reverse">
+                  {[5, 4.5, 4].map((starVal) => (
+                    <button
+                      type="button"
+                      key={starVal}
+                      onClick={() => setReviewRating(starVal)}
+                      className={`px-3 py-2 rounded-xl border font-bold flex items-center space-x-1 rtl:space-x-reverse transition ${
+                        reviewRating === starVal
+                          ? 'bg-amber-500 text-slate-950 border-amber-500 shadow-sm'
+                          : 'bg-artisan-sand dark:bg-slate-800 text-gray-700 dark:text-slate-300'
+                      }`}
+                    >
+                      <Star className="w-4 h-4 fill-slate-950" />
+                      <span>{starVal} ⭐</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className="block font-bold mb-1">{t('reviewCommentLabel')}</label>
+                <textarea
+                  rows={3}
+                  required
+                  value={reviewComment}
+                  onChange={(e) => setReviewComment(e.target.value)}
+                  className="w-full bg-artisan-sand/40 dark:bg-slate-800 border border-gray-300 dark:border-slate-700 dark:text-white rounded-xl p-2.5 text-sm"
+                />
+              </div>
+
+              <div className="border-t dark:border-slate-800 pt-4 flex justify-end space-x-3 rtl:space-x-reverse">
+                <button
+                  type="button"
+                  onClick={() => setReviewingItem(null)}
+                  className="px-4 py-2 border rounded-xl text-gray-600 dark:text-slate-300"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={submittingReview}
+                  className="px-5 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold rounded-xl shadow-sm"
+                >
+                  {submittingReview ? 'Submitting...' : t('submitReviewBtn')}
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
       )}
     </div>

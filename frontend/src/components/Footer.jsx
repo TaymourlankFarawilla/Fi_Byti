@@ -14,12 +14,12 @@ export default function Footer() {
 
     setResetting(true);
     try {
-      localStorage.removeItem('fibyti_ghpages_db_v11');
+      localStorage.removeItem('fibyti_ghpages_db_v12');
       await fetch('/api/reset-demo', { method: 'POST' });
       alert(t('resetDemoSuccess'));
       window.location.reload();
     } catch (e) {
-      localStorage.removeItem('fibyti_ghpages_db_v11');
+      localStorage.removeItem('fibyti_ghpages_db_v12');
       window.location.reload();
     }
   };

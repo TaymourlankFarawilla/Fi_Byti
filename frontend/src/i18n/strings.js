@@ -122,6 +122,16 @@ export const strings = {
     noOrdersYetBuyer: "You haven't placed any craft orders yet.",
     noOrdersDesc: "Explore our Egyptian marketplace catalog to discover authentic handmade clay, leather, and woodcrafts.",
 
+    // REVIEWS & RATINGS STRINGS
+    overallStoreRating: "Overall Store Rating",
+    totalPlatformReviews: "Total Platform Reviews",
+    leaveReviewBtn: "Leave Product Review",
+    reviewModalTitle: "Rate Your Purchased Craft",
+    starRatingLabel: "Select Star Rating (4 - 5 Stars):",
+    reviewCommentLabel: "Your Review / Feedback:",
+    submitReviewBtn: "Submit Product Review",
+    reviewSubmittedSuccess: "Thank you! Your review has been recorded.",
+
     // ADMIN USERS TAB METRIC CARDS
     totalSellersCount: "Total Sellers Count",
     totalSuccessfulPurchases: "Total Successful Purchases",
@@ -315,6 +325,16 @@ export const strings = {
     noOrdersMatchFilter: "لا توجد طلبات تطابق خيارات التصفية المختارة.",
     noOrdersYetBuyer: "لم تقم بإجراء أي طلبات مشتريات بعد.",
     noOrdersDesc: "تصفح معروضات السوق المصري لتكتشف الفخار الملون والمنسوجات والمنتجات الجلدية والأخشاب.",
+
+    // REVIEWS & RATINGS STRINGS (ARABIC)
+    overallStoreRating: "التقييم العام للمتجر والمنتجات",
+    totalPlatformReviews: "إجمالي تقييمات المنصة وآراء المشترين",
+    leaveReviewBtn: "تقييم المنتج وإبداء الرأي",
+    reviewModalTitle: "تقييم المنتج الحرفي المشترى",
+    starRatingLabel: "اختر التقييم بالنجوم (4 - 5 نجوم):",
+    reviewCommentLabel: "رأيك وانطباعك عن جودة المنتج:",
+    submitReviewBtn: "إرسال وتوثيق التقييم",
+    reviewSubmittedSuccess: "شكراً لك! تم تسجيل وتقييمك بنجاح.",
 
     // ADMIN USERS TAB METRIC CARDS (ARABIC)
     totalSellersCount: "إجمالي عدد الحرفيين البائعين",
