@@ -2,9 +2,11 @@
 
 <div align="center">
 
-<a href="[https://taymourlankfarawilla.github.io/Fi_Byti/](https://taymourlankfarawilla.github.io/Fi_Byti/)">
-  <img alt="Fi Byti | في بيتي — Handmade Egyptian Crafts Marketplace" src="./docs/readme/banner-light.png#gh-light-mode-only" width="100%">
-  <img alt="Fi Byti | في بيتي — Handmade Egyptian Crafts Marketplace" src="./docs/readme/banner-dark.png#gh-dark-mode-only" width="100%">
+<a href="https://taymourlankfarawilla.github.io/Fi_Byti/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TaymourlankFarawilla/Fi_Byti/main/docs/readme/banner-dark.png">
+    <img alt="Fi Byti | في بيتي — Handmade Egyptian Crafts Marketplace" src="https://raw.githubusercontent.com/TaymourlankFarawilla/Fi_Byti/main/docs/readme/banner-light.png" width="100%">
+  </picture>
 </a>
 
 <br>
@@ -14,27 +16,29 @@
 
 <br>
 
-<a href="[https://taymourlankfarawilla.github.io/Fi_Byti/](https://taymourlankfarawilla.github.io/Fi_Byti/)"><img src="[https://img.shields.io/badge/](https://img.shields.io/badge/)▶%20%20Try%20the%20live%20demo-C2552A?style=for-the-badge" alt="Try the live demo"></a>
+<a href="https://taymourlankfarawilla.github.io/Fi_Byti/"><img src="https://img.shields.io/badge/▶%20%20Try%20the%20live%20demo-C2552A?style=for-the-badge" alt="Try the live demo"></a>
 &nbsp;
-<a href="#-run-locally"><img src="[https://img.shields.io/badge/Run%20locally-1E2626?style=for-the-badge&logo=nodedotjs&logoColor=white](https://img.shields.io/badge/Run%20locally-1E2626?style=for-the-badge&logo=nodedotjs&logoColor=white)" alt="Run locally"></a>
+<a href="#-run-locally"><img src="https://img.shields.io/badge/Run%20locally-1E2626?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Run locally"></a>
 &nbsp;
-<a href="#-depi-deliverables"><img src="[https://img.shields.io/badge/22%20PM%20deliverables-E39B4F?style=for-the-badge](https://img.shields.io/badge/22%20PM%20deliverables-E39B4F?style=for-the-badge)" alt="22 project management deliverables"></a>
+<a href="#-depi-deliverables"><img src="https://img.shields.io/badge/22%20PM%20deliverables-E39B4F?style=for-the-badge" alt="22 project management deliverables"></a>
 
 <br><br>
 
-<img src="[https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)" alt="React">
-<img src="[https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)" alt="Vite">
-<img src="[https://img.shields.io/badge/Tailwind_CSS-0F172A?style=flat-square&logo=tailwindcss&logoColor=38BDF8](https://img.shields.io/badge/Tailwind_CSS-0F172A?style=flat-square&logo=tailwindcss&logoColor=38BDF8)" alt="Tailwind CSS">
-<img src="[https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)" alt="Node.js">
-<img src="[https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)" alt="Express">
-<img src="[https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)" alt="SQLite">
-<img src="[https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white](https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white)" alt="JWT">
-<img src="[https://img.shields.io/badge/GitHub_Pages-222222?style=flat-square&logo=githubpages&logoColor=white](https://img.shields.io/badge/GitHub_Pages-222222?style=flat-square&logo=githubpages&logoColor=white)" alt="GitHub Pages">
+<img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React">
+<img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite">
+<img src="https://img.shields.io/badge/Tailwind_CSS-0F172A?style=flat-square&logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS">
+<img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js">
+<img src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white" alt="Express">
+<img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite">
+<img src="https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white" alt="JWT">
+<img src="https://img.shields.io/badge/GitHub_Pages-222222?style=flat-square&logo=githubpages&logoColor=white" alt="GitHub Pages">
 
 <br><br>
 
-<img alt="187 handmade products · 3 user roles · Arabic & English · 2% platform commission · 22 PM deliverables" src="./docs/readme/stats-light.png#gh-light-mode-only" width="100%">
-<img alt="187 handmade products · 3 user roles · Arabic & English · 2% platform commission · 22 PM deliverables" src="./docs/readme/stats-dark.png#gh-dark-mode-only" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TaymourlankFarawilla/Fi_Byti/main/docs/readme/stats-dark.png">
+  <img alt="187 handmade products · 3 user roles · Arabic & English · 2% platform commission · 22 PM deliverables" src="https://raw.githubusercontent.com/TaymourlankFarawilla/Fi_Byti/main/docs/readme/stats-light.png" width="100%">
+</picture>
 
 <sub>🎓 Graduation project — Group 2 · ERP Google Project Management track · <b>DEPI Round 5</b></sub>
 
@@ -144,17 +148,17 @@ Order-notification workflow with an integration preview and admin audit log.
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="./docs/readme/shot-cart.png" alt="Multi-seller shopping cart with shipping options per artisan studio"><br><sub><b>Multi-seller cart</b> · shipping chosen per artisan studio</sub></td>
-<td width="50%" align="center"><img src="./docs/readme/shot-checkout.png" alt="Checkout page with e-wallet, card and cash-on-delivery options"><br><sub><b>Checkout</b> · e-wallets, cards or cash on delivery</sub></td>
+<td width="50%" align="center"><img src="https://raw.githubusercontent.com/TaymourlankFarawilla/Fi_Byti/main/docs/readme/shot-cart.png" alt="Multi-seller shopping cart with shipping options per artisan studio"><br><sub><b>Multi-seller cart</b> · shipping chosen per artisan studio</sub></td>
+<td width="50%" align="center"><img src="https://raw.githubusercontent.com/TaymourlankFarawilla/Fi_Byti/main/docs/readme/shot-checkout.png" alt="Checkout page with e-wallet, card and cash-on-delivery options"><br><sub><b>Checkout</b> · e-wallets, cards or cash on delivery</sub></td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="./docs/readme/shot-earnings.png" alt="Artisan portal showing gross sales, 2% commission and net payout"><br><sub><b>Artisan portal</b> · sales, 2% commission and net payout</sub></td>
-<td width="50%" align="center"><img src="./docs/readme/shot-admin.png" alt="Admin dashboard with the seller identity verification queue"><br><sub><b>Admin dashboard</b> · seller verification queue</sub></td>
+<td width="50%" align="center"><img src="https://raw.githubusercontent.com/TaymourlankFarawilla/Fi_Byti/main/docs/readme/shot-earnings.png" alt="Artisan portal showing gross sales, 2% commission and net payout"><br><sub><b>Artisan portal</b> · sales, 2% commission and net payout</sub></td>
+<td width="50%" align="center"><img src="https://raw.githubusercontent.com/TaymourlankFarawilla/Fi_Byti/main/docs/readme/shot-admin.png" alt="Admin dashboard with the seller identity verification queue"><br><sub><b>Admin dashboard</b> · seller verification queue</sub></td>
 </tr>
 </table>
 
 <p align="center">
-  <img src="./docs/readme/shot-mobile.png" alt="Mobile screens in Arabic dark mode: cart, checkout and order total" width="100%">
+  <img src="https://raw.githubusercontent.com/TaymourlankFarawilla/Fi_Byti/main/docs/readme/shot-mobile.png" alt="Mobile screens in Arabic dark mode: cart, checkout and order total" width="100%">
   <br><sub>📱 <b>Mobile, Arabic &amp; dark mode</b> · سلة التسوق وإتمام الشراء على الموبايل</sub>
 </p>
 
@@ -162,8 +166,10 @@ Order-notification workflow with an integration preview and admin audit log.
 
 ## 🔄 How an order flows
 
-<img alt="Order flow: 1 Onboarding — artisan applies, admin verifies ID, store goes live. 2 Shopping — multi-seller cart, checkout, WhatsApp notification. 3 Fulfilment — ship or pickup, status updates, customer review." src="./docs/readme/flow-light.png#gh-light-mode-only" width="100%">
-<img alt="Order flow: 1 Onboarding — artisan applies, admin verifies ID, store goes live. 2 Shopping — multi-seller cart, checkout, WhatsApp notification. 3 Fulfilment — ship or pickup, status updates, customer review." src="./docs/readme/flow-dark.png#gh-dark-mode-only" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TaymourlankFarawilla/Fi_Byti/main/docs/readme/flow-dark.png">
+  <img alt="Order flow: 1 Onboarding — artisan applies, admin verifies ID, store goes live. 2 Shopping — multi-seller cart, checkout, WhatsApp notification. 3 Fulfilment — ship or pickup, status updates, customer review." src="https://raw.githubusercontent.com/TaymourlankFarawilla/Fi_Byti/main/docs/readme/flow-light.png" width="100%">
+</picture>
 
 <br>
 
@@ -191,7 +197,7 @@ Jump into the [live demo](https://taymourlankfarawilla.github.io/Fi_Byti/) with 
 **Requirements:** Node.js and npm.
 
 ```bash
-git clone https://github.com/TaymourlankFarawilla/Fi_Byti.git
+git clone [https://github.com/TaymourlankFarawilla/Fi_Byti.git](https://github.com/TaymourlankFarawilla/Fi_Byti.git)
 cd Fi_Byti
 npm run install:all
 ```
@@ -305,6 +311,6 @@ Beyond the code, the project was managed end-to-end with **22 official project m
 
 **Made with ❤️ for Egypt's artisans** · صُنع بحب لحرفيي مصر
 
-<sub>An educational graduation project for DEPI Round 5 · <a href="[https://taymourlankfarawilla.github.io/Fi_Byti/](https://taymourlankfarawilla.github.io/Fi_Byti/)">Live demo</a> · <a href="#top">Back to top ↑</a></sub>
+<sub>An educational graduation project for DEPI Round 5 · <a href="https://taymourlankfarawilla.github.io/Fi_Byti/">Live demo</a> · <a href="#top">Back to top ↑</a></sub>
 
 </div>
