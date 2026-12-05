@@ -1,102 +1,194 @@
-# Fi Byti | في بيتي
+<a id="top"></a>
 
-**Fi Byti** is a bilingual online marketplace concept that helps Egyptian artisans present and sell handmade products to customers across Egypt. It brings product discovery, seller onboarding, order management, and checkout into one platform, with support for Arabic and English.
+<div align="center">
 
-> **Graduation project** — Group 2, ERP Google Project Management track, DEPI Round 5.
+<a href="[https://taymourlankfarawilla.github.io/Fi_Byti/](https://taymourlankfarawilla.github.io/Fi_Byti/)">
+  <img alt="Fi Byti | في بيتي — Handmade Egyptian Crafts Marketplace" src="./docs/readme/banner-light.png#gh-light-mode-only" width="100%">
+  <img alt="Fi Byti | في بيتي — Handmade Egyptian Crafts Marketplace" src="./docs/readme/banner-dark.png#gh-dark-mode-only" width="100%">
+</a>
 
-## Project overview
+<br>
 
-Many local craftspeople rely on fragmented channels to reach customers. Fi Byti explores how a focused digital marketplace can make traditional handmade products easier to discover while giving artisans tools to manage their online stores. The marketplace is designed around Egypt’s craft heritage and a clear buying experience for local shoppers.
+### A bilingual marketplace connecting Egypt's artisans with craft lovers
+#### منصة عربية/إنجليزية بتوصّل الحرفيين المصريين بمحبي المنتجات اليدوية
 
-The project includes three user roles:
+<br>
 
-- **Customers** can explore and search the catalog, manage a cart, place orders, view order progress, and leave 1.0 - 5.0 star product reviews.
-- **Artisans** can apply to join, manage products and stock, view overall store star ratings, and handle order fulfillment.
-- **Administrators** can review artisan applications, inspect identity documents, view 5 top metric summary cards, and oversee users, products, and orders.
+<a href="[https://taymourlankfarawilla.github.io/Fi_Byti/](https://taymourlankfarawilla.github.io/Fi_Byti/)"><img src="[https://img.shields.io/badge/](https://img.shields.io/badge/)▶%20%20Try%20the%20live%20demo-C2552A?style=for-the-badge" alt="Try the live demo"></a>
+&nbsp;
+<a href="#-run-locally"><img src="[https://img.shields.io/badge/Run%20locally-1E2626?style=for-the-badge&logo=nodedotjs&logoColor=white](https://img.shields.io/badge/Run%20locally-1E2626?style=for-the-badge&logo=nodedotjs&logoColor=white)" alt="Run locally"></a>
+&nbsp;
+<a href="#-depi-deliverables"><img src="[https://img.shields.io/badge/22%20PM%20deliverables-E39B4F?style=for-the-badge](https://img.shields.io/badge/22%20PM%20deliverables-E39B4F?style=for-the-badge)" alt="22 project management deliverables"></a>
 
-## Team
+<br><br>
 
-- Taymourlank Mohamed Moheb Ahmed Farawilla (تيمور لنك فراويلة)
-- Ahmed Mahmud Mohamed Glila (أحمد محمود)
-- Mohamed Sabry Mohamed Abd Elhamed Abees (محمد صبري)
-- Doaa Mahmoud Mohamed Mohamed (دعاء محمود)
-- Amany Ahmed Mahmoud Farhat (أماني أحمد)
+<img src="[https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)" alt="React">
+<img src="[https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)" alt="Vite">
+<img src="[https://img.shields.io/badge/Tailwind_CSS-0F172A?style=flat-square&logo=tailwindcss&logoColor=38BDF8](https://img.shields.io/badge/Tailwind_CSS-0F172A?style=flat-square&logo=tailwindcss&logoColor=38BDF8)" alt="Tailwind CSS">
+<img src="[https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)" alt="Node.js">
+<img src="[https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)" alt="Express">
+<img src="[https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)" alt="SQLite">
+<img src="[https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white](https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white)" alt="JWT">
+<img src="[https://img.shields.io/badge/GitHub_Pages-222222?style=flat-square&logo=githubpages&logoColor=white](https://img.shields.io/badge/GitHub_Pages-222222?style=flat-square&logo=githubpages&logoColor=white)" alt="GitHub Pages">
 
-## Project links
+<br><br>
 
-- [Live website](https://taymourlankfarawilla.github.io/Fi_Byti/)
-- [GitHub repository](https://github.com/TaymourlankFarawilla/Fi_Byti)
+<img alt="187 handmade products · 3 user roles · Arabic & English · 2% platform commission · 22 PM deliverables" src="./docs/readme/stats-light.png#gh-light-mode-only" width="100%">
+<img alt="187 handmade products · 3 user roles · Arabic & English · 2% platform commission · 22 PM deliverables" src="./docs/readme/stats-dark.png#gh-dark-mode-only" width="100%">
 
-## Product scope
+<sub>🎓 Graduation project — Group 2 · ERP Google Project Management track · <b>DEPI Round 5</b></sub>
 
-- Seller registration with administrator review and document-based verification (Law 151/2020 compliant).
-- Product catalog with categories, product details, pricing, stock availability, and 187 UNIQUE natural craft products (Wood, Metal, Leather).
-- Multi-seller shopping cart with split shipping per artisan studio and direct workshop pickup option (0 EGP).
-- Order records, fulfillment status updates, and interactive 1.0 to 5.0 star buyer reviews.
-- Checkout options represented in the project, including Vodafone Cash / InstaPay e-wallets, Visa/Mastercard sandbox tokenization, and cash on delivery.
-- Marketplace 2% platform commission and payment-fee calculations shown as part of the order breakdown.
-- Arabic and English interface support, including right-to-left layout for Arabic, plus light and dark themes.
-- WhatsApp order-notification workflow demonstrated through an integration preview and admin audit log.
+</div>
 
-## DEPI Deliverables & Project Management Documentation
+<br>
 
-The repository includes complete official project management artifacts and governance documentation created for DEPI Round 5 under the `DEPI Deliverables/` directory:
+## 🏺 The idea
 
-| Artifact # | Document Name (Arabic) | Knowledge Area / Description | Format |
-| --- | --- | --- | --- |
-| **001** | ميثاق المشروع - مشروع في بيتي | **Project Charter**: Formal authorization, project vision, objectives, and high-level scope | `%PDF` |
-| **002** | سجل أصحاب المصلحة - مشروع في بيتي | **Stakeholder Register**: Identification, analysis, and engagement strategies for project stakeholders | `.xlsx` |
-| **003** | المتطلبات - مشروع في بيتي | **Requirements Traceability Matrix**: Business, functional, and non-functional requirements tracking | `.xlsx` |
-| **004** | خط الأساس للنطاق - مشروع في بيتي | **Scope Baseline**: Project scope statement, deliverables, and acceptance criteria | `%PDF` |
-| **005** | هيكل تجزئة العمل - مشروع في بيتي | **Work Breakdown Structure (WBS)**: Hierarchical decomposition of project scope and work packages | `%PDF` |
-| **006** | قاموس هيكل تجزئة العمل - مشروع في بيتي | **WBS Dictionary**: Detailed description of work packages, deliverables, and assigned leads | `.xlsx` |
-| **007** | خطة التواصل - مشروع في بيتي | **Communications Management Plan**: Communication matrix, stakeholder reports, and escalation channels | `.xlsx` |
-| **008** | الجدول الزمني - مشروع في بيتي | **Project Schedule & Milestones**: Gantt chart, activity dependencies, critical path, and timelines | `.xlsx` |
-| **009** | هيكل تجزئة الموارد - مشروع في بيتي | **Resource Breakdown Structure (RBS)**: Categorization of human, material, and technical resources | `%PDF` |
-| **010** | سجل الموارد شامل التكلفة - مشروع في بيتي | **Resource & Cost Register**: Resource rate cards, cost estimations, and budget baseline | `.xlsx` |
-| **011** | حساب تكلفة القيمة المكتسبة - مشروع في بيتي | **Earned Value Management (EVM)**: EVM formula calculations, CPI, SPI, and variance metrics | `.xlsx` |
-| **012** | سجل المخاطر - مشروع في بيتي | **Risk Register & Response Plan**: Risk identification, probability/impact scoring, and mitigation strategies | `.xlsx` |
-| **013** | إدارة ضبط التغيير - مشروع في بيتي | **Change Control Management**: Change request process, Impact analysis log, and Approval workflows | `.xlsx` |
-| **014** | خطة إدارة الجودة - مشروع في بيتي | **Quality Management Plan**: Quality metrics, inspection checklists, and testing protocols | `.xlsx` |
-| **015** | الدروس المستفادة - مشروع في بيتي | **Lessons Learned Register**: Key insights, technical learnings, and process recommendations | `.docx` |
-| **016** | خطة الانتقال والتسليم - مشروع في بيتي | **Transition & Handover Plan**: Operational transition steps, maintenance model, and support plan | `.docx` |
-| **017** | تقرير التسليم النهائي - مشروع في بيتي | **Final Handover Report**: Deliverables sign-off, final scope acceptance, and project closure | `.docx` |
-| **018** | العرض النهائي - مشروع في بيتي | **Final Presentation Slides**: Graduation defense slides, business model, and project showcase | `.pptx` |
-| **019** | نظام التقارير - مشروع في بيتي | **Reporting System**: Administrative reporting frequency, dashboard structures, and status reports | `.xlsx` |
-| **020** | نظام حساب مؤشرات الأداء - مشروع في بيتي | **KPI Monitoring System**: Quantitative KPI formulas, target thresholds, and performance tracking | `.xlsx` |
-| **021** | الانفوجراف العربي - مشروع في بيتي | **Arabic Project Infographic**: Visual summary of Fi Byti marketplace architecture in Arabic | `%PDF` |
-| **022** | الانفوجراف الانجليزي - مشروع في بيتي | **English Project Infographic**: Visual summary of Fi Byti marketplace architecture in English | `%PDF` |
+Many local craftspeople — potters in Fayoum, weavers in Akhmim, leather workers in Khan El-Khalili, silversmiths in Siwa — rely on scattered channels to reach customers.
 
-## Standardized Demo Accounts
+**Fi Byti** brings them into one focused, trustworthy marketplace: shoppers discover authentic handmade pieces and check out in a few taps, while artisans get the tools to run their own online store — in **Arabic or English**, light or dark.
 
-| Role | Email | Password | Scope / Capabilities |
-| --- | --- | --- | --- |
-| **Administrator** | `admin@fibyti.eg` | `Admin@123` | Platform oversight, ID review, backups, WhatsApp logs, 5 metric summary cards |
-| **Approved Seller 1** | `artisan.amina@fibyti.eg` | `Seller@123` | Amina Fayoum Clay Studio (Has products, orders, & overall store rating) |
-| **Approved Seller 2** | `artisan.nile@fibyti.eg` | `Seller@123` | Nile Looms Handwoven Textiles (Has products & orders) |
-| **Approved Seller 3** | `artisan.tarek@fibyti.eg` | `Seller@123` | Khedive Handmade Leather (Has products & orders) |
-| **Pending Seller** | `artisan.siwa@fibyti.eg` | `Seller@123` | Siwa Oasis Salt & Silver (0 products & 0 orders until approved) |
-| **Buyer Account 1** | `buyer.sarah@fibyti.eg` | `Buyer@123` | Sarah Mansour (Purchased orders, 1.0 - 5.0 star review modal) |
-| **Buyer Accounts 2-13** | `buyer.<name>@fibyti.eg` | `Buyer@123` | Omar, Nour, Layla, Khaled, Mona, Tarek, Yasmine, etc. |
+<br>
 
-## Technology
+## 👥 Three roles, one platform
 
-| Area | Tools |
-| --- | --- |
-| Frontend | React, Vite, Tailwind CSS, Lucide React |
-| Backend | Node.js, Express API, SQLite / Pure JS DB Engine |
-| Authentication | JSON Web Tokens |
-| Upload handling | Multer |
-| Deployment | GitHub Pages (`gh-pages`) |
+<table>
+<tr>
+<td width="33%" valign="top">
 
-## Run locally
+### 🛍️ Customers
+Browse and search the catalog, fill a multi-seller cart, place orders, track their progress, and leave **1.0 – 5.0 ★** reviews.
 
-### Requirements
+</td>
+<td width="33%" valign="top">
 
-- Node.js and npm
-- Windows users can run the commands below in Command Prompt. In PowerShell, omit the `cmd /c` prefix.
+### 🧑‍🎨 Artisans
+Apply to join, manage products and stock, follow their **overall store rating**, and fulfil incoming orders.
 
-### Install dependencies
+</td>
+<td width="33%" valign="top">
+
+### 🛡️ Administrators
+Review applications and identity documents, watch **5 key metric cards**, and oversee users, products and orders.
+
+</td>
+</tr>
+</table>
+
+<br>
+
+## ✨ Highlights
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**🪪 Verified sellers**<br>
+Admin review with document-based verification, compliant with Egypt's Law 151/2020.
+
+</td>
+<td width="50%" valign="top">
+
+**🧺 187 unique handmade products**<br>
+Woodwork, jewelry & metal, and leather — with details, pricing and live stock.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**🚚 Smart multi-seller cart**<br>
+Shipping split per artisan studio, plus free direct workshop pickup (0 EGP).
+
+</td>
+<td valign="top">
+
+**💳 Local payment options**<br>
+Vodafone Cash / InstaPay, Visa & Mastercard sandbox tokenization, and cash on delivery.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**🧾 Transparent pricing**<br>
+The 2% platform commission and payment fees are shown right in the order breakdown.
+
+</td>
+<td valign="top">
+
+**🌍 Truly bilingual**<br>
+Full Arabic right-to-left layout and English, each with light and dark themes.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**⭐ Orders & reviews**<br>
+Fulfilment status updates and an interactive star-rating review modal.
+
+</td>
+<td valign="top">
+
+**💬 WhatsApp notifications**<br>
+Order-notification workflow with an integration preview and admin audit log.
+
+</td>
+</tr>
+</table>
+
+<br>
+
+## 🖼️ A look inside
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="./docs/readme/shot-cart.png" alt="Multi-seller shopping cart with shipping options per artisan studio"><br><sub><b>Multi-seller cart</b> · shipping chosen per artisan studio</sub></td>
+<td width="50%" align="center"><img src="./docs/readme/shot-checkout.png" alt="Checkout page with e-wallet, card and cash-on-delivery options"><br><sub><b>Checkout</b> · e-wallets, cards or cash on delivery</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="./docs/readme/shot-earnings.png" alt="Artisan portal showing gross sales, 2% commission and net payout"><br><sub><b>Artisan portal</b> · sales, 2% commission and net payout</sub></td>
+<td width="50%" align="center"><img src="./docs/readme/shot-admin.png" alt="Admin dashboard with the seller identity verification queue"><br><sub><b>Admin dashboard</b> · seller verification queue</sub></td>
+</tr>
+</table>
+
+<p align="center">
+  <img src="./docs/readme/shot-mobile.png" alt="Mobile screens in Arabic dark mode: cart, checkout and order total" width="100%">
+  <br><sub>📱 <b>Mobile, Arabic &amp; dark mode</b> · سلة التسوق وإتمام الشراء على الموبايل</sub>
+</p>
+
+<br>
+
+## 🔄 How an order flows
+
+<img alt="Order flow: 1 Onboarding — artisan applies, admin verifies ID, store goes live. 2 Shopping — multi-seller cart, checkout, WhatsApp notification. 3 Fulfilment — ship or pickup, status updates, customer review." src="./docs/readme/flow-light.png#gh-light-mode-only" width="100%">
+<img alt="Order flow: 1 Onboarding — artisan applies, admin verifies ID, store goes live. 2 Shopping — multi-seller cart, checkout, WhatsApp notification. 3 Fulfilment — ship or pickup, status updates, customer review." src="./docs/readme/flow-dark.png#gh-dark-mode-only" width="100%">
+
+<br>
+
+## 🔑 Demo accounts
+
+Jump into the [live demo](https://taymourlankfarawilla.github.io/Fi_Byti/) with any of these:
+
+| | Role | Email | Password |
+| :-: | --- | --- | --- |
+| 🛡️ | **Administrator** — oversight, ID review, backups, WhatsApp logs | `admin@fibyti.eg` | `Admin@123` |
+| 🏺 | **Seller** — Amina Fayoum Clay Studio *(products, orders, store rating)* | `artisan.amina@fibyti.eg` | `Seller@123` |
+| 🧵 | **Seller** — Nile Looms Handwoven Textiles | `artisan.nile@fibyti.eg` | `Seller@123` |
+| 👜 | **Seller** — Khedive Handmade Leather | `artisan.tarek@fibyti.eg` | `Seller@123` |
+| ⏳ | **Pending seller** — Siwa Oasis Salt & Silver *(empty until approved)* | `artisan.siwa@fibyti.eg` | `Seller@123` |
+| 🛍️ | **Buyer** — Sarah Mansour *(past orders, review modal)* | `buyer.sarah@fibyti.eg` | `Buyer@123` |
+| 👪 | **More buyers** — Omar, Nour, Layla, Khaled, Mona, Tarek, Yasmine… | `buyer.<name>@fibyti.eg` | `Buyer@123` |
+
+> [!TIP]
+> Follow the step-by-step testing guide: **[English](TESTER_GUIDE_EN.md)** · **[العربية](TESTER_GUIDE_AR.md)**
+
+<br>
+
+## 🚀 Run locally
+
+**Requirements:** Node.js and npm.
 
 ```bash
 git clone https://github.com/TaymourlankFarawilla/Fi_Byti.git
@@ -104,37 +196,115 @@ cd Fi_Byti
 npm run install:all
 ```
 
-### Start the application
-
-Seed the local database if you need the sample development catalog and accounts:
-
-```bash
-npm run seed
-```
-
-Then start the backend:
+> [!NOTE]
+> `npm run install:all` uses `cmd /c`, so it runs on Windows only. On macOS or Linux, use:
+> `npm install && (cd backend && npm install) && (cd frontend && npm install)`
 
 ```bash
-npm start
+npm run seed    # optional — load the sample catalog and demo accounts
+npm start       # start the server → http://localhost:5000
 ```
 
-Open [http://localhost:5000](http://localhost:5000) in a browser. For frontend and backend development with Vite, install the dependencies and run:
+For frontend + backend development with Vite hot reload:
 
 ```bash
 npm run dev
 ```
 
-## Repository layout
+<details>
+<summary><b>🧰 Tech stack details</b></summary>
+
+<br>
+
+| Area | Tools |
+| --- | --- |
+| Frontend | React, Vite, Tailwind CSS, Lucide React |
+| Backend | Node.js, Express API, SQLite / pure JS DB engine |
+| Authentication | JSON Web Tokens |
+| Uploads | Multer |
+| Deployment | GitHub Pages (`gh-pages`) |
+
+</details>
+
+<details>
+<summary><b>🗂️ Repository layout</b></summary>
+
+<br>
 
 ```text
 Fi_Byti/
-├── DEPI Deliverables/  22 Official Project Management & Governance Artifacts
-├── backend/            Express API, SQLite database, uploads, and seed utilities
-├── frontend/           React and Vite client application
-├── README.md           Project documentation
-└── package.json        Project-level install and run scripts
+├── DEPI Deliverables/   22 project management & governance documents
+├── backend/             Express API, database, uploads and seed scripts
+├── frontend/            React + Vite client
+├── docs/readme/         Images used in this README
+├── TESTER_GUIDE_*.md    Testing guides (English / Arabic)
+└── package.json         Project-level install and run scripts
 ```
+
+</details>
+
+<br>
+
+## 📂 DEPI deliverables
+
+Beyond the code, the project was managed end-to-end with **22 official project management and governance documents** — from the charter to the final handover — in [`DEPI Deliverables/`](DEPI%20Deliverables).
+
+<details>
+<summary><b>📑 Browse all 22 documents</b></summary>
+
+<br>
+
+| # | Document | الاسم بالعربي | Format |
+| --- | --- | --- | --- |
+| 001 | [Project Charter](DEPI%20Deliverables/001_%D9%85%D9%8A%D8%AB%D8%A7%D9%82%20%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20-%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%81%D9%8A%20%D8%A8%D9%8A%D8%AA%D9%8A.pdf) | ميثاق المشروع | PDF |
+| 002 | [Stakeholder Register](DEPI%20Deliverables/002_%D8%B3%D8%AC%D9%84_%D8%A3%D8%B5%D8%AD%D8%A7%D8%A8_%D8%A7%D9%84%D9%85%D8%B5%D9%84%D8%AD%D8%A9__-_%D9%85%D8%B4%D8%B1%D9%88%D8%B9_%D9%81%D9%8A_%D8%A8%D9%8A%D8%AA%D9%8A.xlsx) | سجل أصحاب المصلحة | XLSX |
+| 003 | [Requirements Traceability Matrix](DEPI%20Deliverables/003_%D8%A7%D9%84%D9%85%D8%AA%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20-%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%81%D9%8A%20%D8%A8%D9%8A%D8%AA%D9%8A.xlsx) | المتطلبات | XLSX |
+| 004 | [Scope Baseline](DEPI%20Deliverables/004_%D8%AE%D8%B7%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%20%D9%84%D9%84%D9%86%D8%B7%D8%A7%D9%82%20%20-%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%81%D9%8A%20%D8%A8%D9%8A%D8%AA%D9%8A.pdf) | خط الأساس للنطاق | PDF |
+| 005 | [Work Breakdown Structure (WBS)](DEPI%20Deliverables/005_%D9%87%D9%8A%D9%83%D9%84%20%D8%AA%D8%AC%D8%B2%D8%A6%D8%A9%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%20-%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%81%D9%8A%20%D8%A8%D9%8A%D8%AA%D9%8A.pdf) | هيكل تجزئة العمل | PDF |
+| 006 | [WBS Dictionary](DEPI%20Deliverables/006_%D9%82%D8%A7%D9%85%D9%88%D8%B3%20%D9%87%D9%8A%D9%83%D9%84%20%D8%AA%D8%AC%D8%B2%D8%A6%D8%A9%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%20-%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%81%D9%8A%20%D8%A8%D9%8A%D8%AA%D9%8A.xlsx) | قاموس هيكل تجزئة العمل | XLSX |
+| 007 | [Communications Management Plan](DEPI%20Deliverables/007_%D8%AE%D8%B7%D8%A9%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%20-%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%81%D9%8A%20%D8%A8%D9%8A%D8%AA%D9%8A.xlsx) | خطة التواصل | XLSX |
+| 008 | [Project Schedule & Milestones](DEPI%20Deliverables/008_%D8%A7%D9%84%D8%AC%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%B2%D9%85%D9%86%D9%8A%20%20-%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%81%D9%8A%20%D8%A8%D9%8A%D8%AA%D9%8A.xlsx) | الجدول الزمني | XLSX |
+| 009 | [Resource Breakdown Structure (RBS)](DEPI%20Deliverables/009_%D9%87%D9%8A%D9%83%D9%84%20%D8%AA%D8%AC%D8%B2%D8%A6%D8%A9%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B1%D8%AF%20-%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%81%D9%8A%20%D8%A8%D9%8A%D8%AA%D9%8A.pdf) | هيكل تجزئة الموارد | PDF |
+| 010 | [Resource & Cost Register](DEPI%20Deliverables/010_%D8%B3%D8%AC%D9%84_%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B1%D8%AF_%D8%B4%D8%A7%D9%85%D9%84_%D8%A7%D9%84%D8%AA%D9%83%D9%84%D9%81%D8%A9_-_%D9%85%D8%B4%D8%B1%D9%88%D8%B9_%D9%81%D9%8A_%D8%A8%D9%8A%D8%AA%D9%8A.xlsx) | سجل الموارد شامل التكلفة | XLSX |
+| 011 | [Earned Value Management (EVM)](DEPI%20Deliverables/011_%D8%AD%D8%B3%D8%A7%D8%A8%20%D8%AA%D9%83%D9%84%D9%81%D8%A9%20%D8%A7%D9%84%D9%82%D9%8A%D9%85%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%B3%D8%A8%D8%A9%20-%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%81%D9%8A%20%D8%A8%D9%8A%D8%AA%D9%8A.xlsx) | حساب تكلفة القيمة المكتسبة | XLSX |
+| 012 | [Risk Register & Response Plan](DEPI%20Deliverables/012_%D8%B3%D8%AC%D9%84%20%D8%A7%D9%84%D9%85%D8%AE%D8%A7%D8%B7%D8%B1%20-%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%81%D9%8A%20%D8%A8%D9%8A%D8%AA%D9%8A.xlsx) | سجل المخاطر | XLSX |
+| 013 | [Change Control Management](DEPI%20Deliverables/013_%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%B6%D8%A8%D8%B7%20%D8%A7%D9%84%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1%20-%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%81%D9%8A%20%D8%A8%D9%8A%D8%AA%D9%8A.xlsx) | إدارة ضبط التغيير | XLSX |
+| 014 | [Quality Management Plan](DEPI%20Deliverables/014_%D8%AE%D8%B7%D8%A9%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AC%D9%88%D8%AF%D8%A9%20-%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%81%D9%8A%20%D8%A8%D9%8A%D8%AA%D9%8A.xlsx) | خطة إدارة الجودة | XLSX |
+| 015 | [Lessons Learned Register](DEPI%20Deliverables/015_%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%B3%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%81%D8%A7%D8%AF%D8%A9%20-%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%81%D9%8A%20%D8%A8%D9%8A%D8%AA%D9%8A.docx) | الدروس المستفادة | DOCX |
+| 016 | [Transition & Handover Plan](DEPI%20Deliverables/016_%D8%AE%D8%B7%D8%A9%20%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D9%82%D8%A7%D9%84%20%D9%88%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%20-%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%81%D9%8A%20%D8%A8%D9%8A%D8%AA%D9%8A.docx) | خطة الانتقال والتسليم | DOCX |
+| 017 | [Final Handover Report](DEPI%20Deliverables/017_%D8%AA%D9%82%D8%B1%D9%8A%D8%B1%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%20-%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%81%D9%8A%20%D8%A8%D9%8A%D8%AA%D9%8A.docx) | تقرير التسليم النهائي | DOCX |
+| 018 | [Final Presentation Slides](DEPI%20Deliverables/018_%D8%A7%D9%84%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%20-%20%D8%A7%D9%84%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%20-%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%81%D9%8A%20%D8%A8%D9%8A%D8%AA%D9%8A.pptx) | العرض النهائي | PPTX |
+| 019 | [Reporting System](DEPI%20Deliverables/019_%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D8%AA%D9%82%D8%A7%D8%B1%D9%8A%D8%B1%20-%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%81%D9%8A%20%D8%A8%D9%8A%D8%AA%D9%8A.xlsx) | نظام التقارير | XLSX |
+| 020 | [KPI Monitoring System](DEPI%20Deliverables/020_%D9%86%D8%B8%D8%A7%D9%85%20%D8%AD%D8%B3%D8%A7%D8%A8%20%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D8%AF%D8%A7%D8%A1%20-%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%81%D9%8A%20%D8%A8%D9%8A%D8%AA%D9%8A.xlsx) | نظام حساب مؤشرات الأداء | XLSX |
+| 021 | [Arabic Project Infographic](DEPI%20Deliverables/021_%D8%A7%D9%84%D8%A7%D9%86%D9%81%D9%88%D8%AC%D8%B1%D8%A7%D9%81%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%20-%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%81%D9%8A%20%D8%A8%D9%8A%D8%AA%D9%8A.pdf) | الانفوجراف العربي | PDF |
+| 022 | [English Project Infographic](DEPI%20Deliverables/022_%D8%A7%D9%84%D8%A7%D9%86%D9%81%D9%88%D8%AC%D8%B1%D8%A7%D9%81%20%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%20-%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%81%D9%8A%20%D8%A8%D9%8A%D8%AA%D9%8A.pdf) | الانفوجراف الانجليزي | PDF |
+
+</details>
+
+<br>
+
+## 🤝 The team
+
+<div align="center">
+
+| | Name | الاسم |
+| :-: | --- | --- |
+| 👤 | Taymourlank Mohamed Moheb Ahmed Farawilla | تيمور لنك فراويلة |
+| 👤 | Ahmed Mahmud Mohamed Glila | أحمد محمود |
+| 👤 | Mohamed Sabry Mohamed Abd Elhamed Abees | محمد صبري |
+| 👤 | Doaa Mahmoud Mohamed Mohamed | دعاء محمود |
+| 👤 | Amany Ahmed Mahmoud Farhat | أماني أحمد |
+
+</div>
+
+<br>
 
 ---
 
-Created as an educational graduation project for DEPI Round 5.
+<div align="center">
+
+**Made with ❤️ for Egypt's artisans** · صُنع بحب لحرفيي مصر
+
+<sub>An educational graduation project for DEPI Round 5 · <a href="[https://taymourlankfarawilla.github.io/Fi_Byti/](https://taymourlankfarawilla.github.io/Fi_Byti/)">Live demo</a> · <a href="#top">Back to top ↑</a></sub>
+
+</div>
