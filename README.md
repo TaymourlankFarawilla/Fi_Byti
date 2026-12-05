@@ -14,6 +14,19 @@ The project includes three user roles:
 - **Artisans** can apply to join, manage products and stock, view overall store star ratings, and handle order fulfillment.
 - **Administrators** can review artisan applications, inspect identity documents, view 5 top metric summary cards, and oversee users, products, and orders.
 
+## Team
+
+- Taymourlank Farawilla (تيمور لنك فراويلة)
+- Ahmed Mahmoud (أحمد محمود)
+- Mohamed Sabry (محمد صبري)
+- Doaa Mahmoud (دعاء محمود)
+- Amani Ahmed (أماني أحمد)
+
+## Project links
+
+- [Live website](https://taymourlankfarawilla.github.io/Fi_Byti/)
+- [GitHub repository](https://github.com/TaymourlankFarawilla/Fi_Byti)
+
 ## Product scope
 
 - Seller registration with administrator review and document-based verification (Law 151/2020 compliant).
@@ -121,19 +134,6 @@ Fi_Byti/
 ├── README.md           Project documentation
 └── package.json        Project-level install and run scripts
 ```
-
-## Team
-
-- Taymourlank Farawilla (تيمور لنك فراويلة)
-- Ahmed Mahmoud (أحمد محمود)
-- Mohamed Sabry (محمد صبري)
-- Doaa Mahmoud (دعاء محمود)
-- Amani Ahmed (أماني أحمد)
-
-## Project links
-
-- [Live website](https://taymourlankfarawilla.github.io/Fi_Byti/)
-- [GitHub repository](https://github.com/TaymourlankFarawilla/Fi_Byti)
 
 ---
 
