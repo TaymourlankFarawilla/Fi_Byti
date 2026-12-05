@@ -16,11 +16,11 @@ The project includes three user roles:
 
 ## Team
 
-- Taymourlank Farawilla (تيمور لنك فراويلة)
-- Ahmed Mahmoud (أحمد محمود)
-- Mohamed Sabry (محمد صبري)
-- Doaa Mahmoud (دعاء محمود)
-- Amani Ahmed (أماني أحمد)
+- Taymourlank Mohamed Moheb Ahmed Farawilla (تيمور لنك فراويلة)
+- Ahmed Mahmud Mohamed Glila (أحمد محمود)
+- Mohamed Sabry Mohamed Abd Elhamed Abees (محمد صبري)
+- Doaa Mahmoud Mohamed Mohamed (دعاء محمود)
+- Amany Ahmed Mahmoud Farhat (أماني أحمد)
 
 ## Project links
 
