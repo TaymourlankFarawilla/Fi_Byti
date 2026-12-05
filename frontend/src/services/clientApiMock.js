@@ -2,7 +2,7 @@
  * Client-Side API Mock Interceptor for GitHub Pages Deployment
  * Synchronously handles all /api/ endpoints directly on client-side state
  * featuring standardized passwords (Admin@123, Seller@123, Buyer@123),
- * 32 Artisan Sellers, EXACTLY 187 UNIQUE Products (Wood, Metal, Leather),
+ * 32 Artisan Sellers, EXACTLY 187 UNIQUE Products with guaranteed valid Unsplash image URLs,
  * 13 Buyer Accounts, 35+ Purchased Orders with approved sellers isolation,
  * and 4.0 - 5.0 Star Product Reviews.
  */
@@ -57,6 +57,26 @@ const BUYER_USERS_DATA = [
   { id: 'usr-buyer-12', email: 'buyer.salma@fibyti.eg', name: 'سلمى حجازي' },
   { id: 'usr-buyer-13', email: 'buyer.mostafa@fibyti.eg', name: 'مصطفى النجار' }
 ];
+
+// Curated 100% Valid Unsplash Craft Images Categorized by Natural Material
+const VALID_CRAFT_IMAGES = {
+  Wood: [
+    'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1546484475-7f7bd55792da?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=800&q=80'
+  ],
+  Metal: [
+    'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1611591475777-233cd7577773?auto=format&fit=crop&w=800&q=80'
+  ],
+  Leather: [
+    'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80'
+  ]
+};
 
 // Product Material Objects (Wood, Metal, Leather ONLY)
 const MATERIAL_TYPES = [
@@ -130,6 +150,9 @@ function generateDataset() {
       const name_en = `Egyptian ${matObj.en} Handcrafted ${p % 2 === 0 ? 'Decor Vessel' : 'Heritage Craft'} #${prodCounter}`;
       const name_ar = `حرفة ${matObj.ar} مصرية يدوية #${prodCounter}`;
 
+      const matImages = VALID_CRAFT_IMAGES[matObj.en] || VALID_CRAFT_IMAGES.Wood;
+      const imageUrl = matImages[prodCounter % matImages.length];
+
       products.push({
         id: `prd-${prodCounter}`,
         seller_profile_id: sp.id,
@@ -151,7 +174,7 @@ function generateDataset() {
         production_time_days: 2 + (prodCounter % 4),
         stock_quantity: 5 + (prodCounter % 15),
         status: 'PUBLISHED',
-        primary_image: `https://images.unsplash.com/photo-${1513519245088 + (prodCounter * 100) % 500000}?auto=format&fit=crop&w=800&q=80`
+        primary_image: imageUrl
       });
 
       prodCounter++;
@@ -294,21 +317,21 @@ function generateDataset() {
 const INITIAL_DB = generateDataset();
 
 function getDb() {
-  const saved = localStorage.getItem('fibyti_ghpages_db_v13');
+  const saved = localStorage.getItem('fibyti_ghpages_db_v14');
   if (!saved) {
-    localStorage.setItem('fibyti_ghpages_db_v13', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v14', JSON.stringify(INITIAL_DB));
     return INITIAL_DB;
   }
   try {
     return JSON.parse(saved);
   } catch (e) {
-    localStorage.setItem('fibyti_ghpages_db_v13', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v14', JSON.stringify(INITIAL_DB));
     return INITIAL_DB;
   }
 }
 
 function saveDb(db) {
-  localStorage.setItem('fibyti_ghpages_db_v13', JSON.stringify(db));
+  localStorage.setItem('fibyti_ghpages_db_v14', JSON.stringify(db));
 }
 
 // Intercept window.fetch for /api
@@ -377,7 +400,7 @@ function handleMockRequest(url, config = {}) {
 
   // Reset Demo Endpoint
   if (url.includes('/api/reset-demo')) {
-    localStorage.setItem('fibyti_ghpages_db_v13', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v14', JSON.stringify(INITIAL_DB));
     return { status: 200, body: { message: 'Demo data reset successfully.' } };
   }
 
