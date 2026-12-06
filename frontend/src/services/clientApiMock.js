@@ -2,7 +2,7 @@
  * Client-Side API Mock Interceptor for GitHub Pages Deployment
  * Synchronously handles all /api/ endpoints directly on client-side state
  * featuring standardized passwords (Admin@123, Seller@123, Buyer@123),
- * 32 Artisan Sellers, EXACTLY 187 UNIQUE Products with guaranteed valid Unsplash image URLs,
+ * 32 Artisan Sellers, EXACTLY 187 UNIQUE Products with 1-to-1 logically matched titles & Unsplash craft images,
  * 13 Buyer Accounts, 35+ Purchased Orders with approved sellers isolation,
  * and 4.0 - 5.0 Star Product Reviews.
  */
@@ -58,31 +58,133 @@ const BUYER_USERS_DATA = [
   { id: 'usr-buyer-13', email: 'buyer.mostafa@fibyti.eg', name: 'مصطفى النجار' }
 ];
 
-// Curated 100% Valid Unsplash Craft Images Categorized by Natural Material
-const VALID_CRAFT_IMAGES = {
-  Wood: [
-    'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1546484475-7f7bd55792da?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=800&q=80'
-  ],
-  Metal: [
-    'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1611591475777-233cd7577773?auto=format&fit=crop&w=800&q=80'
-  ],
-  Leather: [
-    'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80'
-  ]
-};
+// Curated Craft Templates Matched 1-to-1 logically with Image URLs
+const CRAFT_TEMPLATES = [
+  // WOOD CRAFTS
+  {
+    name_en: 'Mother-of-Pearl Inlaid Wooden Jewelry Box',
+    name_ar: 'علبة خشب مطعمة بالصدف بحرفية عائلية',
+    desc_en: 'Traditional Egyptian wooden keepsake box meticulously hand-inlaid with natural Sea shell mother-of-pearl in geometric Arabesque motifs.',
+    desc_ar: 'علبة خشبية مصرية تراثية مطعمة بالصدف البحري الطبيعي بنقوش أرابيسك هندسية دقيقة.',
+    mat_en: 'Wood',
+    mat_ar: 'خشب',
+    catId: 'cat-wood',
+    image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    name_en: 'Fayoum Handcarved Olive Wood Fruit Bowl',
+    name_ar: 'طبق فاكهة خشب زيتون منحوت يدوياً بالفيوم',
+    desc_en: 'Rustic serving bowl carved from aged Egyptian olive wood trees, showcasing rich natural grain patterns and organic curves.',
+    desc_ar: 'وعاء تقديم ريفي مصنوع من خشب الزيتون المصري المعمر يعكس جمال العروق الطبيعية.',
+    mat_en: 'Wood',
+    mat_ar: 'خشب',
+    catId: 'cat-wood',
+    image: 'https://images.unsplash.com/photo-1546484475-7f7bd55792da?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    name_en: 'Old Cairo Arabesque Wooden Serving Tray',
+    name_ar: 'صينية تقديم أرابيسك خشبية من القاهرة القديمة',
+    desc_en: 'Handcrafted Egyptian wooden platter featuring intricate Mashrabiya geometric latticework, sealed with food-safe natural oil.',
+    desc_ar: 'صينية خشبية هندسية بنقوش مشربية ومطلية بزيت طبيعي آمن للأطعمة.',
+    mat_en: 'Wood',
+    mat_ar: 'خشب',
+    catId: 'cat-wood',
+    image: 'https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    name_en: 'Damietta Handcarved Wooden Wall Panel Decor',
+    name_ar: 'لوحة خشبية معشوقة ومنحوتة بدمياط',
+    desc_en: 'Exquisite wall art piece hand-carved by master Damietta wood artisans, depicting classic Islamic floral and arabesque heritage.',
+    desc_ar: 'جدارية فنية محفورة يدوياً باحترافية صناع دمياط بنقوش ورقية وزخارف إسلامية.',
+    mat_en: 'Wood',
+    mat_ar: 'خشب',
+    catId: 'cat-wood',
+    image: 'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=800&q=80'
+  },
 
-// Product Material Objects (Wood, Metal, Leather ONLY)
-const MATERIAL_TYPES = [
-  { en: 'Wood', ar: 'خشب', catId: 'cat-wood' },
-  { en: 'Metal', ar: 'معدن', catId: 'cat-jewelry' },
-  { en: 'Leather', ar: 'جلد', catId: 'cat-leather' }
+  // METAL CRAFTS
+  {
+    name_en: 'Siwa Oasis Sterling Silver Filigree Earrings',
+    name_ar: 'أقراط فضة سيوية تراثية شغل السلك',
+    desc_en: 'Handcrafted Amazigh sterling silver drop earrings with authentic Siwa filigree wirework and coral turquoise accent beads.',
+    desc_ar: 'أقراط فضة ناصعة يدوية الصنع من التراث السيوة الأمازيغي بزخارف دقيقة.',
+    mat_en: 'Metal',
+    mat_ar: 'معدن',
+    catId: 'cat-jewelry',
+    image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    name_en: 'Khan El-Khalili Chased Brass Hanging Lantern',
+    name_ar: 'فانوس نحاس مخرم يدوياً من خان الخليلي',
+    desc_en: 'Authentic Egyptian brass lamp hand-punched with thousands of pinhole perforations creating magical shadow patterns.',
+    desc_ar: 'فانوس نحاسي مصري أصيل منقوش ومخرم يدوياً يرسل ظلالاً فنية ساحرة.',
+    mat_en: 'Metal',
+    mat_ar: 'معدن',
+    catId: 'cat-jewelry',
+    image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    name_en: 'Nubian Handcrafted Turquoise Bead Bracelet',
+    name_ar: 'سوار نحاس وخرز فيروز نوبي يدوي',
+    desc_en: 'Handwoven Aswan Nubian cuff bracelet combining hammered solid brass and genuine Sinai turquoise stone beads.',
+    desc_ar: 'سوار نوبي أصيل يجمع بين النحاس الأصفر المطروق وحجر الفيروز السيناوي الطبيعي.',
+    mat_en: 'Metal',
+    mat_ar: 'معدن',
+    catId: 'cat-jewelry',
+    image: 'https://images.unsplash.com/photo-1611591475777-233cd7577773?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    name_en: 'Embossed Egyptian Red Copper Wall Decor Plate',
+    name_ar: 'طبق نحاس أحمر منقوش يدوياً للديكور',
+    desc_en: 'Hand-hammered solid red copper decorative platter with intricate Pharaoh cartouche and lotus flower central engraving.',
+    desc_ar: 'طبق نحاس أحمر سميك منقوش يدوياً بخراطيش فرعونية وزهرة اللوتس.',
+    mat_en: 'Metal',
+    mat_ar: 'معدن',
+    catId: 'cat-jewelry',
+    image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80'
+  },
+
+  // LEATHER CRAFTS
+  {
+    name_en: 'Khan El-Khalili Genuine Leather Messenger Bag',
+    name_ar: 'حقيبة كروس جلد طبيعي من خان الخليلي',
+    desc_en: 'Hand-cut and vegetable-tanned full grain Egyptian leather shoulder bag with antique brass buckles and double stitching.',
+    desc_ar: 'حقيبة كتف مصنعة من أجود أنواع الجلود المصرية الطبيعية المدبوغة يدوياً بمشابك نحاسية.',
+    mat_en: 'Leather',
+    mat_ar: 'جلد',
+    catId: 'cat-leather',
+    image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    name_en: 'Hand-Embossed Egyptian Leather Ottoman Pouf',
+    name_ar: 'بوف جلد طبيعي محفور يدوياً ومزخرف',
+    desc_en: 'Traditional round leather floor cushion handcrafted in Cairo, adorned with hand-stamped Islamic star motifs.',
+    desc_ar: 'مقعد أرضي دائري من الجلد الطبيعي الأصيل محفور يدوياً بنقوش نجمية إسلامية.',
+    mat_en: 'Leather',
+    mat_ar: 'جلد',
+    catId: 'cat-leather',
+    image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    name_en: 'Artisan Tanned Leather Travel Duffle Bag',
+    name_ar: 'حقيبة سفر جلد طبيعي فاخرة هاند ميد',
+    desc_en: 'Spacious weekender bag crafted from thick Egyptian cowhide leather with reinforced handles and durable canvas lining.',
+    desc_ar: 'حقيبة سفر جلد طبيعي متينة تتسع للمستلزمات ومزودة بمقابض مبطنة وشريط كتف.',
+    mat_en: 'Leather',
+    mat_ar: 'جلد',
+    catId: 'cat-leather',
+    image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    name_en: 'Handstitched Leather Craft Portfolio Case',
+    name_ar: 'حافظة مستندات وجلد طبيعي هاند ميد',
+    desc_en: 'Elegant leather document sleeve with brass snap button closure, tailored by Cairo master leather artisans.',
+    desc_ar: 'حافظة مستندات خفيفة وأنيقة مصنوعة من الجلد الطبيعي الممتاز بقفل نحاسي.',
+    mat_en: 'Leather',
+    mat_ar: 'جلد',
+    catId: 'cat-leather',
+    image: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80'
+  }
 ];
 
 function generateDataset() {
@@ -146,35 +248,32 @@ function generateDataset() {
     const productsToCreate = (sIdx === approvedSellersList.length - 1) ? 25 : 6;
 
     for (let p = 0; p < productsToCreate; p++) {
-      const matObj = MATERIAL_TYPES[(sIdx + p) % MATERIAL_TYPES.length];
-      const name_en = `Egyptian ${matObj.en} Handcrafted ${p % 2 === 0 ? 'Decor Vessel' : 'Heritage Craft'} #${prodCounter}`;
-      const name_ar = `حرفة ${matObj.ar} مصرية يدوية #${prodCounter}`;
-
-      const matImages = VALID_CRAFT_IMAGES[matObj.en] || VALID_CRAFT_IMAGES.Wood;
-      const imageUrl = matImages[prodCounter % matImages.length];
+      const tmpl = CRAFT_TEMPLATES[(sIdx + p) % CRAFT_TEMPLATES.length];
+      const name_en = `${tmpl.name_en} #${prodCounter}`;
+      const name_ar = `${tmpl.name_ar} #${prodCounter}`;
 
       products.push({
         id: `prd-${prodCounter}`,
         seller_profile_id: sp.id,
-        category_id: matObj.catId,
+        category_id: tmpl.catId,
         name: name_en,
         name_en: name_en,
         name_ar: name_ar,
         slug: `product-${prodCounter}-${name_en.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-        description: `Handcrafted with precision using authentic natural ${matObj.en} in ${sp.city}, Egypt. Product #${prodCounter} in our premium collection.`,
-        description_en: `Handcrafted with precision using authentic natural ${matObj.en} in ${sp.city}, Egypt. Product #${prodCounter} in our premium collection.`,
-        description_ar: `قطعة مصممة يدوياً باحترافية عالية من خام الـ ${matObj.ar} الطبيعي بمدينة ${sp.city}، مصر. قطعة رقم ${prodCounter}.`,
+        description: tmpl.desc_en,
+        description_en: tmpl.desc_en,
+        description_ar: tmpl.desc_ar,
         price_egp: 480 + ((prodCounter * 43) % 2300),
-        materials: matObj.en,
-        materials_en: matObj.en,
-        materials_ar: matObj.ar,
+        materials: tmpl.mat_en,
+        materials_en: tmpl.mat_en,
+        materials_ar: tmpl.mat_ar,
         size_dimensions: `${15 + (prodCounter % 20)} x ${10 + (prodCounter % 15)} cm`,
         weight_kg: 0.5 + ((prodCounter % 5) * 0.3),
         packaging_details: 'Corrugated craft box with eco-friendly shock-absorbing cushioning',
         production_time_days: 2 + (prodCounter % 4),
         stock_quantity: 5 + (prodCounter % 15),
         status: 'PUBLISHED',
-        primary_image: imageUrl
+        primary_image: tmpl.image
       });
 
       prodCounter++;
@@ -317,21 +416,21 @@ function generateDataset() {
 const INITIAL_DB = generateDataset();
 
 function getDb() {
-  const saved = localStorage.getItem('fibyti_ghpages_db_v14');
+  const saved = localStorage.getItem('fibyti_ghpages_db_v15');
   if (!saved) {
-    localStorage.setItem('fibyti_ghpages_db_v14', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v15', JSON.stringify(INITIAL_DB));
     return INITIAL_DB;
   }
   try {
     return JSON.parse(saved);
   } catch (e) {
-    localStorage.setItem('fibyti_ghpages_db_v14', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v15', JSON.stringify(INITIAL_DB));
     return INITIAL_DB;
   }
 }
 
 function saveDb(db) {
-  localStorage.setItem('fibyti_ghpages_db_v14', JSON.stringify(db));
+  localStorage.setItem('fibyti_ghpages_db_v15', JSON.stringify(db));
 }
 
 // Intercept window.fetch for /api
@@ -400,7 +499,7 @@ function handleMockRequest(url, config = {}) {
 
   // Reset Demo Endpoint
   if (url.includes('/api/reset-demo')) {
-    localStorage.setItem('fibyti_ghpages_db_v14', JSON.stringify(INITIAL_DB));
+    localStorage.setItem('fibyti_ghpages_db_v15', JSON.stringify(INITIAL_DB));
     return { status: 200, body: { message: 'Demo data reset successfully.' } };
   }
 
